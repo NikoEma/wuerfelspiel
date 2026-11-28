@@ -623,6 +623,12 @@ Wuerfelspiel_dice/
 
 ## Changelog
 
+### v2.9 — Ton nur am Fernseher & Regeln schließbar
+- **Ton und Musik kommen nur noch aus dem Fernseher**, sobald ein Handy gekoppelt ist (allein gegen die KI, zu zweit mit einem Handy oder zu zweit mit zwei Handys). Die Handys bleiben stumm; die Ton-/Musik-Schalter am Handy gelten für den Fernseher.
+- Fernseher zeigt einen Hinweis „Für Ton und Musik einmal OK drücken“, solange der Browser den Ton noch sperrt.
+- Ton-Freigabe robuster: Klappt sie beim ersten Tippen nicht, wird es beim nächsten Tippen erneut versucht.
+- **Regeln am Handy** haben jetzt einen „✕ Schließen“-Knopf; außerdem schließen Tippen daneben und die Zurück-Taste/-Geste sie wieder.
+
 ### v2.8 — Zwei Handys am Fernseher & leichtere KI
 
 - 📱📱 **Gegeneinander mit je einem Handy**: Handy 1 koppelt per QR-Code mit dem Fernseher und wählt „Zu zweit – jede*r am eigenen Handy“. Der Fernseher zeigt einen zweiten QR-Code für Spieler*in 2. Jede*r steuert am eigenen Handy, der Fernseher zeigt das Spielbrett.

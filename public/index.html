@@ -540,7 +540,8 @@
             .action-label { font-size: 0.95em; padding: 6px; }
             /* Info-Box: versteckt auf Mobile, sichtbar als Toggle */
             .info-box { display: none; position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 50vh; z-index: 9998; border: none; border-top: 3px solid #d4a030; padding: 12px; overflow-y: auto; background: #141020; }
-            .info-box.mobile-show { display: block; }
+            .info-box.mobile-show { display: block; max-height: 70vh; box-shadow: 0 -8px 30px rgba(0,0,0,0.8); }
+            .info-close { display: block !important; position: sticky; top: -12px; margin: -12px -12px 8px auto; padding: 10px 16px; background: #d4a030; color: #141020; border: none; font-family: 'VT323', monospace; font-size: 1.25em; font-weight: bold; cursor: pointer; z-index: 2; }
             /* Scroll/Dialog */
             .scroll-parchment { width: 95%; max-width: 360px; padding: 20px 15px; }
             .scroll-btn { padding: 8px 25px; font-size: 0.65em; }
@@ -680,6 +681,7 @@
         body.bigfont-mode [style*="font-size:0.85em"], body.bigfont-mode [style*="font-size: 0.85em"] { font-size: 1.1em !important; }
         body.bigfont-mode [style*="font-size:0.9em"], body.bigfont-mode [style*="font-size: 0.9em"] { font-size: 1.1em !important; }
         /* Mobile Info-Toggle */
+        .info-close { display: none; }
         .info-toggle-mobile { display: none; position: fixed; bottom: 12px; left: 12px; width: 38px; height: 38px; border-radius: 50%; background: #1e1832; border: 2px solid #d4a030; color: #d4a030; font-size: 1.2em; cursor: pointer; z-index: 9999; }
         @media (max-width: 600px) {
             .info-toggle-mobile { display: flex; align-items: center; justify-content: center; }
@@ -792,6 +794,7 @@
         body.tv-display { padding: 0; overflow: hidden; min-height: 100vh; display: block; background: #0a0814; font-size: 2.4vh; }
         body.tv-display #gameContainer { max-width: none; width: 100vw; height: 100vh; min-height: 0; border: none; box-shadow: none; padding: 2.5vh 3vw; background: radial-gradient(ellipse at 50% 40%, #1d1630 0%, #0a0814 75%); }
         body.tv-display .a11y-toggle, body.tv-display .info-toggle-mobile, body.tv-display .info-box, body.tv-display #scrollOverlay, body.tv-display .coinflip-overlay { display: none !important; }
+        .tv-sound-hint { position: fixed; right: 2vw; bottom: 2vh; padding: 1.2vh 2vw; background: #261f42; border: 3px solid #d4a030; color: #ffd27a; font-size: 2.6vh; z-index: 60; display: none; font-family: 'VT323', monospace; }
         .tv-status { position: fixed; top: 0; left: 0; right: 0; padding: 1vh; text-align: center; background: #5a1a1a; color: #ffd27a; font-size: 2.4vh; z-index: 50; display: none; }
         .tv-wait { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4vh; }
         .tv-logo { font-family: 'Cinzel', 'MedievalSharp', serif; color: #d4a030; font-size: 9vh; letter-spacing: 0.6vh; text-shadow: 0.5vh 0.5vh 0 #000, 0 0 3vh rgba(212,160,48,0.35); }
@@ -939,6 +942,7 @@
 </head>
 <body>
     <div id="globalInfoBox" class="info-box">
+        <button class="info-close" onclick="toggleMobileInfo(false)" aria-label="Regeln schließen">✕ Schließen</button>
         <div class="info-title">📋 Regeln</div>
         <div style="margin-bottom: 8px;">
             <div class="info-rule"><b>Markierte Würfel zählen!</b></div>
@@ -1069,10 +1073,31 @@
             panel.classList.toggle('show');
         }
 
-        function toggleMobileInfo() {
+        function toggleMobileInfo(force) {
             var box = document.getElementById('globalInfoBox');
-            box.classList.toggle('mobile-show');
+            var open = (force === undefined) ? !box.classList.contains('mobile-show') : !!force;
+            if (open === box.classList.contains('mobile-show')) return;
+            box.classList.toggle('mobile-show', open);
+            // Zurück-Taste/-Geste am Handy schließt die Regeln statt die Seite zu verlassen
+            if (open) { try { history.pushState({ wsRules: 1 }, ''); } catch (e) {} box.scrollTop = 0; }
+            else if (history.state && history.state.wsRules) { try { history.back(); } catch (e) {} }
         }
+        window.addEventListener('popstate', function() {
+            var box = document.getElementById('globalInfoBox');
+            if (box && box.classList.contains('mobile-show')) box.classList.remove('mobile-show');
+        });
+        // Tippen neben die Regeln oder Escape schließt sie
+        document.addEventListener('click', function(e) {
+            var box = document.getElementById('globalInfoBox');
+            if (!box || !box.classList.contains('mobile-show')) return;
+            if (box.contains(e.target)) return;
+            var t = e.target.closest ? e.target.closest('[onclick*="toggleMobileInfo"]') : null;
+            if (t) return;
+            toggleMobileInfo(false);
+        }, true);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { var box = document.getElementById('globalInfoBox'); if (box && box.classList.contains('mobile-show')) toggleMobileInfo(false); }
+        });
 
         function toggleA11yMode(mode) {
             var settings = loadA11ySettings();
@@ -2154,14 +2179,22 @@
             Music.play('lobby');
             // Falls AudioContext suspended (Browser-Policy), bei erstem Klick/Touch/Taste erneut starten
             var startMusic = function() {
-                if (Music.ctx && Music.ctx.state === 'suspended') {
-                    Music.ctx.resume().then(function() { Music._track = null; Music.current = null; Music.play('lobby'); });
-                } else if (Music.current !== 'lobby') {
-                    Music.play('lobby');
+                var done = function() {
+                    document.removeEventListener('click', startMusic);
+                    document.removeEventListener('touchstart', startMusic);
+                    document.removeEventListener('keydown', startMusic);
+                };
+                // Fernseher-Anzeige oder Handy am Fernseher: dort regelt tvAudio den Ton
+                if (typeof TV !== 'undefined' && (TV.isDisplay || TV.connected)) { done(); return; }
+                var sctx = SFX._getCtx(); if (sctx && sctx.state === 'suspended') { try { sctx.resume(); } catch (e) {} }
+                var ctx = Music._getCtx();
+                if (ctx && ctx.state === 'suspended') {
+                    // Erst aufräumen, wenn der Browser den Ton wirklich freigibt – sonst beim nächsten Tippen nochmal
+                    ctx.resume().then(function() { if (ctx.state !== 'running') return; Music.current = null; Music.play(Music._track || 'lobby'); done(); }).catch(function() {});
+                } else {
+                    if (!Music.current) Music.play(Music._track || 'lobby');
+                    done();
                 }
-                document.removeEventListener('click', startMusic);
-                document.removeEventListener('touchstart', startMusic);
-                document.removeEventListener('keydown', startMusic);
             };
             document.addEventListener('click', startMusic);
             document.addEventListener('touchstart', startMusic);
@@ -6799,6 +6832,8 @@
             }
             if (g.state === GameState.CharacterSelect) snap.sel = String((g.selectingForPlayer === 1 ? g.player1.name : g.player2.name) || '').slice(0, 24);
             snap.online = !!g.onlineMode;
+            var nowMs = Date.now();
+            snap.au = { m: TV.musicTrack, s: TV.sfxLog.filter(function(e) { return nowMs - e.id < 4000; }) };
             if (g.state === GameState.OnlineWaiting && g.roomCode) snap.room = String(g.roomCode).slice(0, 8);
             return snap;
         }
@@ -6830,7 +6865,101 @@
             TV.connected = on;
             document.body.classList.toggle('tv-linked', !!on);
             if (!on) TV.passive = false;
+            tvAudioLinkChanged(on);
             try { if (on && !TV.passive) localStorage.setItem('wuerfelspiel_tvcode', TV.code); else if (!on) localStorage.removeItem('wuerfelspiel_tvcode'); } catch (e) {}
+        }
+
+        // ===== Ton & Musik nur aus dem Fernseher (v2.9) =====
+        // Ist ein Handy mit dem Fernseher gekoppelt, bleibt es stumm. Das steuernde Handy
+        // schickt Musikstück und Klänge im Spielstand mit, der Fernseher spielt sie ab.
+        // Die Ton-/Musik-Schalter am Handy gelten damit auch für den Fernseher.
+        TV.sfxLog = []; TV.sfxLastId = 0; TV.musicTrack = null;
+        function tvAudioOnTv() { return !TV.isDisplay && !!TV.connected; }
+        function tvMusicAllowed() { var sep = loadA11ySettings().separatevolume; return !(SFX.musicMuted || (!sep && SFX.muted)); }
+        (function() {
+            ['roll', 'attack', 'heal', 'collect', 'click', 'victory', 'defeat', 'coinFlip'].forEach(function(n) {
+                var orig = SFX[n]; if (typeof orig !== 'function') return;
+                SFX[n] = function() {
+                    if (tvAudioOnTv()) {
+                        if (TV.passive) return; // zweites Handy: Ton kommt über das erste Handy zum TV
+                        var sep = loadA11ySettings().separatevolume;
+                        if (sep ? SFX.sfxMuted : SFX.muted) return;
+                        var id = Math.max(Date.now(), TV.sfxLastId + 1); TV.sfxLastId = id;
+                        TV.sfxLog.push({ n: n, id: id });
+                        if (TV.sfxLog.length > 8) TV.sfxLog.shift();
+                        tvSendState(true);
+                        return;
+                    }
+                    return orig.apply(SFX, arguments);
+                };
+            });
+            var origPlay = Music.play, origStop = Music.stop;
+            Music._localPlay = origPlay; Music._localStop = origStop;
+            Music.play = function(track) {
+                if (tvAudioOnTv()) {
+                    this._track = track;
+                    if (this.current) origStop.call(this);
+                    TV.musicTrack = tvMusicAllowed() ? track : null;
+                    tvSendState();
+                    return;
+                }
+                return origPlay.apply(this, arguments);
+            };
+            Music.stop = function() {
+                if (tvAudioOnTv()) { if (this.current) origStop.call(this); TV.musicTrack = null; tvSendState(); return; }
+                return origStop.apply(this, arguments);
+            };
+        })();
+        function tvAudioLinkChanged(on) {
+            if (TV.isDisplay) return;
+            if (on) {
+                // Handy verstummt, der Fernseher übernimmt das aktuelle Stück
+                if (Music.current) Music._localStop.call(Music);
+                TV.musicTrack = (tvMusicAllowed() && Music._track) ? Music._track : null;
+            } else {
+                TV.musicTrack = null;
+                Music.current = null;
+                if (Music._track) Music.play(Music._track);
+            }
+        }
+        // Am Fernseher: empfangene Musik/Klänge abspielen
+        TV.playingMusic = undefined; TV.heardSfx = 0;
+        function tvApplyAudio(au) {
+            if (!au) return;
+            var m = au.m || null;
+            if (m !== TV.playingMusic) {
+                TV.playingMusic = m;
+                if (m) { Music.current = null; Music.play(m); } else Music.stop();
+            }
+            var list = au.s || [], now = Date.now();
+            for (var i = 0; i < list.length; i++) {
+                var e = list[i];
+                if (!e || !(e.id > TV.heardSfx)) continue;
+                var fresh = !TV.heardSfx ? false : true; // nach Neuladen alte Klänge nicht nachspielen
+                TV.heardSfx = e.id;
+                if (fresh && typeof SFX[e.n] === 'function') { try { SFX[e.n](); } catch (x) {} }
+            }
+            if (!TV.heardSfx) TV.heardSfx = 1;
+        }
+        function tvAudioUnlock() {
+            var mc = Music._getCtx(), sc = SFX._getCtx();
+            try { if (sc && sc.state === 'suspended') sc.resume(); } catch (e) {}
+            if (mc && mc.state === 'suspended') {
+                mc.resume().then(function() {
+                    if (mc.state === 'running' && TV.playingMusic) { Music.current = null; Music.play(TV.playingMusic); }
+                    tvSoundHint();
+                }).catch(function() {});
+            }
+            tvSoundHint();
+        }
+        function tvSoundHint() {
+            if (!TV.isDisplay) return;
+            var el = document.getElementById('tvSound');
+            if (!el) { el = document.createElement('div'); el.id = 'tvSound'; el.className = 'tv-sound-hint'; document.body.appendChild(el); }
+            var mc = Music.ctx;
+            var locked = !mc || mc.state !== 'running';
+            el.innerHTML = '🔇 Für Ton und Musik einmal <b>OK</b> auf der Fernbedienung drücken';
+            el.style.display = locked ? 'block' : 'none';
         }
 
         Game.prototype.showTvConnect = function() {
@@ -6953,7 +7082,12 @@
             TV.socket.on('disconnect', function() { tvSetStatus('📡 Verbindung unterbrochen – verbinde neu…'); });
             TV.socket.on('tvPaired', function() { TV.phone = true; tvSetStatus(''); if (!TV.lastState) tvRenderWaiting(true); });
             TV.socket.on('tvPhoneLeft', function() { TV.phone = false; tvSetStatus('📱 Handy getrennt – warte, bis es sich wieder verbindet (Code ' + tvEsc(TV.code) + ')'); });
-            TV.socket.on('tvState', function(s) { TV.phone = true; tvSetStatus(''); TV.lastState = s; tvRenderState(s); });
+            TV.socket.on('tvState', function(s) { TV.phone = true; tvSetStatus(''); TV.lastState = s; tvApplyAudio(s.au); tvRenderState(s); });
+            // Der Fernseher bestimmt nicht selbst über Stummschaltung – das macht das Handy
+            SFX.muted = false; SFX.sfxMuted = false; SFX.musicMuted = false;
+            Music._getCtx(); SFX._getCtx();
+            ['keydown', 'click', 'touchstart', 'pointerdown'].forEach(function(ev) { document.addEventListener(ev, tvAudioUnlock, true); });
+            tvSoundHint(); setInterval(tvSoundHint, 1500);
             tvRequestWakeLock();
             document.addEventListener('visibilitychange', function() { if (!document.hidden) tvRequestWakeLock(); });
         }
