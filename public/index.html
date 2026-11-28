@@ -932,6 +932,8 @@
         .name-entry input { width: min(320px, 90%); padding: 10px 12px; font-size: 1.4em; text-align: center; font-family: 'VT323', monospace; background: #0a0814; color: #d4a030; border: 3px solid #3d2d66; }
         .name-entry input:focus { border-color: #d4a030; outline: none; }
         .name-hint { text-align: center; color: #8877aa; margin-top: 8px; }
+        .btn-twophones { border-color: #44ccaa !important; color: #44ccaa !important; }
+        .tv-room span { width: 9vh !important; font-size: 5.5vh !important; }
     </style>
 
 </head>
@@ -1362,7 +1364,9 @@
 
         // ===== BALANCE-WERTE (an einer Stelle, damit Simulation und Spiel dieselben Zahlen nutzen) =====
         // v2.4: Kriegsstrateg*in 5 → 3 Schaden; Taschendieb*in Fähigkeit 2–4 kosten 3 statt 7 FP (Simulation mit echtem Spielcode)
-        var BALANCE = { kriegsstrategDmg: 3, punktBonusSP: 1, raubTransfer: false, abilityCost: [7, 7, 7, 7], costByChar: { 2: [7, 3, 3, 3] } };
+        var BALANCE = { kriegsstrategDmg: 3, punktBonusSP: 1, raubTransfer: false, abilityCost: [7, 7, 7, 7], costByChar: { 2: [7, 3, 3, 3] },
+            // Leichte KI: Wahrscheinlichkeiten für typische Anfängerfehler
+            easyAI: { skipThirdRoll: 0.3, randomAction: 0.1, weakGroup: 0.25 } };
         // Kosten der 4 Fähigkeiten für einen Charakter (Standard: BALANCE.abilityCost)
         function abilityCostFor(character) {
             return (BALANCE.costByChar && BALANCE.costByChar[character]) || BALANCE.abilityCost;
@@ -2327,6 +2331,7 @@
                 '<button class="display-mode-btn' + (TV.connected ? '' : ' active') + '" onclick="if (TV.connected) tvDisconnect();">📱 Nur Handy</button>' +
                 '<button class="display-mode-btn' + (TV.connected ? ' active' : '') + '" onclick="game.showTvConnect()">📺 Mit Fernseher' + (TV.connected ? ' ✓' : '') + '</button></div>' +
                 '<div class="button-group">' +
+                (TV.connected && !TV.passive ? '<button class="btn-main btn-twophones" onclick="game.startTwoPhones()">📱📱 Zu zweit – jede*r am eigenen Handy</button>' : '') +
                 '<button class="btn-main" onclick="game.startGame2Player()">Gegen Spieler*in</button>' +
                 '<button class="btn-main" onclick="game.startGameVsAI()">Gegen KI</button>' +
                 '<button class="btn-main" onclick="game.showOnlineLobby()">🌐 Online spielen</button>' +
@@ -3283,7 +3288,7 @@
                 if (this.isMyTurn()) {
                     onlineBanner = '<div style="text-align:center;padding:8px;background:rgba(' + (document.body.classList.contains('rg-mode') ? '68,136,204,0.3' : '46,125,50,0.3') + ');border:2px solid ' + rgColor('#4caf50') + ';margin-bottom:8px;color:' + rgColor('#4caf50') + ';font-family:Press Start 2P,monospace;font-size:0.6em;line-height:1.4;">🎲 Dein Zug!</div>';
                 } else {
-                    onlineBanner = '<div style="text-align:center;padding:8px;background:rgba(212,160,48,0.2);border:2px solid #d4a030;margin-bottom:8px;color:#d4a030;font-family:Press Start 2P,monospace;font-size:0.6em;line-height:1.4;">⏳ Gegner*in ist am Zug...</div>';
+                    onlineBanner = '<div style="text-align:center;padding:8px;background:rgba(212,160,48,0.2);border:2px solid #d4a030;margin-bottom:8px;color:#d4a030;font-family:Press Start 2P,monospace;font-size:0.6em;line-height:1.4;">⏳ ' + tvEsc(current.name) + ' ist am Zug...</div>';
                     interactiveStyle = ' style="pointer-events:none;opacity:0.45;"';
                 }
             }
@@ -4358,7 +4363,10 @@
         Game.prototype.selectGender = function(idx) {
             if (this.onlineMode) {
                 this.onlineGenders[this.myPlayerNumber] = idx;
-                this.sendOnlineAction({ type: 'selectGender', gender: idx });
+                var onlInp = document.getElementById('playerNameInput');
+                var onlName = onlInp ? cleanPlayerName(onlInp.value) : '';
+                try { localStorage.setItem('wuerfelspiel_name_' + this.myPlayerNumber, onlName); } catch (e) {}
+                this.sendOnlineAction({ type: 'selectGender', gender: idx, name: onlName || cleanPlayerName(this._onlinePlayerName) });
                 // Zeige Wartebildschirm sofort
                 this.render();
                 return;
@@ -5606,9 +5614,10 @@
                 }
             }
 
-            // Dritter Wurf
+            // Dritter Wurf (Leichte KI lässt ihn oft aus – wie ein ungeduldiger Mensch)
+            var skipThird = (this.aiDifficulty === Difficulty.Leicht && Math.random() < BALANCE.easyAI.skipThirdRoll);
             for (var w3 = 0; w3 < diceCount; w3++) {
-                if (!kept2[w3] && this.currentDice[w3] !== -1) {
+                if (!skipThird && !kept2[w3] && this.currentDice[w3] !== -1) {
                     this.currentDice[w3] = Math.floor(Math.random() * 6) + 1;
                 }
             }
@@ -5669,14 +5678,20 @@
             this.render();
 
             // Ausführung über dieselben Regelfunktionen wie bei menschlichen Spieler*innen
-            setTimeout(function() { self._aiExecute(strategy); }, 500);
+            // Leichte KI: macht öfter eine unpassende Wahl
+            var sloppy = (self.aiDifficulty === Difficulty.Leicht);
+            if (sloppy && Math.random() < BALANCE.easyAI.randomAction) {
+                var optsL = ['attack', 'heal', 'ability'];
+                strategy = optsL[Math.floor(Math.random() * optsL.length)];
+            }
+            setTimeout(function() { self._aiExecute(strategy, sloppy); }, 500);
         };
 
         // ===== KI: Aktion mit den echten Spielregeln ausführen =====
         // Vorher rechnete die KI Schaden, Heilung und Punkte selbst aus – mit abweichenden
         // Regeln (z.B. Taschendieb +1 FP extra, Block mit gemischten Würfeln, Heilungs-Manager
         // nur +2 SP). Jetzt markiert sie Würfel wie ein Mensch und ruft dieselbe Logik auf.
-        Game.prototype._aiExecute = function(strategy) {
+        Game.prototype._aiExecute = function(strategy, sloppy) {
             if (this.state !== GameState.Playing) return;
             var ai = this.getCurrentPlayer();
             var d = this.currentDice, n = d.length, i;
@@ -5752,6 +5767,8 @@
             // Angriff
             var ag = groups(true, hasHealMgr);
             if (ag.length > 0) {
+                // Leichte KI: greift manchmal mit einer schwächeren Würfelgruppe an
+                if (sloppy && ag.length > 1 && Math.random() < BALANCE.easyAI.weakGroup) ag.unshift(ag.splice(1 + Math.floor(Math.random() * (ag.length - 1)), 1)[0]);
                 markIdx(ag[0].idx);
                 if (hasDoppel && ag[1]) markIdx(ag[1].idx);
                 if (hasHealMgr) { for (var o = 0; o < n; o++) if (d[o] === 1) this.diceKept[o] = true; }
@@ -6178,6 +6195,17 @@
         };
 
         Game.prototype.renderOnlineWaiting = function() {
+            if (TV.connected) {
+                this.container.innerHTML = '<div class="meta-screen">' +
+                    '<div class="meta-title">📱📱 Warte auf Spieler*in 2…</div>' +
+                    '<div style="text-align:center;margin:20px 0;line-height:1.5;">' +
+                    '<div style="font-size:1.3em;color:#d4c8e0;">Spieler*in 2 scannt den <b>QR-Code am Fernseher</b>.</div>' +
+                    '<div style="color:#8877aa;margin:14px 0 6px;">Oder am zweiten Handy: „Online spielen“ → Raum beitreten mit Code</div>' +
+                    '<div style="font-size:2.2em;font-family:Press Start 2P,monospace;color:#d4a030;letter-spacing:8px;margin:10px 0;">' + tvEsc(this.roomCode) + '</div>' +
+                    '<div style="margin:16px 0;font-size:1.5em;">⏳</div></div>' +
+                    '<button class="btn-back-meta" onclick="game.leaveOnlineRoom()">← Abbrechen</button></div>';
+                return;
+            }
             this.container.innerHTML = '<div class="meta-screen">' +
                 '<div class="meta-title">🌐 Warte auf Mitspieler*in...</div>' +
                 '<div style="text-align:center;margin:30px 0;">' +
@@ -6270,6 +6298,34 @@
             var self = this;
             showScroll(msg, '⚠️');
             afterScroll(function() { self.showMainMenu(); });
+        };
+
+        // Zwei Handys + Fernseher: Online-Raum anlegen, Fernseher zeigt den Beitritts-QR-Code
+        Game.prototype.startTwoPhones = function() {
+            var saved = ''; try { saved = localStorage.getItem('wuerfelspiel_name_1') || ''; } catch (e) {}
+            this._onlinePlayerName = cleanPlayerName(saved) || getActiveProfileName();
+            if (!this.initSocket()) return;
+            var self = this;
+            this.socket.emit('createRoom', function(data) {
+                if (data && data.code) { self.roomCode = data.code; self.myPlayerNumber = 1; self.state = GameState.OnlineWaiting; self.render(); }
+            });
+        };
+
+        // Zweites Handy: Beitritt über den QR-Code am Fernseher (?raum=CODE&fernseher=TVCODE)
+        Game.prototype.joinTwoPhones = function(room, tvCode) {
+            var saved = ''; try { saved = localStorage.getItem('wuerfelspiel_name_2') || ''; } catch (e) {}
+            this._onlinePlayerName = cleanPlayerName(saved) || getActiveProfileName();
+            if (!this.initSocket()) return;
+            var self = this;
+            // Mit dem Fernseher nur „passiv“ koppeln: Steuer-Ansicht am Handy, den Spielstand schickt Handy 1
+            if (/^\d{4}$/.test(tvCode || '') && tvEnsureSocket()) {
+                TV.passive = true;
+                TV.socket.emit('tvJoin', tvCode, function(res) { if (res && res.ok) { TV.code = tvCode; tvSetLinked(true); game.render(); } else TV.passive = false; });
+            }
+            this.socket.emit('joinRoom', room, function(data) {
+                if (!data || data.error) { showScroll('❌ ' + ((data && data.error) || 'Beitritt fehlgeschlagen') + ' – bitte den QR-Code erneut scannen.', '⚠️'); return; }
+                self.roomCode = room; self.myPlayerNumber = 2;
+            });
         };
 
         Game.prototype.createOnlineRoom = function() {
@@ -6449,6 +6505,9 @@
                     if (action.gender === 0) p.name = 'Spieler ' + action.player;
                     else if (action.gender === 1) p.name = 'Spielerin ' + action.player;
                     else p.name = 'Spieler*in ' + action.player;
+                    // Eigener Name der Mitspieler*in (bereinigt – landet per innerHTML im Spiel)
+                    var sentName = cleanPlayerName(action.name);
+                    if (sentName) p.name = sentName;
                     // Beide bereit? Spiel starten!
                     if (this.onlineReady[1] && this.onlineReady[2]) {
                         this.startBattle();
@@ -6739,11 +6798,13 @@
                 }
             }
             if (g.state === GameState.CharacterSelect) snap.sel = String((g.selectingForPlayer === 1 ? g.player1.name : g.player2.name) || '').slice(0, 24);
+            snap.online = !!g.onlineMode;
+            if (g.state === GameState.OnlineWaiting && g.roomCode) snap.room = String(g.roomCode).slice(0, 8);
             return snap;
         }
 
         function tvSendState(now) {
-            if (!TV.connected || !TV.socket) return;
+            if (!TV.connected || !TV.socket || TV.passive) return;
             if (TV.sendTimer) { clearTimeout(TV.sendTimer); TV.sendTimer = null; }
             var send = function() { TV.sendTimer = null; try { TV.socket.emit('tvState', tvSnapshot()); } catch (e) {} };
             if (now) send(); else TV.sendTimer = setTimeout(send, 60);
@@ -6768,7 +6829,8 @@
         function tvSetLinked(on) {
             TV.connected = on;
             document.body.classList.toggle('tv-linked', !!on);
-            try { if (on) localStorage.setItem('wuerfelspiel_tvcode', TV.code); else localStorage.removeItem('wuerfelspiel_tvcode'); } catch (e) {}
+            if (!on) TV.passive = false;
+            try { if (on && !TV.passive) localStorage.setItem('wuerfelspiel_tvcode', TV.code); else if (!on) localStorage.removeItem('wuerfelspiel_tvcode'); } catch (e) {}
         }
 
         Game.prototype.showTvConnect = function() {
@@ -7000,13 +7062,13 @@
             if (s.state === 'Playing' || s.state === 'GameOver') {
                 var cur = s.p[s.cur] || s.p[0];
                 html = '<div class="tv-board">' +
-                    '<div class="tv-top"><span>Runde ' + (Math.floor((s.turn || 0) / 2) + 1) + (s.vsAI ? ' · KI ' + tvEsc(s.diff || '') : '') + '</span>' +
+                    '<div class="tv-top"><span>Runde ' + (Math.floor((s.turn || 0) / 2) + 1) + (s.vsAI ? ' · KI ' + tvEsc(s.diff || '') : '') + (s.online ? ' · 📱 vs 📱' : '') + '</span>' +
                     '<span class="tv-top-turn">Am Zug: <b>' + tvEsc(cur.name) + '</b></span>' +
                     '<span>Würfe übrig: <b>' + s.rr + '</b></span></div>' +
                     '<div class="tv-main">' + tvPlayerPanel(s.p[0], 0, s) +
                     '<div class="tv-center"><div class="tv-action">' + tvActionText(s) + '</div>' +
                     '<div class="tv-dice">' + tvDice(s) + '</div>' +
-                    '<div class="tv-hint">📱 Steuerung am Handy</div></div>' +
+                    '<div class="tv-hint">' + (s.online ? '📱 ' + tvEsc(cur.name) + ' steuert am eigenen Handy' : '📱 Steuerung am Handy') + '</div></div>' +
                     tvPlayerPanel(s.p[1], 1, s) + '</div></div>';
                 if (s.state === 'GameOver') {
                     var trans = s.p[0].sp >= 55 || s.p[1].sp >= 55;
@@ -7014,8 +7076,16 @@
                     html += '<div class="tv-overlay show"><div class="tv-overlay-box win"><div class="tv-overlay-icon">' + (trans ? '🌟' : '🏆') + '</div>' +
                         '<div class="tv-overlay-text">' + tvEsc(w.name) + ' gewinnt!<br><small>' + (trans ? 'Transzendenz-Sieg mit 55 SP' : 'Elimination') + '</small></div></div></div>';
                 }
+            } else if (s.state === 'OnlineWaiting' && s.room) {
+                var joinUrl = location.origin + location.pathname + '?raum=' + encodeURIComponent(s.room) + '&fernseher=' + encodeURIComponent(TV.code || '');
+                var qr2 = '';
+                if (typeof qrcode === 'function') { try { var q2 = qrcode(0, 'M'); q2.addData(joinUrl); q2.make(); qr2 = '<div class="tv-qr">' + q2.createSvgTag({ cellSize: 8, margin: 2, scalable: true }) + '</div>'; } catch (e) {} }
+                html = '<div class="tv-wait"><div class="tv-logo">📱 vs 📱</div><div class="tv-pair">' + qr2 +
+                    '<div class="tv-pair-right"><div class="tv-pair-step"><b>Spieler*in 2:</b><br>QR-Code mit der Handy-Kamera scannen</div>' +
+                    '<div class="tv-pair-or">– oder im Spiel „Online spielen“ → Raum beitreten –</div>' +
+                    '<div class="tv-code tv-room">' + String(s.room).split('').map(function(c) { return '<span>' + tvEsc(c) + '</span>'; }).join('') + '</div></div></div></div>';
             } else if (s.state === 'CharacterSelect') {
-                html = '<div class="tv-select"><div class="tv-select-title">' + tvEsc(s.sel) + ' wählt einen Charakter</div><div class="tv-select-grid">';
+                html = '<div class="tv-select"><div class="tv-select-title">' + (s.online ? 'Beide wählen jetzt am eigenen Handy ihren Charakter' : tvEsc(s.sel) + ' wählt einen Charakter') + '</div><div class="tv-select-grid">';
                 for (var ch = 0; ch < 4; ch++) {
                     html += '<div class="tv-select-card"><div class="tv-avatar">' + CHAR_SVGS[TV_IMG[ch]] + '</div><div class="tv-pchar">' + tvCharName(ch, 2) + '</div>' +
                         '<div class="tv-abs">' + tvAbilities({ ch: ch, g: 2, un: [false, false, false, false], pr: [0, 0, 0, 0] }, true) + '</div></div>';
@@ -7305,6 +7375,12 @@
             tvInitDisplay();
         } else {
             var joinCode = urlParam('verbinde');
+            var roomJoin = urlParam('raum'), roomTv = urlParam('fernseher');
+            if (roomJoin && /^[A-Z0-9]{4,8}$/i.test(roomJoin)) {
+                try { history.replaceState(null, '', location.pathname); } catch (e) {}
+                joinCode = 'used';
+                setTimeout(function() { game.joinTwoPhones(roomJoin.toUpperCase(), roomTv); }, 0);
+            }
             if (urlParam('fb') !== null) remoteEnable();
             if (isTvBrowser() && !joinCode) {
                 // Auf dem Fernseher gleich fragen, wie gespielt werden soll – Pfeiltasten funktionieren sofort
@@ -7314,7 +7390,7 @@
             } else {
                 game.render();
             }
-            if (joinCode && /^\d{4}$/.test(joinCode)) {
+            if (joinCode && joinCode !== 'used' && /^\d{4}$/.test(joinCode)) {
                 // Handy hat den QR-Code gescannt: direkt verbinden
                 try { history.replaceState(null, '', location.pathname); } catch (e) {}
                 if (tvEnsureSocket()) {

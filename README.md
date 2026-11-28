@@ -561,6 +561,8 @@ Dann öffnen: http://localhost:3000 (inkl. Online-Multiplayer im LAN)
 2. **Handy**: QR-Code mit der Kamera scannen – oder `wuerfelspiel.onrender.com` öffnen → **📺 Mit Fernseher** → Code eingeben.
 
 **Ohne Handy:** Am Fernseher „Mit der Fernbedienung“ wählen und mit Pfeiltasten + OK spielen.
+
+**Zu zweit mit zwei Handys:** Handy 1 wie oben koppeln → im Menü **📱📱 Zu zweit – jede*r am eigenen Handy** → Spieler*in 2 scannt den neuen QR-Code am Fernseher.
 3. Am Handy ein Spiel starten. Der Fernseher zeigt Spielbrett, Charakterwahl, Meldungen und Sieg; am Handy wird nur gesteuert.
 
 Der Fernseher-Modus braucht den Server (Render). „📱 Nur Handy“ funktioniert auch offline als einzelne HTML-Datei.
@@ -620,6 +622,12 @@ Wuerfelspiel_dice/
 ---
 
 ## Changelog
+
+### v2.8 — Zwei Handys am Fernseher & leichtere KI
+
+- 📱📱 **Gegeneinander mit je einem Handy**: Handy 1 koppelt per QR-Code mit dem Fernseher und wählt „Zu zweit – jede*r am eigenen Handy“. Der Fernseher zeigt einen zweiten QR-Code für Spieler*in 2. Jede*r steuert am eigenen Handy, der Fernseher zeigt das Spielbrett.
+- ✏️ Eigene Namen jetzt auch online („⏳ Anna ist am Zug…“).
+- 🤖 **KI „Leicht“ ist jetzt wirklich leicht**: Sie würfelt manchmal nur zweimal, wählt gelegentlich eine unpassende Aktion und greift nicht immer mit der besten Gruppe an. Vorher waren „Leicht“ und „Mittel“ identisch. Simulation: Anfänger*innen gewinnen 85 %, Gelegenheitsspieler*innen 91 % (vorher 57 % / 72 %). Werte in `BALANCE.easyAI`.
 
 ### v2.7 — Fernseher-Feinschliff
 

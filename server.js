@@ -34,6 +34,15 @@ const rooms = {};
 // Das Handy koppelt sich mit dem Code und schickt bei jeder Änderung den Spielstand.
 // tvRooms[code] = { tv: socketId, graceTimer }
 const tvRooms = {};
+// Meldet dem Fernseher „Handy getrennt“ nur, wenn kein Handy mehr gekoppelt ist
+function notifyIfNoPhoneLeft(code) {
+    const members = io.sockets.adapter.rooms.get('tv:' + code);
+    const tvr = tvRooms[code];
+    let phones = 0;
+    if (members) members.forEach((id) => { if (!tvr || id !== tvr.tv) phones++; });
+    if (phones === 0) io.to('tv:' + code).emit('tvPhoneLeft');
+}
+
 function generateTvCode() {
     let code;
     do { code = String(Math.floor(1000 + Math.random() * 9000)); } while (tvRooms[code]);
@@ -150,9 +159,10 @@ io.on('connection', (socket) => {
 
     socket.on('tvLeave', () => {
         if (socket.data.tvRole === 'phone' && socket.data.tvCode) {
-            socket.to('tv:' + socket.data.tvCode).emit('tvPhoneLeft');
-            socket.leave('tv:' + socket.data.tvCode);
+            const code = socket.data.tvCode;
+            socket.leave('tv:' + code);
             socket.data.tvCode = null; socket.data.tvRole = null;
+            notifyIfNoPhoneLeft(code);
         }
     });
 
@@ -214,7 +224,7 @@ io.on('connection', (socket) => {
         const tvCode = socket.data.tvCode;
         if (tvCode && tvRooms[tvCode]) {
             if (socket.data.tvRole === 'phone') {
-                socket.to('tv:' + tvCode).emit('tvPhoneLeft');
+                notifyIfNoPhoneLeft(tvCode);
             } else if (socket.data.tvRole === 'tv') {
                 const tvr = tvRooms[tvCode];
                 tvr.graceTimer = setTimeout(() => {
