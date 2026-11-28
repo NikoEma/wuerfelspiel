@@ -724,6 +724,11 @@
             .character-grid.show-desc .char-abil-desc { display: inline; }
             .character-grid.show-desc .char-abil-br { display: inline; }
             .btn-select { width: 100%; padding: 8px; margin-top: 6px; }
+            .name-entry { margin: 4px auto 2px; }
+            .name-entry input { font-size: 1.2em; padding: 8px; }
+            .name-hint { margin-top: 4px; }
+            .gender-grid { margin: 10px auto; gap: 10px; }
+            .gender-btn { min-height: 64px; padding: 10px; }
             /* Kampf: Reihenfolge Status → Spieler → Aktion → Würfel (unten fixiert) */
             .battle-screen { min-height: calc(100vh - 8px); min-height: calc(100dvh - 8px); }
             .battle-header { order: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; text-align: left; }
@@ -860,7 +865,7 @@
         body.remote-mode #gameContainer { max-width: 1500px; }
         body.remote-mode .a11y-toggle, body.remote-mode .info-toggle-mobile { display: none !important; }
         body.remote-mode .info-box { display: none !important; }
-        body.remote-mode :focus { outline: 5px solid #44ccaa !important; outline-offset: 4px; box-shadow: 0 0 0 9px rgba(68,204,170,0.25) !important; position: relative; z-index: 3; }
+        body.remote-mode :focus { outline: 5px solid #44ccaa !important; outline-offset: 4px; box-shadow: 0 0 0 9px rgba(68,204,170,0.25) !important; }
         body.remote-mode .dice:focus { transform: translateY(-4px); }
         .tv-chooser { text-align: center; padding: 3vh 2vw; }
         .tv-chooser-q { font-size: 1.6em; color: #d4c8e0; margin: 1vh 0 4vh; }
@@ -878,7 +883,57 @@
         .tv-pair-step { font-size: 3.4vh; color: #d4c8e0; line-height: 1.35; }
         .tv-pair-or { font-size: 2.6vh; color: #6a5d8a; }
         .tv-pair .tv-code span { width: 10vh; height: 13vh; font-size: 6.5vh; }
+        /* ===== Fernbedienung v2.7: Kampfbrett, große Schrift, Info-Tafel ===== */
+        body.remote-battle { padding: 0; overflow: hidden; display: block; font-size: 2.4vh; }
+        body.remote-battle #gameContainer { max-width: none; width: 100vw; height: 100vh; min-height: 0; border: none; box-shadow: none; padding: 2vh 2.5vw; zoom: 1; background: radial-gradient(ellipse at 50% 40%, #1d1630 0%, #0a0814 75%); }
+        body.remote-mode:not(.remote-battle) #gameContainer { zoom: 1.3; max-width: 1400px; }
+        body.remote-mode:not(.remote-battle) { align-items: flex-start; padding-top: 10px; }
+        body.remote-mode .display-mode { display: none; }
+        body.remote-mode .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+        body.remote-mode .button-group { gap: 10px; margin: 16px 0; }
+        body.remote-mode .character-card { min-height: 0; }
+        body.remote-mode .character-image { height: 110px; }
+        body.remote-mode .gender-grid, body.remote-mode .difficulty-grid { margin: 20px auto; }
+        .rb-board { gap: 1.6vh; }
+        .rb-board .tv-main { grid-template-columns: 1fr 1.5fr 1fr; }
+        .rb-board .tv-player { opacity: 0.85; }
+        .rb-board .tv-player.active { opacity: 1; }
+        button.tv-ab { display: block; width: 100%; text-align: left; font-family: 'VT323', monospace; background: transparent; border: none; border-left: 0.5vh solid #3d2d66; cursor: pointer; }
+        button.tv-ab.on { border-left-color: #d4a030; background: rgba(212,160,48,0.1); }
+        button.tv-ab:hover, button.tv-ab:focus { background: rgba(68,204,170,0.15); }
+        .rb-center { gap: 2.4vh; justify-content: flex-start; padding-top: 1vh; }
+        .rb-acts { display: flex; gap: 1.2vw; width: 100%; }
+        .rb-act { flex: 1; min-height: 8vh; font-size: 3.2vh; font-family: 'VT323', monospace; background: #1e1832; color: #d4a030; border: 0.5vh solid #3d2d66; cursor: pointer; box-shadow: 0.5vh 0.5vh 0 #000; }
+        .rb-act.active { border-color: #d4a030; background: #261f42; color: #fff; }
+        .rb-act.locked, .rb-act:disabled { opacity: 0.35; cursor: default; }
+        .rb-dice { gap: 1.6vh; }
+        .rb-slot { display: flex; flex-direction: column; align-items: center; gap: 0.8vh; }
+        button.rb-die { cursor: pointer; padding: 0; font-family: 'VT323', monospace; }
+        button.rb-die:disabled { cursor: default; }
+        button.rb-die.eligible { border-color: #d4a030; box-shadow: 0.7vh 0.7vh 0 #000, 0 0 2.5vh rgba(212,160,48,0.6); }
+        .rb-reroll { font-size: 2.6vh; padding: 0.4vh 1.2vh; background: #1e1832; color: #d4a030; border: 0.3vh solid #d4a030; cursor: pointer; }
+        .rb-ctrl { display: flex; gap: 1.5vw; width: 100%; margin-top: auto; }
+        .rb-btn { flex: 1; min-height: 10vh; font-size: 3.6vh; white-space: nowrap; padding: 0 1vw; font-family: 'VT323', monospace; border: 0.6vh solid #3d2d66; cursor: pointer; box-shadow: 0.6vh 0.6vh 0 #000; background: #1e1832; color: #d4a030; }
+        .rb-btn.roll { background: #0d2a25; border-color: #44ccaa; color: #44ccaa; }
+        .rb-btn.exec { background: #3a1a1a; border-color: #cc4444; color: #ff7777; }
+        .rb-btn:disabled { opacity: 0.35; cursor: default; }
+        .rb-bar { display: flex; gap: 1vw; justify-content: center; }
+        .rb-small { min-height: 6vh; padding: 0 2vw; font-size: 2.6vh; font-family: 'VT323', monospace; background: #141020; color: #8877aa; border: 0.4vh solid #3d2d66; cursor: pointer; }
+        body.remote-mode .scroll-parchment { transform: scale(1.5); }
+        .remote-info { position: fixed; inset: 0; z-index: 3000; background: rgba(5,3,12,0.75); display: none; align-items: center; justify-content: center; }
+        .remote-info.show { display: flex; }
+        .remote-info-box { background: #1e1832; border: 6px solid #d4a030; box-shadow: 10px 10px 0 #000; padding: 4vh 4vw; max-width: 75vw; color: #d4c8e0; font-size: 3.6vh; line-height: 1.4; text-align: center; }
+        .remote-info-title { color: #d4a030; font-size: 5vh; margin-bottom: 2vh; }
+        .remote-info-body p { margin: 1.5vh 0; }
+        .remote-info-small { color: #8877aa; font-size: 0.75em; }
+        .remote-info-close { margin-top: 2vh; min-height: 8vh; padding: 0 4vw; font-size: 3.6vh; font-family: 'VT323', monospace; background: #261f42; color: #fff; border: 5px solid #d4a030; cursor: pointer; }
+        .name-entry { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px auto 4px; }
+        .name-entry label { color: #8877aa; }
+        .name-entry input { width: min(320px, 90%); padding: 10px 12px; font-size: 1.4em; text-align: center; font-family: 'VT323', monospace; background: #0a0814; color: #d4a030; border: 3px solid #3d2d66; }
+        .name-entry input:focus { border-color: #d4a030; outline: none; }
+        .name-hint { text-align: center; color: #8877aa; margin-top: 8px; }
     </style>
+
 </head>
 <body>
     <div id="globalInfoBox" class="info-box">
@@ -1345,7 +1400,7 @@
             ctx: null,
             muted: false,
             sfxMuted: false,
-            musicMuted: false,
+            musicMuted: (function() { try { return localStorage.getItem('wuerfelspiel_music_off') === '1'; } catch (e) { return false; } })(),
             _getCtx: function() {
                 if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
                 return this.ctx;
@@ -1493,7 +1548,7 @@
             },
             toggle: function() { this.muted = !this.muted; if (this.muted) Music.stop(); else Music._restart(); return this.muted; },
             toggleSfx: function() { this.sfxMuted = !this.sfxMuted; return this.sfxMuted; },
-            toggleMusic: function() { this.musicMuted = !this.musicMuted; if (this.musicMuted) Music.stop(); else Music._restart(); return this.musicMuted; }
+            toggleMusic: function() { this.musicMuted = !this.musicMuted; try { localStorage.setItem('wuerfelspiel_music_off', this.musicMuted ? '1' : '0'); } catch (e) {} if (this.musicMuted) Music.stop(); else Music._restart(); return this.musicMuted; }
         };
 
         // ===== SOUND-PACK DISPATCH =====
@@ -1669,7 +1724,7 @@
             play: function(track) {
                 this._track = track;
                 var sep = loadA11ySettings().separatevolume;
-                if (sep ? SFX.musicMuted : SFX.muted) return;
+                if (SFX.musicMuted || (!sep && SFX.muted)) return;
                 if (this.current === track) return;
                 this.stop();
                 var ctx = this._getCtx();
@@ -1706,7 +1761,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'lobby') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'lobby') return;
                     var currentPhrase = phrases[phraseIdx % phrases.length];
                     var f = currentPhrase[noteInPhrase % currentPhrase.length];
                     // Hauptmelodie: Sine
@@ -1756,7 +1811,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'battle') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'battle') return;
                     var mel = (phrase % 2 === 0) ? phraseA : phraseB;
                     var bas = (phrase % 2 === 0) ? bassA : bassB;
                     var f = mel[idx % mel.length];
@@ -1800,7 +1855,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'lobby') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'lobby') return;
                     var f = notes[idx % notes.length];
                     var o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'triangle'; o.frequency.value = f;
@@ -1824,7 +1879,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'battle') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'battle') return;
                     var f = notes[idx % notes.length];
                     var o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'triangle'; o.frequency.value = f;
@@ -1857,7 +1912,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'lobby') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'lobby') return;
                     var f = notes[idx % notes.length];
                     var o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'square'; o.frequency.value = f;
@@ -1879,7 +1934,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'battle') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'battle') return;
                     var f = notes[idx % notes.length];
                     var o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'square'; o.frequency.value = f;
@@ -1912,7 +1967,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'lobby') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'lobby') return;
                     var f = notes[idx % notes.length];
                     var o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'sawtooth'; o.frequency.value = f;
@@ -1938,7 +1993,7 @@
                 self._nodes.push({ gain: mg });
                 function tick() {
                     var _sep = loadA11ySettings().separatevolume;
-                    if ((_sep ? SFX.musicMuted : SFX.muted) || self.current !== 'battle') return;
+                    if ((SFX.musicMuted || (!_sep && SFX.muted)) || self.current !== 'battle') return;
                     var f = notes[idx % notes.length];
                     var o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'sawtooth'; o.frequency.value = f;
@@ -2008,6 +2063,11 @@
                 return value[idx] || value[2];
             }
             return value;
+        }
+
+        // Spielername: nur sichere Zeichen (Namen landen per innerHTML im Spiel und auf dem Fernseher)
+        function cleanPlayerName(v) {
+            return String(v || '').replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
         }
 
         // ===== PLAYER =====
@@ -2279,6 +2339,7 @@
                 '<button class="btn-main" onclick="game.showWheel()">🎡 Glücksrad</button>' +
                 '<button class="btn-main" onclick="game.showProfileSelect()">👤 Profile</button>' +
                 '<button class="btn-main" onclick="game.showAccessibility()">👓 Barrierefreiheit</button>' +
+                '<button class="btn-main" onclick="SFX.toggleMusic(); game.render();">' + (SFX.musicMuted ? '🎵 Musik: aus' : '🎵 Musik: an') + '</button>' +
                 '<button class="btn-main" onclick="game.showTvChooser()">📺 Dies ist der Fernseher</button></div></div></div>';
         };
 
@@ -3076,8 +3137,13 @@
             }
             var pName = this.selectingForPlayer === 1 ? this.player1.name : this.player2.name;
             var g = [{n:'Männlich',s:'♂'},{n:'Weiblich',s:'♀'},{n:'Divers',s:'⚧'}];
+            var savedName = ''; try { savedName = localStorage.getItem('wuerfelspiel_name_' + this.selectingForPlayer) || ''; } catch (e) {}
+            var who = this.vsAI ? 'Dein Name' : ('Name von Spieler*in ' + this.selectingForPlayer);
             var h = '<div class="selection-screen"><button class="btn-back" onclick="game.goBack()">← Zurück</button>' +
-                '<div class="screen-title">' + pName + ' - Wähle dein Geschlecht!</div><div class="gender-grid">';
+                '<div class="screen-title">' + (this.vsAI ? 'Wie heißt du?' : 'Spieler*in ' + this.selectingForPlayer + ': Wie heißt du?') + '</div>' +
+                '<div class="name-entry"><label for="playerNameInput">' + who + '</label>' +
+                '<input id="playerNameInput" type="text" maxlength="14" autocomplete="off" placeholder="z.B. Niko" value="' + tvEsc(savedName) + '" /></div>' +
+                '<div class="name-hint">Dann Figur wählen:</div><div class="gender-grid">';
             for (var i = 0; i < g.length; i++) {
                 h += '<button class="gender-btn" onclick="game.selectGender(' + i + ')"><div class="gender-symbol">' + g[i].s + '</div><div>' + g[i].n + '</div></button>';
             }
@@ -3188,14 +3254,15 @@
 
             btns += '</div>';
             var alwaysBtns = '<div class="actions-container util-row" style="margin-top:0;">' +
-                '<button class="btn-action btn-surrender" onclick="game.surrender()">🏳️ Aufgeben</button>' +
-                '<button class="btn-action btn-quit" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;" onclick="game.confirmQuit()">🏠 <span class="lbl-long">Spiel beenden</span><span class="lbl-short">Menü</span></button>';
+                '<button class="btn-action btn-surrender" aria-label="Aufgeben" onclick="game.surrender()">🏳️<span class="lbl-long"> Aufgeben</span></button>' +
+                '<button class="btn-action btn-quit" aria-label="Spiel beenden" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;" onclick="game.confirmQuit()">🏠<span class="lbl-long"> Spiel beenden</span></button>';
             if (loadA11ySettings().separatevolume) {
                 alwaysBtns +=
                     '<button class="btn-action" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggleMusic(); this.textContent = SFX.musicMuted ? \'🎵✖\' : \'🎵\'">' + (SFX.musicMuted ? '🎵✖' : '🎵') + '</button>' +
                     '<button class="btn-action" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggleSfx(); this.textContent = SFX.sfxMuted ? \'🔇\' : \'🔊\'">' + (SFX.sfxMuted ? '🔇' : '🔊') + '</button>';
             } else {
-                alwaysBtns += '<button class="btn-action" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggle(); this.textContent = SFX.muted ? \'🔇\' : \'🔊\'">' + (SFX.muted ? '🔇' : '🔊') + '</button>';
+                alwaysBtns += '<button class="btn-action" aria-label="Musik an/aus" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggleMusic(); this.textContent = SFX.musicMuted ? \'🎵✖\' : \'🎵\'">' + (SFX.musicMuted ? '🎵✖' : '🎵') + '</button>' +
+                    '<button class="btn-action" aria-label="Ton an/aus" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggle(); this.textContent = SFX.muted ? \'🔇\' : \'🔊\'">' + (SFX.muted ? '🔇' : '🔊') + '</button>';
             }
             alwaysBtns += '<button class="btn-action mobile-only" aria-label="Regeln" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="toggleMobileInfo()">📋</button>' +
                 '<button class="btn-action mobile-only" aria-label="Barrierefreiheit" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="toggleA11yPanel()">👓</button>';
@@ -4304,6 +4371,11 @@
                 if (idx === 0) p.name = 'Spieler' + suffix;
                 else if (idx === 1) p.name = 'Spielerin' + suffix;
                 else p.name = 'Spieler*in' + suffix;
+                // Eigener Name (wird gemerkt)
+                var nameInp = document.getElementById('playerNameInput');
+                var own = nameInp ? cleanPlayerName(nameInp.value) : '';
+                try { localStorage.setItem('wuerfelspiel_name_' + this.selectingForPlayer, own); } catch (e) {}
+                if (own) p.name = own;
             }
             if (this.selectingForPlayer === 1) {
                 if (this.vsAI) {
@@ -6789,6 +6861,7 @@
                 } else {
                     origRender.apply(this, arguments);
                 }
+                if (this.state !== GameState.Playing) document.body.classList.remove('remote-battle');
                 if (TV.connected) tvSendState();
                 if (typeof REMOTE !== 'undefined' && REMOTE.on) setTimeout(remoteRestoreFocus, 20);
             };
@@ -6837,6 +6910,7 @@
                     '<div class="tv-wait-text">✅ Handy verbunden!<br>Startet am Handy ein Spiel – „Gegen Spieler*in“ oder „Gegen KI“.</div>'
                   : '<div class="tv-pair">' + tvQrSvg() +
                     '<div class="tv-pair-right"><div class="tv-pair-step">📷 QR-Code mit der Handy-Kamera scannen</div>' +
+                    (tvIsFullscreen() ? '' : '<div class="tv-pair-or">Für Vollbild einmal OK drücken</div>') +
                     '<div class="tv-pair-or">– oder –</div>' +
                     '<div class="tv-pair-step">Am Handy <b>' + tvEsc(location.host) + '</b> öffnen,<br><b>📺 Mit Fernseher</b> wählen und Code eingeben:</div>' +
                     '<div class="tv-code">' + digits + '</div></div></div>') + '</div>';
@@ -6863,18 +6937,19 @@
         }
         var TV_IMG = ['soldat', 'rebell', 'taschendieb', 'quacksalber'];
 
-        function tvAbilities(p, full) {
+        function tvAbilities(p, full, clickIdx) {
             var abs = CHARACTER_ABILITIES[p.ch] || [], cost = abilityCostFor(p.ch), h = '';
             for (var i = 0; i < 4; i++) {
                 if (!abs[i]) continue;
                 var on = p.un && p.un[i];
-                h += '<div class="tv-ab' + (on ? ' on' : '') + '"><span class="tv-ab-name">' + tvEsc(getGenderedText(abs[i].name, p.g)) + (on ? ' ⭐' : ' <span class="tv-ab-prog">' + (p.pr ? p.pr[i] : 0) + '/' + cost[i] + '</span>') + '</span>' +
-                    ((on || full) ? '<span class="tv-ab-desc">' + tvEsc(getGenderedText(abs[i].desc, p.g)) + '</span>' : '') + '</div>';
+                var tag = (clickIdx === undefined) ? 'div' : 'button';
+                h += '<' + tag + ' class="tv-ab' + (on ? ' on' : '') + '"' + (tag === 'button' ? ' onclick="remoteAbilityInfo(' + clickIdx + ',' + i + ')"' : '') + '><span class="tv-ab-name">' + tvEsc(getGenderedText(abs[i].name, p.g)) + (on ? ' ⭐' : ' <span class="tv-ab-prog">' + (p.pr ? p.pr[i] : 0) + '/' + cost[i] + '</span>') + '</span>' +
+                    ((on || full) ? '<span class="tv-ab-desc">' + tvEsc(getGenderedText(abs[i].desc, p.g)) + '</span>' : '') + '</' + tag + '>';
             }
             return h;
         }
 
-        function tvPlayerPanel(p, idx, s) {
+        function tvPlayerPanel(p, idx, s, clickable) {
             var active = s.state === 'Playing' && s.cur === idx;
             var maxHp = Math.max(100, p.hp);
             var ex = Math.max(0, (p.ca || 0) - 2);
@@ -6889,7 +6964,7 @@
                 '<div class="tv-bar-label"><span>🌟 SP</span><b>' + p.sp + ' / 55</b></div>' +
                 '<div class="tv-bar"><div class="tv-bar-fill sp" style="width:' + Math.min(100, p.sp / 55 * 100) + '%"></div></div>' +
                 exTxt +
-                '<div class="tv-abs">' + tvAbilities(p, false) + '</div></div>';
+                '<div class="tv-abs">' + tvAbilities(p, false, clickable ? idx : undefined) + '</div></div>';
         }
 
         function tvDice(s) {
@@ -6997,7 +7072,8 @@
 
         function remoteFocusables() {
             var ov = document.getElementById('scrollOverlay');
-            var root = (ov && ov.classList.contains('show')) ? ov : document;
+            var info = document.getElementById('remoteInfo');
+            var root = (info && info.classList.contains('show')) ? info : (ov && ov.classList.contains('show')) ? ov : document;
             var panel = document.querySelector('.a11y-panel.open, .a11y-panel.show');
             if (root === document && panel) root = panel;
             var list = root.querySelectorAll('button, [tabindex="0"], summary, input, select, a[href]');
@@ -7029,7 +7105,8 @@
             if (REMOTE.lastKey) {
                 for (var i = 0; i < items.length; i++) if (remoteKeyOf(items[i]) === REMOTE.lastKey) { remoteFocus(items[i]); return; }
             }
-            var pref = document.querySelector('.dice[data-eligible="1"]') || document.querySelector('.btn-roll:not([disabled])') ||
+            var pref = document.querySelector('.rb-die.eligible') || document.querySelector('.rb-btn.roll:not([disabled])') || document.querySelector('.rb-act:not([disabled]):not(.locked)') || document.querySelector('.rb-btn.exec') ||
+                       document.querySelector('.dice[data-eligible="1"]') || document.querySelector('.btn-roll:not([disabled])') ||
                        document.querySelector('.btn-select-action:not(.action-locked)') || document.querySelector('.btn-execute') || items[0];
             if (pref && items.indexOf(pref) < 0) pref = items[0];
             remoteFocus(pref);
@@ -7061,6 +7138,8 @@
         }
 
         function remoteBack() {
+            var info = document.getElementById('remoteInfo');
+            if (info && info.classList.contains('show')) { remoteInfoClose(); return; }
             var ov = document.getElementById('scrollOverlay');
             if (ov && ov.classList.contains('show')) { var b = ov.querySelector('.scroll-btn'); if (b) b.click(); return; }
             var back = document.querySelector('.btn-back, .btn-back-meta');
@@ -7105,6 +7184,121 @@
                 '<button class="tv-chooser-btn" onclick="remoteEnable(); game.showMainMenu();"><span class="tv-chooser-icon">🎮</span><b>Mit der Fernbedienung</b><span>Alles direkt am Fernseher: Pfeiltasten zum Auswählen, OK zum Bestätigen.</span></button>' +
                 '</div><div class="tv-chooser-hint">Tipp: Diese Seite als Lesezeichen speichern – dann ist sie mit zwei Klicks wieder da.</div></div>';
         };
+
+        // ===== Vollbild am Fernseher =====
+        function tvIsFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+        function tvToggleFullscreen(force) {
+            var d = document.documentElement;
+            try {
+                if (tvIsFullscreen() && !force) {
+                    var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) ex.call(document);
+                } else if (!tvIsFullscreen()) {
+                    var rq = d.requestFullscreen || d.webkitRequestFullscreen;
+                    if (rq) { var r = rq.call(d); if (r && r.catch) r.catch(function() {}); }
+                }
+            } catch (e) {}
+        }
+        // Beim ersten Klick/OK automatisch Vollbild (Browser erlauben das nur nach einer Eingabe)
+        ['click', 'keydown'].forEach(function(evt) {
+            document.addEventListener(evt, function() {
+                if ((REMOTE.on || TV.isDisplay || isTvBrowser()) && !TV.fsTried) { TV.fsTried = true; tvToggleFullscreen(true); }
+            }, true);
+        });
+
+        // ===== Große Info-Tafel (Fähigkeiten & Regeln am Fernseher lesbar) =====
+        function remoteInfo(title, body) {
+            var el = document.getElementById('remoteInfo');
+            if (!el) {
+                el = document.createElement('div'); el.id = 'remoteInfo'; el.className = 'remote-info';
+                el.setAttribute('role', 'dialog');
+                document.body.appendChild(el);
+            }
+            el.innerHTML = '<div class="remote-info-box"><div class="remote-info-title">' + title + '</div><div class="remote-info-body">' + body + '</div>' +
+                '<button class="remote-info-close" onclick="remoteInfoClose()">OK – Schließen</button></div>';
+            el.classList.add('show');
+            setTimeout(function() { var b = el.querySelector('button'); if (b) remoteFocus(b); }, 20);
+        }
+        function remoteInfoClose() {
+            var el = document.getElementById('remoteInfo');
+            if (el) el.classList.remove('show');
+            setTimeout(remoteRestoreFocus, 20);
+        }
+        function remoteAbilityInfo(pIdx, i) {
+            var p = pIdx === 0 ? game.player1 : game.player2;
+            var ab = (CHARACTER_ABILITIES[p.character] || [])[i]; if (!ab) return;
+            var cost = abilityCostFor(p.character)[i];
+            var state = p.abilityUnlocked[i] ? '<span style="color:#44ccaa;">✅ Freigeschaltet – wirkt dauerhaft</span>'
+                : 'Fortschritt: <b>' + p.abilityProgress[i] + ' / ' + cost + ' FP</b>' + (p.currentAbilityIndex === i ? ' (als Nächstes dran)' : '');
+            remoteInfo(tvEsc(getGenderedText(ab.name, p.gender)), '<p>' + tvEsc(getGenderedText(ab.desc, p.gender)) + '</p><p>' + state + '</p><p class="remote-info-small">Gehört zu: ' + tvEsc(p.name) + '</p>');
+        }
+        function remoteRules() {
+            remoteInfo('📋 So geht’s', '<p><b>1.</b> Würfeln &nbsp; <b>2.</b> Aktion wählen &nbsp; <b>3.</b> passende Würfel markieren &nbsp; <b>4.</b> bis zu 2× nachwürfeln &nbsp; <b>5.</b> Bestätigen</p>' +
+                '<p>⚔ <b>Angriff:</b> gleiche Würfel – Summe = Schaden<br>💚 <b>Heilen:</b> jede 1 = 5 HP<br>⭐ <b>Sammeln:</b> 3er-Pasch +2 FP/+3 SP · 2×2er-Pasch +2/+4 · 4er-Pasch +3/+5 · kleine Straße +3/+6 · große Straße +4/+10 · 6 gleiche +6/+18</p>' +
+                '<p>🏆 <b>Sieg:</b> Gegner*in auf 0 HP – oder selbst 55 SP<br>⚡ Ab dem 3. Angriff hintereinander gibt es weniger Würfel</p>');
+        }
+
+        // ===== Kampfbrett für die Fernbedienung (16:9, ohne Scrollen, große Ziele) =====
+        Game.prototype.renderRemoteBattle = function() {
+            var self = this, s = tvSnapshot(), cur = this.getCurrentPlayer();
+            var aiTurn = cur.isAI, hasRolled = this.rollsRemaining < 3;
+            function panel(p, idx) { return tvPlayerPanel(s.p[idx], idx, s, true); }
+            var acts = [['attack', '⚔ Angriff'], ['heal', '💚 Heilen'], ['ability', '⭐ Sammeln']];
+            if (this.playerHasEffect(cur, CharacterType.Rebell, 2) && cur.lastDamageReceived > 0) acts.push(['block', '🛡️ Blocken (' + cur.lastDamageReceived + ')']);
+            var actHtml = '';
+            if (!aiTurn && hasRolled) {
+                actHtml = '<div class="rb-acts">';
+                acts.forEach(function(a) {
+                    var cls = self.actionSelected === a[0] ? ' active' : (self.actionSelected ? ' locked' : '');
+                    actHtml += '<button class="rb-act' + cls + '"' + (self.actionSelected && self.actionSelected !== a[0] ? ' disabled' : '') + ' onclick="game.selectAction(\'' + a[0] + '\')">' + a[1] + '</button>';
+                });
+                actHtml += '</div>';
+            }
+            var canMark = !aiTurn && hasRolled && !!this.actionSelected && !this.diceAnimating;
+            var showReroll = !aiTurn && hasRolled && this.playerHasEffect(cur, CharacterType.Quacksalber, 0) && !this.rerollUsed;
+            var dice = '';
+            for (var i = 0; i < this.currentDice.length; i++) {
+                var d = this.currentDice[i], cls = 'tv-die rb-die';
+                if (d === -1) cls += ' destroyed'; else if (d === 0) cls += ' empty'; else if (this.diceKept[i]) cls += ' kept';
+                if (this.diceAnimating && d > 0 && !this.diceKept[i]) cls += ' rolling';
+                if (canMark && d > 0 && !this.diceKept[i] && this.isDiceEligible(i)) cls += ' eligible';
+                var inner = d === -1 ? '💀' : d === 0 ? '?' : this.renderBattlePipDots(d);
+                dice += '<div class="rb-slot"><button class="' + cls + '"' + (canMark && d > 0 ? '' : ' disabled') + ' aria-label="Würfel ' + (i + 1) + ': ' + d + '" onclick="game.toggleDiceKeep(' + i + ')">' + inner + '</button>' +
+                    (showReroll && d > 0 && !this.diceKept[i] ? '<button class="rb-reroll" aria-label="Würfel ' + (i + 1) + ' neu werfen" onclick="game.rerollDie(' + i + ')">🔁</button>' : '') + '</div>';
+            }
+            var canRoll = !aiTurn && this.rollsRemaining > 0 && (this.rollsRemaining === 3 || this.actionSelected);
+            var ctrl = '';
+            if (!aiTurn) {
+                ctrl = '<div class="rb-ctrl">';
+                if (this.rollsRemaining > 0) ctrl += '<button class="rb-btn roll"' + (canRoll ? '' : ' disabled') + ' onclick="game.rollDice()">🎲 Würfeln (' + this.rollsRemaining + ')</button>';
+                if (hasRolled && this.actionSelected) ctrl += '<button class="rb-btn exec" onclick="game.executeAction()">✅ Bestätigen</button>';
+                if (this.playerHasEffect(cur, CharacterType.Quacksalber, 3) && !this.restartUsed && hasRolled) ctrl += '<button class="rb-btn" onclick="game.useRestart()">♻️ Neustart</button>';
+                ctrl += '</div>';
+            }
+            var hint = aiTurn ? '🤖 Die KI ist am Zug…' : (!hasRolled ? '' : !this.actionSelected ? 'Wähle eine Aktion' : '');
+            this.container.innerHTML = '<div class="tv-board rb-board">' +
+                '<div class="tv-top"><span>Runde ' + (Math.floor((this.turnCount || 0) / 2) + 1) + (this.vsAI ? ' · KI ' + tvEsc(this.aiDifficulty) : '') + '</span>' +
+                '<span class="tv-top-turn">Am Zug: <b>' + tvEsc(cur.name) + '</b></span>' +
+                '<span>Würfe übrig: <b>' + this.rollsRemaining + '</b></span></div>' +
+                '<div class="tv-main">' + panel(this.player1, 0) +
+                '<div class="tv-center rb-center"><div class="tv-action">' + tvActionText(s) + '</div>' + actHtml +
+                '<div class="tv-dice rb-dice">' + dice + '</div>' + (hint ? '<div class="tv-hint">' + hint + '</div>' : '') + ctrl + '</div>' +
+                panel(this.player2, 1) + '</div>' +
+                '<div class="rb-bar">' +
+                '<button class="rb-small" onclick="remoteRules()">📋 Regeln</button>' +
+                '<button class="rb-small" onclick="SFX.toggleMusic(); game.render();">' + (SFX.musicMuted ? '🎵 Musik: aus' : '🎵 Musik: an') + '</button>' +
+                '<button class="rb-small" onclick="SFX.toggle(); game.render();">' + (SFX.muted ? '🔇 Ton: aus' : '🔊 Ton: an') + '</button>' +
+                '<button class="rb-small" onclick="tvToggleFullscreen()">⛶ Vollbild</button>' +
+                '<button class="rb-small" onclick="game.surrender()">🏳️ Aufgeben</button>' +
+                '<button class="rb-small" onclick="game.confirmQuit()">🏠 Menü</button></div></div>';
+        };
+        (function() {
+            var origRBS = Game.prototype.renderBattleScreen;
+            Game.prototype.renderBattleScreen = function() {
+                if (REMOTE.on && !this.onlineMode) { document.body.classList.add('remote-battle'); return this.renderRemoteBattle(); }
+                document.body.classList.remove('remote-battle');
+                return origRBS.apply(this, arguments);
+            };
+        })();
 
         var game = new Game();
         if (TV.isDisplay) {

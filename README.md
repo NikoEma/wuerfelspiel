@@ -621,6 +621,15 @@ Wuerfelspiel_dice/
 
 ## Changelog
 
+### v2.7 — Fernseher-Feinschliff
+
+- 📺 **Kampfbrett für die Fernbedienung**: ganzer Kampf auf einem 16:9-Bildschirm ohne Scrollen, große Würfel und Knöpfe (auch mit dem Zeiger des Samsung-Browsers gut treffbar).
+- 🔍 **Fähigkeiten groß lesen**: Fähigkeit anklicken → große Info-Tafel. „📋 Regeln“ erklärt alles auf einen Blick.
+- ⛶ **Vollbild** beim ersten Klick/OK am Fernseher, zusätzlich Knopf „Vollbild“.
+- ✏️ **Eigene Namen** gegen KI und zu zweit („30 Schaden an Niko!“), werden gespeichert.
+- 🎵 **Musik separat ausschaltbar** (Menü und Kampf), wird gespeichert.
+- 🐛 Fokus-Rahmen verschob bei Fernbedienung die Seite (Zurück-Knopf).
+
 ### v2.6 — Fernbedienung & QR-Kopplung
 
 - 🎮 **Mit der Fernbedienung spielen**: Pfeiltasten wählen aus, OK bestätigt, Zurück schließt Meldungen. Auf Fernseher-Browsern (z.B. Samsung) erscheint automatisch die Auswahl „Handy als Steuerung“ oder „Mit der Fernbedienung“.
