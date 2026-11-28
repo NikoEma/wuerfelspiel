@@ -1,0 +1,12 @@
+{
+  "name": "wuerfelspiel-simulation",
+  "private": true,
+  "description": "Balance-Simulation und Regeltests mit dem echten Spielcode",
+  "scripts": {
+    "simulate": "node run.js",
+    "test": "node rules_test.js"
+  },
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

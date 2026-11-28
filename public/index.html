@@ -683,6 +683,177 @@
         @media (max-width: 600px) {
             .info-toggle-mobile { display: flex; align-items: center; justify-content: center; }
         }
+        /* ===== Handy-Layout (v2.5) ===== */
+        .lbl-short, .mobile-only, .btn-desc-toggle { display: none; }
+        .die-slot { display: inline-block; text-align: center; margin: 0 5px; }
+        .pstat-row { display: flex; align-items: center; gap: 12px; }
+        .pstat-row > span { white-space: nowrap; min-width: 8.5em; }
+        .pstat-row > div { flex: 1; }
+        .ability-section > summary, .opp-abilities > summary { cursor: pointer; color: #d4a030; padding: 2px 0; }
+        .opp-abilities { width: 100%; font-size: 0.75em; margin-top: 4px; }
+        .menu-grid { display: contents; }
+        button, .dice, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        .dice { -webkit-user-select: none; user-select: none; }
+        @media (max-width: 600px) {
+            body { min-height: 100vh; min-height: 100dvh; align-items: flex-start; }
+            #gameContainer { padding: 8px 8px 0; min-height: 100vh; min-height: 100dvh; }
+            .lbl-long { display: none; }
+            .lbl-short { display: inline; }
+            .mobile-only { display: inline-flex; align-items: center; justify-content: center; }
+            .a11y-toggle, .info-toggle-mobile { display: none !important; }
+            .battle-screen .a11y-toggle { display: none; }
+            /* Menü */
+            .title { font-size: 1.35em; margin: 14px 0 6px; }
+            .menu-profile-indicator { margin-bottom: 8px; }
+            .button-group { gap: 8px; margin: 10px 0; }
+            .btn-main { padding: 13px 10px; }
+            .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+            .menu-grid .btn-main { padding: 12px 4px; font-size: 0.56em; line-height: 1.5; }
+            /* Auswahl-Bildschirme */
+            .selection-screen { padding-top: 40px; }
+            .selection-screen .screen-title { margin: 4px 0 8px; }
+            .btn-desc-toggle { display: block; margin: 0 auto 8px; padding: 6px 12px; background: #1e1832; color: #d4a030; border: 2px solid #3d2d66; font-family: 'VT323', monospace; font-size: 1em; }
+            .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px auto; }
+            .character-card { padding: 8px; min-height: 0; min-width: 0; }
+            .character-image { height: 64px; margin: 2px 0; }
+            .character-name { font-size: 0.5em; margin: 6px 0 4px; }
+            .char-abil { font-size: 0.62em !important; margin: 1px 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .char-abil-desc, .char-abil-br { display: none; }
+            .character-grid.show-desc .char-abil { white-space: normal; }
+            .character-grid.show-desc .char-abil-desc { display: inline; }
+            .character-grid.show-desc .char-abil-br { display: inline; }
+            .btn-select { width: 100%; padding: 8px; margin-top: 6px; }
+            /* Kampf: Reihenfolge Status → Spieler → Aktion → Würfel (unten fixiert) */
+            .battle-screen { min-height: calc(100vh - 8px); min-height: calc(100dvh - 8px); }
+            .battle-header { order: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; text-align: left; }
+            .battle-header .current-player { margin: 0; font-size: 0.55em; }
+            .battle-header .rolls-left { font-size: 1em; white-space: nowrap; }
+            .players-area { order: 2; }
+            .action-label { order: 3; font-size: 1em; padding: 5px 8px; margin: 4px 0; }
+            .action-buttons-container { order: 4; flex-wrap: nowrap; gap: 6px; margin: 4px 0 6px; }
+            .btn-select-action { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 1.05em; white-space: nowrap; }
+            .ability-points-preview { order: 5; margin: 4px 0; padding: 6px; }
+            .play-area { order: 6; margin-top: auto; position: sticky; bottom: 0; z-index: 20; background: #141020; margin-left: -8px; margin-right: -8px; padding: 6px 8px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); border-top: 2px solid #3d2d66; }
+            .battle-screen > .util-row { order: 7; }
+            .opponent-bar { padding: 6px 8px; gap: 2px 8px; margin-bottom: 6px; }
+            .opponent-bar .opp-name { width: 100%; font-size: 0.5em; }
+            .opponent-bar .opp-stat { font-size: 0.95em; }
+            .opponent-bar .opp-hp-bar { min-width: 50px; height: 12px; }
+            .opponent-bar .opp-sp-bar { width: 50px; min-width: 40px; }
+            .opp-abilities { font-size: 0.85em; margin-top: 0; }
+            .opp-abilities-list { font-size: 0.9em; padding: 2px 0 4px; }
+            .current-panel { padding: 8px; margin-bottom: 6px; }
+            .current-panel .player-name { font-size: 0.55em; margin-bottom: 4px; }
+            .pstat-row { gap: 8px; }
+            .pstat-row > span { min-width: 6.6em; font-size: 0.95em; margin: 0; line-height: 1.25; }
+            .current-panel > div[style*="font-size:0.75em"], .opponent-bar > div[style*="font-size:0.75em"] { margin-top: 0 !important; }
+            .current-panel .hp-bar { height: 12px; margin: 3px 0; }
+            .current-panel .progress-bar-wrap { margin: 3px 0; }
+            .ability-section { margin-top: 4px; padding-top: 2px; }
+            .dice-container { flex-wrap: nowrap; gap: 6px; margin: 2px 0 8px; }
+            .die-slot { margin: 0; flex: 1 1 0; max-width: 58px; }
+            .dice { width: 100%; height: auto; aspect-ratio: 1 / 1; font-size: clamp(1.4em, 8vw, 2.1em); box-shadow: 2px 2px 0 #000; }
+            .btn-reroll { padding: 2px 6px !important; }
+            .play-area .actions-container { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin: 0; }
+            .play-area .btn-action { min-width: 0; flex: 1 1 0; padding: 13px 6px; font-size: 1.15em; }
+            .play-area .btn-restart { flex: 0 0 auto; padding: 13px 14px; }
+            .actions-container.util-row { flex-direction: row; flex-wrap: nowrap; gap: 6px; margin: 6px 0 8px; }
+            .util-row .btn-action { min-width: 0 !important; flex: 1 1 auto; padding: 8px 6px !important; font-size: 0.95em; }
+            .info-box.mobile-show { z-index: 10000; }
+        }
+        @media (max-width: 600px) and (max-height: 700px) {
+            .title { font-size: 1.15em; margin: 8px 0 4px; }
+            .btn-main { padding: 11px 8px; }
+            .menu-grid .btn-main { padding: 9px 4px; }
+        }
+        /* ===== Anzeige-Auswahl & Fernseher-Kopplung am Handy (v2.5) ===== */
+        .display-mode { display: flex; justify-content: center; gap: 0; margin: 6px auto 4px; max-width: 420px; border: 3px solid #3d2d66; box-shadow: 2px 2px 0 #000; }
+        .display-mode-btn { flex: 1; padding: 10px 6px; background: #141020; color: #8877aa; border: none; font-family: 'VT323', monospace; font-size: 1.15em; cursor: pointer; }
+        .display-mode-btn + .display-mode-btn { border-left: 3px solid #3d2d66; }
+        .display-mode-btn.active { background: #261f42; color: #d4a030; }
+        .tv-connect { text-align: center; }
+        .tv-steps { text-align: left; max-width: 520px; margin: 10px auto 14px; padding-left: 1.4em; color: #d4c8e0; line-height: 1.35; }
+        .tv-steps li { margin: 6px 0; }
+        .tv-help { color: #8877aa; margin: 10px auto; max-width: 520px; line-height: 1.35; }
+        .tv-connect-ok { color: #44ccaa; font-size: 1.3em; margin: 16px 0 6px; }
+        .tv-code-input { display: block; margin: 8px auto 12px; width: 200px; padding: 10px; font-size: 2em; letter-spacing: 12px; text-align: center; font-family: 'VT323', monospace; background: #0a0814; color: #d4a030; border: 3px solid #3d2d66; }
+        .tv-connect .btn-main { max-width: 360px; }
+        .tv-linked-hint { order: 0; text-align: center; color: #44ccaa; font-size: 0.95em; margin-bottom: 4px; }
+        .tv-linked-hint button { background: none; border: 1px solid #3d2d66; color: #8877aa; font-family: 'VT323', monospace; font-size: 1em; padding: 1px 8px; margin-left: 4px; cursor: pointer; }
+        .players-area.tv-hidden { display: none; }
+
+        /* ===== Fernseher-Anzeige (Seite mit ?tv) – alles in vh, damit es auf jedem TV passt ===== */
+        body.tv-display { padding: 0; overflow: hidden; min-height: 100vh; display: block; background: #0a0814; font-size: 2.4vh; }
+        body.tv-display #gameContainer { max-width: none; width: 100vw; height: 100vh; min-height: 0; border: none; box-shadow: none; padding: 2.5vh 3vw; background: radial-gradient(ellipse at 50% 40%, #1d1630 0%, #0a0814 75%); }
+        body.tv-display .a11y-toggle, body.tv-display .info-toggle-mobile, body.tv-display .info-box, body.tv-display #scrollOverlay, body.tv-display .coinflip-overlay { display: none !important; }
+        .tv-status { position: fixed; top: 0; left: 0; right: 0; padding: 1vh; text-align: center; background: #5a1a1a; color: #ffd27a; font-size: 2.4vh; z-index: 50; display: none; }
+        .tv-wait { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4vh; }
+        .tv-logo { font-family: 'Cinzel', 'MedievalSharp', serif; color: #d4a030; font-size: 9vh; letter-spacing: 0.6vh; text-shadow: 0.5vh 0.5vh 0 #000, 0 0 3vh rgba(212,160,48,0.35); }
+        .tv-wait-text { font-size: 4vh; color: #d4c8e0; line-height: 1.4; max-width: 80vw; }
+        .tv-wait-text small { font-size: 0.6em; color: #8877aa; }
+        .tv-code { display: flex; gap: 2vh; }
+        .tv-code span { width: 14vh; height: 18vh; display: flex; align-items: center; justify-content: center; background: #1e1832; border: 0.6vh solid #d4a030; color: #fff; font-family: 'Press Start 2P', monospace; font-size: 9vh; box-shadow: 0.8vh 0.8vh 0 #000; }
+        .tv-board { height: 100%; display: flex; flex-direction: column; gap: 2vh; }
+        .tv-top { display: flex; justify-content: space-between; align-items: center; font-size: 3.4vh; color: #8877aa; border-bottom: 0.4vh solid #3d2d66; padding-bottom: 1vh; }
+        .tv-top b { color: #d4a030; }
+        .tv-top-turn { font-family: 'Press Start 2P', monospace; font-size: 2.6vh; color: #d4c8e0; }
+        .tv-main { flex: 1; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 2.5vw; min-height: 0; }
+        .tv-player { position: relative; background: #1e1832; border: 0.5vh solid #3d2d66; padding: 2vh 1.5vw; display: flex; flex-direction: column; gap: 0.8vh; box-shadow: 0.8vh 0.8vh 0 #000; min-height: 0; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s, opacity 0.3s; opacity: 0.72; }
+        .tv-player.active { border-color: #d4a030; opacity: 1; box-shadow: 0.8vh 0.8vh 0 #000, 0 0 4vh rgba(212,160,48,0.45); }
+        .tv-turn-badge { position: absolute; top: 1.4vh; right: 1vw; background: #d4a030; color: #0a0814; font-family: 'Press Start 2P', monospace; font-size: 1.6vh; padding: 0.8vh 1vh; }
+        .tv-avatar { width: 11vh; height: 11vh; align-self: center; background: #141020; border: 0.4vh solid #3d2d66; }
+        .tv-avatar svg { width: 100%; height: 100%; image-rendering: pixelated; }
+        .tv-pname { text-align: center; font-family: 'Press Start 2P', monospace; font-size: 2.4vh; color: #fff; line-height: 1.3; }
+        .tv-player.left .tv-pname { color: #44ccaa; }
+        .tv-player.right .tv-pname { color: #ff7777; }
+        .tv-pchar { text-align: center; color: #d4a030; font-size: 2.8vh; }
+        .tv-bar-label { display: flex; justify-content: space-between; font-size: 2.8vh; color: #b8a8d4; margin-top: 0.6vh; }
+        .tv-bar-label b { color: #fff; }
+        .tv-bar { height: 2.6vh; background: #0a0814; border: 0.35vh solid #3d2d66; overflow: hidden; }
+        .tv-bar-fill { height: 100%; transition: width 0.6s ease; }
+        .tv-bar-fill.hp { background: #44ccaa; }
+        .tv-player.right .tv-bar-fill.hp { background: #cc4444; }
+        .tv-bar-fill.sp { background: #d4a030; }
+        .tv-free { color: #55aa55; font-size: 2.4vh; }
+        .tv-exh { color: #e09030; font-size: 2.4vh; }
+        .tv-abs { margin-top: 0.6vh; display: flex; flex-direction: column; gap: 0.5vh; min-height: 0; }
+        .tv-ab { padding: 0.5vh 0.8vh; border-left: 0.5vh solid #3d2d66; color: #8877aa; font-size: 2.2vh; line-height: 1.2; }
+        .tv-ab.on { border-left-color: #d4a030; background: rgba(212,160,48,0.1); color: #d4a030; }
+        .tv-ab-desc { display: block; color: #d0c4ea; font-size: 0.82em; }
+        .tv-ab-prog { color: #6a5d8a; }
+        .tv-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; }
+        .tv-action { font-size: 3.8vh; color: #d4a030; text-align: center; background: #0a0814; border: 0.4vh solid #3d2d66; padding: 1.5vh 2vw; max-width: 100%; }
+        .tv-dice { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vh; max-width: 100%; }
+        .tv-die { width: 13vh; height: 13vh; background: #e8dce8; color: #141020; border: 0.6vh solid #3d2d66; display: flex; align-items: center; justify-content: center; font-size: 7vh; box-shadow: 0.7vh 0.7vh 0 #000; transition: transform 0.2s; }
+        .tv-die.kept { background: #d4a030; border-color: #f0c040; transform: translateY(-1.5vh); box-shadow: 0.7vh 0.7vh 0 #000, 0 0 3vh rgba(212,160,48,0.6); }
+        .tv-die.empty { background: #1e1832; color: #4a3d66; }
+        .tv-die.destroyed { background: #141020; border-color: #2d1f4d; opacity: 0.6; font-size: 5vh; }
+        .tv-die.rolling { animation: diceRoll 0.7s cubic-bezier(0.2, 0.8, 0.3, 1); }
+        .tv-hint { color: #5a4d7a; font-size: 2.4vh; }
+        .tv-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,3,12,0.55); z-index: 40; animation: tvFade 0.25s ease; }
+        .tv-overlay-box { background: #1e1832; border: 0.7vh solid #d4a030; box-shadow: 1vh 1vh 0 #000, 0 0 6vh rgba(212,160,48,0.4); padding: 4vh 5vw; text-align: center; max-width: 70vw; }
+        .tv-overlay-box.win { border-color: #44ccaa; }
+        .tv-overlay-icon { font-size: 10vh; line-height: 1.2; }
+        .tv-overlay-text { font-size: 5vh; color: #fff; line-height: 1.3; }
+        .tv-overlay-text small { font-size: 0.6em; color: #d4a030; }
+        .tv-coin { display: inline-block; animation: tvSpin 1s linear infinite; }
+        @keyframes tvFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes tvSpin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+        .tv-select { height: 100%; display: flex; flex-direction: column; gap: 3vh; }
+        .tv-select-title { text-align: center; font-family: 'Press Start 2P', monospace; color: #d4a030; font-size: 3.4vh; }
+        .tv-select-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vw; min-height: 0; }
+        .tv-select-card { background: #1e1832; border: 0.5vh solid #3d2d66; padding: 2vh 1vw; display: flex; flex-direction: column; gap: 1vh; box-shadow: 0.8vh 0.8vh 0 #000; }
+        .tv-select-card .tv-ab { color: #d4c8e0; }
+        @media (prefers-reduced-motion: reduce) { .tv-die.rolling, .tv-coin, .tv-overlay { animation: none; } }
+        /* Handy als Fernbedienung: größere Würfel, Name am Zug groß (zum Weiterreichen) */
+        @media (max-width: 600px) {
+            body.tv-linked .battle-header { flex-direction: column; align-items: stretch; text-align: center; }
+            body.tv-linked .battle-header .current-player { font-size: 0.85em; color: #44ccaa; }
+            body.tv-linked .dice-container { flex-wrap: wrap; gap: 12px; justify-content: center; margin: 4px 0 12px; }
+            body.tv-linked .die-slot { flex: 0 0 28%; max-width: 28%; }
+            body.tv-linked .dice { font-size: clamp(2em, 13vw, 3.2em); }
+            body.tv-linked .play-area .btn-action { padding: 16px 6px; font-size: 1.3em; }
+        }
     </style>
 </head>
 <body>
@@ -835,7 +1006,7 @@
             applyA11yClasses(settings);
         })();
 
-        var GameState = { MainMenu: 'MainMenu', Tutorial: 'Tutorial', TrainingSelect: 'TrainingSelect', DifficultySelect: 'DifficultySelect', CharacterSelect: 'CharacterSelect', GenderSelect: 'GenderSelect', Playing: 'Playing', GameOver: 'GameOver', Statistics: 'Statistics', Achievements: 'Achievements', Shop: 'Shop', ProfileSelect: 'ProfileSelect', Accessibility: 'Accessibility', OnlineLobby: 'OnlineLobby', OnlineWaiting: 'OnlineWaiting' };
+        var GameState = { MainMenu: 'MainMenu', Tutorial: 'Tutorial', TrainingSelect: 'TrainingSelect', DifficultySelect: 'DifficultySelect', CharacterSelect: 'CharacterSelect', GenderSelect: 'GenderSelect', Playing: 'Playing', GameOver: 'GameOver', Statistics: 'Statistics', Achievements: 'Achievements', Shop: 'Shop', ProfileSelect: 'ProfileSelect', Accessibility: 'Accessibility', OnlineLobby: 'OnlineLobby', OnlineWaiting: 'OnlineWaiting', TvConnect: 'TvConnect' };
         var CharacterType = { Soldat: 0, Rebell: 1, Taschendieb: 2, Quacksalber: 3 };
         var Gender = { Male: 0, Female: 1, Diverse: 2 };
         var Difficulty = { Leicht: 'Leicht', Mittel: 'Mittel', Schwer: 'Schwer' };
@@ -1110,6 +1281,14 @@
             { label: '🪙 200', reward: 200, weight: 2 }
         ];
 
+        // ===== BALANCE-WERTE (an einer Stelle, damit Simulation und Spiel dieselben Zahlen nutzen) =====
+        // v2.4: Kriegsstrateg*in 5 → 3 Schaden; Taschendieb*in Fähigkeit 2–4 kosten 3 statt 7 FP (Simulation mit echtem Spielcode)
+        var BALANCE = { kriegsstrategDmg: 3, punktBonusSP: 1, raubTransfer: false, abilityCost: [7, 7, 7, 7], costByChar: { 2: [7, 3, 3, 3] } };
+        // Kosten der 4 Fähigkeiten für einen Charakter (Standard: BALANCE.abilityCost)
+        function abilityCostFor(character) {
+            return (BALANCE.costByChar && BALANCE.costByChar[character]) || BALANCE.abilityCost;
+        }
+
         var CHARACTER_ABILITIES = {
             0: [
                 { name: ['⚔️ Kampfinstinkt', '⚔️ Kampfinstinkt', '⚔️ Kampfinstinkt'], desc: ['+3 Angriffsschaden', '+3 Angriffsschaden', '+3 Angriffsschaden'] },
@@ -1119,7 +1298,7 @@
             ],
             1: [
                 { name: ['🎲 Würfel-Diebstahl', '🎲 Würfel-Diebstahl', '🎲 Würfel-Diebstahl'], desc: ['+1 Würfel wenn Gegner unmarkierte hatte', '+1 Würfel wenn Gegnerin unmarkierte hatte', '+1 Würfel wenn Gegner*in unmarkierte hatte'] },
-                { name: ['� Kriegsstratege', '👑 Kriegsstrategin', '👑 Kriegsstrateg*in'], desc: ['5 auto-Schaden/Runde', '5 auto-Schaden/Runde', '5 auto-Schaden/Runde'] },
+                { name: ['👑 Kriegsstratege', '👑 Kriegsstrategin', '👑 Kriegsstrateg*in'], desc: ['3 auto-Schaden/Runde', '3 auto-Schaden/Runde', '3 auto-Schaden/Runde'] },
                 { name: ['🛡️ Schadensblockade', '🛡️ Schadensblockade', '🛡️ Schadensblockade'], desc: ['Aktion Blocken: Summe ≥ Schaden = geheilt', 'Aktion Blocken: Summe ≥ Schaden = geheilt', 'Aktion Blocken: Summe ≥ Schaden = geheilt'] },
                 { name: ['🚀 Fünfer-Upgrade', '🚀 Fünfer-Upgrade', '🚀 Fünfer-Upgrade'], desc: ['5er zählen als 6 bei Angriff', '5er zählen als 6 bei Angriff', '5er zählen als 6 bei Angriff'] }
             ],
@@ -1774,6 +1953,7 @@
         function _showNextScroll() {
             if (_scrollQueue.length === 0) {
                 document.getElementById('scrollOverlay').classList.remove('show');
+                if (TV.connected) tvOnScrollChange();
                 if (_scrollCallback) { var cb = _scrollCallback; _scrollCallback = null; cb(); }
                 return;
             }
@@ -1783,6 +1963,7 @@
             document.getElementById('scrollIcon').textContent = msg.icon;
             document.getElementById('scrollText').textContent = msg.text;
             document.getElementById('scrollOverlay').classList.add('show');
+            if (TV.connected) tvOnScrollChange();
         }
 
         function dismissScrollOverlay(event) {
@@ -1828,8 +2009,8 @@
             return (names[this.character] && names[this.character][this.gender]) || 'Unbekannt';
         };
         Player.prototype.addAbilityPoints = function(points) {
-            // Jede Fähigkeit kostet 7 FP, Überschuss geht weiter
-            var thresholds = [7, 7, 7, 7];
+            // Kosten je Fähigkeit siehe BALANCE (Standard 7 FP), Überschuss geht weiter
+            var thresholds = abilityCostFor(this.character);
             while (points > 0 && this.currentAbilityIndex < 4) {
                 var needed = thresholds[this.currentAbilityIndex] - this.abilityProgress[this.currentAbilityIndex];
                 if (points >= needed) {
@@ -2000,7 +2181,9 @@
                 for (var i = 0; i < this.currentDice.length; i++) {
                     if (this.currentDice[i] !== -1) validDice.push(i);
                 }
-                if (validDice.length > 0) {
+                // Nie den letzten Würfel zerstören: Mit 0 Würfeln lässt sich nichts markieren und
+                // es gibt keinen Knopf zum Zugende → die Partie hing fest (z.B. bei starker Erschöpfung).
+                if (validDice.length > 1) {
                     var rand2 = this.onlineMode ? this.getOnlineRandom() : Math.random();
                     var destroyIdx = validDice[Math.floor(rand2 * validDice.length)];
                     this.currentDice[destroyIdx] = -1;
@@ -2054,10 +2237,14 @@
             var frameAttr = frameClass ? ' ' + frameClass : '';
             this.container.innerHTML = '<div id="mainMenu"><div class="title"><span class="title-emoji">🎲</span> WÜRFELSPIEL <span class="title-emoji">🎲</span></div>' +
                 '<div class="menu-profile-indicator' + frameAttr + '">👤 ' + profileName + '  •  🪙 ' + meta.coins + '</div>' +
+                '<div class="display-mode" role="group" aria-label="Anzeige">' +
+                '<button class="display-mode-btn' + (TV.connected ? '' : ' active') + '" onclick="if (TV.connected) tvDisconnect();">📱 Nur Handy</button>' +
+                '<button class="display-mode-btn' + (TV.connected ? ' active' : '') + '" onclick="game.showTvConnect()">📺 Mit Fernseher' + (TV.connected ? ' ✓' : '') + '</button></div>' +
                 '<div class="button-group">' +
                 '<button class="btn-main" onclick="game.startGame2Player()">Gegen Spieler*in</button>' +
                 '<button class="btn-main" onclick="game.startGameVsAI()">Gegen KI</button>' +
                 '<button class="btn-main" onclick="game.showOnlineLobby()">🌐 Online spielen</button>' +
+                '<div class="menu-grid">' +
                 '<button class="btn-main" onclick="game.startTraining()">🏋️ Training</button>' +
                 '<button class="btn-main" onclick="game.showTutorial()">📖 Tutorial</button>' +
                 '<button class="btn-main" onclick="game.showStatistics()">📊 Chronik</button>' +
@@ -2065,7 +2252,8 @@
                 '<button class="btn-main" onclick="game.showShop()">🛒 Shop</button>' +
                 '<button class="btn-main" onclick="game.showWheel()">🎡 Glücksrad</button>' +
                 '<button class="btn-main" onclick="game.showProfileSelect()">👤 Profile</button>' +
-                '<button class="btn-main" onclick="game.showAccessibility()">👓 Barrierefreiheit</button></div></div>';
+                '<button class="btn-main" onclick="game.showAccessibility()">👓 Barrierefreiheit</button>' +
+                '<button class="btn-main" onclick="location.search=\'?tv\'">📺 Dies ist der Fernseher</button></div></div></div>';
         };
 
         // ===== TUTORIAL: ECHTE SPIELSIMULATION =====
@@ -2658,15 +2846,15 @@
             var p1Name = '🪖 Du — Soldat*in';
             var p2Name = '⚔ KI — Rebell*in';
             var abilitiesP1 = '<div style="font-size: 0.9em;">' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">⚔️ Kampfinstinkt (' + ap[0] + '/10)</div>' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🎯 Kriegsmeister*in (' + ap[1] + '/20)</div>' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🔄 Vergeltung (' + ap[2] + '/30)</div>' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🎪 Doppelwertung (' + ap[3] + '/40)</div></div>';
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">⚔️ Kampfinstinkt (' + ap[0] + '/7)</div>' +
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🎯 Kriegsmeister*in (' + ap[1] + '/7)</div>' +
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🔄 Vergeltung (' + ap[2] + '/7)</div>' +
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🎪 Doppelwertung (' + ap[3] + '/7)</div></div>';
             var abilitiesP2 = '<div style="font-size: 0.9em;">' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🎲 Würfel-Diebstahl (0/10)</div>' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">� Kriegsstrateg*in (0/20)</div>' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🛡️ Schadensblockade (0/30)</div>' +
-                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🚀 Fünfer-Upgrade (0/40)</div></div>';
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🎲 Würfel-Diebstahl (0/7)</div>' +
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">👑 Kriegsstrateg*in (0/7)</div>' +
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🛡️ Schadensblockade (0/7)</div>' +
+                '<div style="color: #7a6b99; padding: 3px 5px; margin: 2px 0;">🚀 Fünfer-Upgrade (0/7)</div></div>';
 
             var kiActionLabel = '';
             if (isKiTurn) {
@@ -2721,10 +2909,7 @@
                 '<button class="difficulty-btn" onclick="game.selectDifficulty(\'Schwer\')"><div>' + rgEmoji('🔴') + ' Schwer</div><div class="difficulty-desc">Aggressiv</div></button></div></div>';
         };
 
-        Game.prototype.renderCharacterSelect = function() {
-            var pName = this.selectingForPlayer === 1 ? this.player1.name : this.player2.name;
-            var chars = [{name:'Soldat*in',img:'soldat'},{name:'Rebell*in',img:'rebell'},{name:'Taschendieb*in',img:'taschendieb'},{name:'Quacksalber*in',img:'quacksalber'}];
-            var charSVGs = {
+        var CHAR_SVGS = {
             soldat: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
 +'<rect x="7" y="0" width="2" height="1" fill="#c0c0c0"/>'
 +'<rect x="6" y="1" width="4" height="1" fill="#a0a0a0"/>'
@@ -2826,16 +3011,23 @@
 +'<rect x="8" y="15" width="3" height="1" fill="#4a3520"/>'
 +'</svg>'
             };
+
+        Game.prototype.renderCharacterSelect = function() {
+            var pName = this.selectingForPlayer === 1 ? this.player1.name : this.player2.name;
+            var chars = [{name:'Soldat*in',img:'soldat'},{name:'Rebell*in',img:'rebell'},{name:'Taschendieb*in',img:'taschendieb'},{name:'Quacksalber*in',img:'quacksalber'}];
+            var charSVGs = CHAR_SVGS;
             var h = '<div class="selection-screen"><button class="btn-back" onclick="game.goBack()">← Zurück</button>' +
-                '<div class="screen-title">' + pName + ' - Wähle deinen Charakter!</div><div class="character-grid">';
-            var fpThresholds = [7, 7, 7, 7];
+                '<div class="screen-title">' + pName + ' - Wähle deinen Charakter!</div>' +
+                '<button class="btn-desc-toggle" onclick="document.querySelector(\'.character-grid\').classList.toggle(\'show-desc\');this.textContent=document.querySelector(\'.character-grid\').classList.contains(\'show-desc\')?\'Beschreibungen ausblenden\':\'ℹ️ Fähigkeiten erklären\'">ℹ️ Fähigkeiten erklären</button>' +
+                '<div class="character-grid">';
             for (var i = 0; i < chars.length; i++) {
                 var abils = CHARACTER_ABILITIES[i];
+                var fpThresholds = abilityCostFor(i);
                 var abilList = '';
                 for (var a = 0; a < abils.length; a++) {
-                    abilList += '<div style="font-size:0.7em;color:#e0d6f0;margin:2px 0;text-align:left;text-shadow:0 0 4px rgba(212,160,48,0.3);">' +
-                        abils[a].name[2] + ' <span style="color:#c8b8e0;">(' + fpThresholds[a] + ' FP)</span><br>' +
-                        '<span style="color:#d0c4ea;font-size:0.9em;">' + abils[a].desc[2] + '</span></div>';
+                    abilList += '<div class="char-abil" style="font-size:0.7em;color:#e0d6f0;margin:2px 0;text-align:left;text-shadow:0 0 4px rgba(212,160,48,0.3);">' +
+                        abils[a].name[2] + ' <span style="color:#c8b8e0;">(' + fpThresholds[a] + ' FP)</span><br class="char-abil-br">' +
+                        '<span class="char-abil-desc" style="color:#d0c4ea;font-size:0.9em;">' + abils[a].desc[2] + '</span></div>';
                 }
                 h += '<div class="character-card"><div class="character-image">' + charSVGs[chars[i].img] + '</div>' +
                     '<div class="character-name">' + chars[i].name + '</div>' +
@@ -2891,10 +3083,10 @@
                 actionHtml = '<div class="action-buttons-container">' +
                     '<button class="btn-select-action' + atkCls + '" onclick="game.selectAction(\'attack\')">⚔ Angriff</button>' +
                     '<button class="btn-select-action' + healCls + '" onclick="game.selectAction(\'heal\')">💚 Heilen</button>' +
-                    '<button class="btn-select-action' + abCls + '" onclick="game.selectAction(\'ability\')">⭐ Fähigkeitspunkte</button>';
+                    '<button class="btn-select-action' + abCls + '" onclick="game.selectAction(\'ability\')">⭐ <span class="lbl-long">Fähigkeitspunkte</span><span class="lbl-short">Sammeln</span></button>';
                 if (this.playerHasEffect(current, CharacterType.Rebell, 2) && current.lastDamageReceived > 0) {
                     var blkCls = this.actionSelected === 'block' ? ' action-active' : (this.actionSelected ? ' action-locked' : '');
-                    actionHtml += '<button class="btn-select-action' + blkCls + '" style="border-color: #d4a030;" onclick="game.selectAction(\'block\')">🛡️ Blocken (' + current.lastDamageReceived + ' Schaden)</button>';
+                    actionHtml += '<button class="btn-select-action' + blkCls + '" style="border-color: #d4a030;" onclick="game.selectAction(\'block\')">🛡️ Blocken<span class="lbl-long"> (' + current.lastDamageReceived + ' Schaden)</span></button>';
                 }
                 actionHtml += '</div>';
             }
@@ -2905,7 +3097,7 @@
                 var combo = this.calculateAbilityPoints();
                 if (combo.sp > 0) {
                     var prevFP = combo.fp, prevSP = combo.sp;
-                    if (this.playerHasEffect(current, CharacterType.Taschendieb, 0)) { prevFP += 1; prevSP += 1; }
+                    if (this.playerHasEffect(current, CharacterType.Taschendieb, 0)) { prevSP += BALANCE.punktBonusSP; }
                     previewHtml = '<div class="ability-points-preview">Markierte Würfel: +' + prevFP + ' FP, +' + prevSP + ' SP</div>';
                 } else {
                     previewHtml = '<div class="ability-points-preview" style="color: ' + rgColor('#cc4444') + ';">Keine gültige Kombination</div>';
@@ -2940,7 +3132,7 @@
                     else if (skinData.cssClass === 'skin-preview-void') skinClass = ' skin-preview-void';
                     else if (skinData.cssClass === 'skin-preview-regenbogen') skinClass = ' skin-preview-regenbogen';
                 }
-                diceHtml += '<div style="display:inline-block;text-align:center;margin:0 5px;">';
+                diceHtml += '<div class="die-slot">';
                 var eligAttr = isEligible ? ' data-eligible="1"' : '';
                 if (usePipDots) {
                     diceHtml += '<div class="dice ' + cls + skinClass + '"' + eligAttr + ' tabindex="0" role="button" aria-label="Würfel ' + (i+1) + ': ' + d + '" onclick="game.toggleDiceKeep(' + i + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">' + this.renderBattlePipDots(d) + '</div>';
@@ -2948,7 +3140,7 @@
                     diceHtml += '<div class="dice ' + cls + skinClass + '"' + skinStyle + eligAttr + ' tabindex="0" role="button" aria-label="Würfel ' + (i+1) + ': ' + d + '" onclick="game.toggleDiceKeep(' + i + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">' + txt + '</div>';
                 }
                 if (showReroll && d > 0 && d !== -1 && !this.diceKept[i]) {
-                    diceHtml += '<div style="margin-top:4px;"><button style="font-size:0.7em;padding:2px 8px;background:#1e1832;color:#d4a030;border:2px solid #d4a030;cursor:pointer;font-family:VT323,monospace;" onclick="game.rerollDie(' + i + ')">🔁</button></div>';
+                    diceHtml += '<div style="margin-top:4px;"><button class="btn-reroll" aria-label="Würfel ' + (i+1) + ' neu werfen" style="font-size:0.7em;padding:2px 8px;background:#1e1832;color:#d4a030;border:2px solid #d4a030;cursor:pointer;font-family:VT323,monospace;" onclick="game.rerollDie(' + i + ')">🔁</button></div>';
                 }
                 diceHtml += '</div>';
             }
@@ -2961,17 +3153,17 @@
                 btns += '<button class="btn-action btn-roll" onclick="game.rollDice()"' + (canRoll ? '' : ' disabled') + '>🎲 Würfeln (' + this.rollsRemaining + ')</button>';
             }
             if (showExecute) {
-                btns += '<button class="btn-action btn-execute" onclick="game.executeAction()">✅ Aktion bestätigen</button>';
+                btns += '<button class="btn-action btn-execute" onclick="game.executeAction()">✅ <span class="lbl-long">Aktion bestätigen</span><span class="lbl-short">Bestätigen</span></button>';
             }
             // Selber-Neustart Button
             if (this.playerHasEffect(current, CharacterType.Quacksalber, 3) && !this.restartUsed && hasRolled) {
-                btns += '<button class="btn-action btn-restart" onclick="game.useRestart()">♻️ Neustart</button>';
+                btns += '<button class="btn-action btn-restart" aria-label="Neustart: alle Würfel neu werfen" onclick="game.useRestart()">♻️<span class="lbl-long"> Neustart</span></button>';
             }
 
             btns += '</div>';
-            var alwaysBtns = '<div class="actions-container" style="margin-top:0;">' +
+            var alwaysBtns = '<div class="actions-container util-row" style="margin-top:0;">' +
                 '<button class="btn-action btn-surrender" onclick="game.surrender()">🏳️ Aufgeben</button>' +
-                '<button class="btn-action btn-quit" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;" onclick="game.confirmQuit()">🏠 Spiel beenden</button>';
+                '<button class="btn-action btn-quit" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;" onclick="game.confirmQuit()">🏠 <span class="lbl-long">Spiel beenden</span><span class="lbl-short">Menü</span></button>';
             if (loadA11ySettings().separatevolume) {
                 alwaysBtns +=
                     '<button class="btn-action" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggleMusic(); this.textContent = SFX.musicMuted ? \'🎵✖\' : \'🎵\'">' + (SFX.musicMuted ? '🎵✖' : '🎵') + '</button>' +
@@ -2979,6 +3171,8 @@
             } else {
                 alwaysBtns += '<button class="btn-action" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="SFX.toggle(); this.textContent = SFX.muted ? \'🔇\' : \'🔊\'">' + (SFX.muted ? '🔇' : '🔊') + '</button>';
             }
+            alwaysBtns += '<button class="btn-action mobile-only" aria-label="Regeln" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="toggleMobileInfo()">📋</button>' +
+                '<button class="btn-action mobile-only" aria-label="Barrierefreiheit" style="background-color:#1e1832;border-color:#3d2d66;color:#8877aa;min-width:auto;padding:8px 12px;" onclick="toggleA11yPanel()">👓</button>';
             alwaysBtns += '</div>';
 
             var opponent = this.getOpponent();
@@ -3016,29 +3210,32 @@
                 return '<div style="font-size:0.75em;color:' + freiColor + ';margin-top:2px;" title="Freischüsse: ' + frei + ' Angriffe ohne Malus">⚔ ' + frei + ' Freischüsse</div>';
             }
 
+            var wide = window.innerWidth > 600;
+            var ownOpen = (this._abilitiesOpen !== undefined) ? this._abilitiesOpen : wide;
+            var oppOpen = (this._oppAbilitiesOpen !== undefined) ? this._oppAbilitiesOpen : wide;
+            function countUnlocked(pl) { var n = 0; for (var q = 0; q < 4; q++) if (pl.abilityUnlocked[q]) n++; return n; }
+
             this.container.innerHTML =
-                '<div class="battle-screen">' + onlineBanner + '<div class="battle-header">' +
+                '<div class="battle-screen">' + onlineBanner + (TV.connected ? '<div class="tv-linked-hint">📺 Spielbrett auf dem Fernseher · <button onclick="game._tvShowInfo=!game._tvShowInfo;game.render()">' + (this._tvShowInfo ? 'Infos ausblenden' : 'Infos am Handy') + '</button></div>' : '') + '<div class="battle-header">' +
                 '<div class="current-player">Am Zug: ' + current.name + ' (' + diceCount + ' Würfel)</div>' +
                 '<div class="rolls-left">Würfe übrig: ' + this.rollsRemaining + '</div></div>' +
                 '<div class="action-label">' + label + '</div>' +
                 actionHtml + previewHtml +
-                '<div' + greyStyle + '><div class="opponent-bar">' +
+                '<div class="players-area' + (TV.connected && !this._tvShowInfo ? ' tv-hidden' : '') + '"' + greyStyle + '><div class="opponent-bar">' +
                 '<span class="opp-name ' + oppColorClass + '">' + opponent.name + this.getPlayerMedals(opponent) + ' - ' + opponent.getCharacterName() + '</span>' +
                 '<span class="opp-stat">HP: ' + opponent.health + '/100</span>' +
                 '<div class="opp-hp-bar"><div class="opp-hp-fill" style="width:' + Math.max(0, opponent.health) + '%"></div></div>' +
                 '<span class="opp-stat">SP: ' + opponent.sp + '/55</span>' +
                 '<div class="opp-sp-bar"><div class="opp-sp-fill" style="width:' + Math.min(100, Math.round(opponent.sp/55*100)) + '%"></div></div>' +
                 exhaustionHtml(opponent) +
-                '<div style="width:100%;font-size:0.75em;margin-top:4px;">' + this.getOpponentAbilitySummary(opponent) + '</div>' +
+                '<details class="opp-abilities"' + (oppOpen ? ' open' : '') + ' ontoggle="game._oppAbilitiesOpen=this.open"><summary>Fähigkeiten ' + countUnlocked(opponent) + '/4</summary><div class="opp-abilities-list">' + this.getOpponentAbilitySummary(opponent) + '</div></details>' +
                 '</div>' +
                 '<div class="current-panel"><div class="player-name ' + curColorClass + '">' + current.name + this.getPlayerMedals(current) + ' - ' + current.getCharacterName() + '</div>' +
-                '<div class="player-hp">HP: ' + current.health + '/100</div>' +
-                '<div class="player-fp-sp">SP: <b>' + current.sp + '/55</b></div>' +
-                '<div class="progress-bar-wrap"><div class="progress-bar sp" style="width: ' + Math.min(100, Math.round(current.sp/55*100)) + '%"></div></div>' +
-                '<div class="hp-bar"><div class="hp-fill" style="width: ' + Math.max(0, current.health) + '%"></div></div>' +
+                '<div class="pstat-row"><span class="player-hp">HP: ' + current.health + '/100</span><div class="hp-bar"><div class="hp-fill" style="width: ' + Math.max(0, current.health) + '%"></div></div></div>' +
+                '<div class="pstat-row"><span class="player-fp-sp">SP: <b>' + current.sp + '/55</b></span><div class="progress-bar-wrap"><div class="progress-bar sp" style="width: ' + Math.min(100, Math.round(current.sp/55*100)) + '%"></div></div></div>' +
                 exhaustionHtml(current) +
-                '<div class="ability-section">' + this.getAbilityDisplay(current) + '</div></div></div>' +
-                '<div' + interactiveStyle + '><div' + diceGreyStyle + ' class="dice-container">' + diceHtml + '</div>' + btns + '</div>' + alwaysBtns + '</div>';
+                '<details class="ability-section"' + (ownOpen ? ' open' : '') + ' ontoggle="game._abilitiesOpen=this.open"><summary>Deine Fähigkeiten ' + countUnlocked(current) + '/4 ⭐</summary>' + this.getAbilityDisplay(current) + '</details></div></div>' +
+                '<div class="play-area"' + interactiveStyle + '><div' + diceGreyStyle + ' class="dice-container">' + diceHtml + '</div>' + btns + '</div>' + alwaysBtns + '</div>';
             // Gold-Umrandung (dice-eligible) verzögert nach 5ms einblenden
             setTimeout(function() {
                 var eligibles = document.querySelectorAll('.dice[data-eligible="1"]');
@@ -3090,7 +3287,7 @@
                 var ab = abilities[i];
                 var name = ab ? getGenderedText(ab.name, g) : 'Fähigkeit ' + (i + 1);
                 var desc = ab ? getGenderedText(ab.desc, g) : '';
-                var thresholds = [7, 7, 7, 7];
+                var thresholds = abilityCostFor(player.character);
                 if (player.abilityUnlocked[i]) {
                     html += '<div style="color: #d4a030; padding: 3px 5px; margin: 2px 0; background-color: rgba(212,160,48,0.1); border-left: 3px solid #d4a030;">' +
                         name + ' ⭐' +
@@ -3347,9 +3544,12 @@
         // ===== NAVIGATION =====
         Game.prototype.showMainMenu = function() {
             this.trainingMode = false;
+            if (this._onlinePumpTimer) { clearInterval(this._onlinePumpTimer); this._onlinePumpTimer = null; }
+            this._onlineQueue = [];
+            // Auch nach Spielende/Abbruch trennen, sonst bleibt ein verwaister Raum bestehen
+            if (this.socket) { this.socket.disconnect(); this.socket = null; }
             if (this.onlineMode) {
                 this.onlineMode = false;
-                if (this.socket) { this.socket.disconnect(); this.socket = null; }
                 this.roomCode = '';
             }
             this.state = GameState.MainMenu; Music.play('lobby'); this.render();
@@ -3801,9 +4001,9 @@
                 6: [1,0,1,1,0,1,1,0,1]
             };
             var dots = positions[val] || positions[1];
-            var h = '<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;width:42px;height:42px;padding:3px;">';
+            var h = '<div class="pip-grid" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8%;width:70%;height:70%;">';
             for (var i = 0; i < 9; i++) {
-                h += '<div style="width:10px;height:10px;border-radius:50%;' + (dots[i] ? 'background:currentColor;' : '') + '"></div>';
+                h += '<div style="width:100%;height:100%;border-radius:50%;' + (dots[i] ? 'background:currentColor;' : '') + '"></div>';
             }
             h += '</div>';
             return h;
@@ -4091,10 +4291,10 @@
         Game.prototype.startBattle = function() {
             this.player1.reset(); this.player2.reset();
             if (this.trainingMode) {
-                this.player1.abilityProgress = [7, 14, 21, 28];
+                this.player1.abilityProgress = [7, 7, 7, 7];
                 this.player1.abilityUnlocked = [true, true, true, true];
                 this.player1.currentAbilityIndex = 4;
-                this.player2.abilityProgress = [7, 14, 21, 28];
+                this.player2.abilityProgress = [7, 7, 7, 7];
                 this.player2.abilityUnlocked = [true, true, true, true];
                 this.player2.currentAbilityIndex = 4;
             }
@@ -4247,10 +4447,9 @@
                     }
                     if (!hasAny) {
                         var healMsg = hasZweier ? 'Keine 1er oder 2er vorhanden — keine Heilung möglich!' : 'Keine 1er vorhanden — keine Heilung möglich!';
-                        showScroll(healMsg, '⚠️');
-                        current.consecutiveAttacks = 0;
-                        this.actionSelected = null;
-                        var self = this; afterScroll(function() { self.sendOnlineAction({ type: 'endTurn' }); });
+                        // Erschöpfung wird über die Nachricht auf BEIDEN Clients zurückgesetzt
+                        // (vorher nur lokal → unterschiedliche Würfelanzahl → Desync)
+                        this.sendOnlineAction({ type: 'endTurn', resetExhaustion: true, healMsg: healMsg });
                         return;
                     }
                 }
@@ -4396,6 +4595,7 @@
 
         // ===== MÜNZWURF-ANIMATION =====
         function showCoinFlip(winnerName, callback) {
+            if (TV.connected) tvOnCoin(winnerName);
             var overlay = document.getElementById('coinFlipOverlay');
             var coin = document.getElementById('coinFlipCoin');
             var label = document.getElementById('coinFlipLabel');
@@ -4577,6 +4777,7 @@
                 }
                 var rollAfter = 4 - this.rollsRemaining;
                 if (this.gegnerZwangRoll === rollAfter) dc = dc * 2;
+                if (dc === 0) return;
                 this.sendOnlineAction({ type: 'rollDice', diceCount: dc });
                 return;
             }
@@ -4679,7 +4880,20 @@
             }
         };
 
+        // Für Würfel-Diebstahl: merken, wie viele Würfel die ausgeführte Aktion genutzt hat.
+        // Beim Zugende ist actionSelected schon zurückgesetzt – deshalb galt bisher JEDER Würfel
+        // als unbenutzt und der Rebell bekam immer +1 Würfel.
+        Game.prototype._recordDiceUsage = function(kind) {
+            var used = (kind === 'ability') ? this.getUsedDiceForAbility() : this.getMarkedDice().length;
+            if (kind === 'ability' && used === 0) {
+                var c = scoreCombo(this.getMarkedDice());
+                if (c.name === 'Zweierpasch') used = 4;
+            }
+            this._lastDiceUsage = { total: this.getActiveDiceCount(), used: used };
+        };
+
         Game.prototype.executeAttackLogic = function() {
+            this._recordDiceUsage('attack');
             var markedDice = this.getMarkedDice();
             if (markedDice.length === 0) { showScroll('Bitte markiere Würfel für den Angriff!', '⚠️'); return; }
 
@@ -4700,15 +4914,13 @@
 
             // Prüfe gleiche Werte
             var hasDoppelVal = this.playerHasEffect(current, CharacterType.Soldat, 3);
-            var hasKM = this.playerHasEffect(current, CharacterType.Soldat, 1);
-            if (hasDoppelVal || hasKM) {
+            if (hasDoppelVal) {
                 var uniqueVals = [];
                 for (var u = 0; u < attackDice.length; u++) {
                     if (uniqueVals.indexOf(attackDice[u]) === -1) uniqueVals.push(attackDice[u]);
                 }
                 if (uniqueVals.length > 2) {
-                    var msg = hasDoppelVal ? 'Doppelwertung' : getGenderedText(['Kriegsmeister', 'Kriegsmeisterin', 'Kriegsmeister*in'], current.gender);
-                    showScroll(msg + ': Maximal 2 verschiedene Würfelwerte erlaubt!', '⚠️');
+                    showScroll('Doppelwertung: Maximal 2 verschiedene Würfelwerte erlaubt!', '⚠️');
                     return;
                 }
             } else {
@@ -4729,6 +4941,7 @@
         };
 
         Game.prototype.executeHealLogic = function() {
+            this._recordDiceUsage('heal');
             var markedDice = this.getMarkedDice();
             var current = this.getCurrentPlayer();
             var hasZweier = this.playerHasEffect(current, CharacterType.Taschendieb, 1);
@@ -4746,6 +4959,7 @@
         };
 
         Game.prototype.executeBlockLogic = function() {
+            this._recordDiceUsage('block');
             var markedDice = this.getMarkedDice();
             if (markedDice.length === 0) { showScroll('Bitte markiere Würfel zum Blocken!', '⚠️'); return; }
 
@@ -4864,32 +5078,14 @@
             current.consecutiveAttacks = 0;
             if (!current.isAI) this.trackPlayerAction('ability', {});
             this.abilityCollectsThisGame++;
-            var fp = 0;
-            var sp = 0;
-            var marked = this.getMarkedDice();
-            var groups = this.getDiceGroups();
-            var maxCount = 0;
-            for (var i = 0; i < groups.length; i++) { if (groups[i].count > maxCount) maxCount = groups[i].count; }
-            var unique = [];
-            for (var j = 0; j < marked.length; j++) { if (unique.indexOf(marked[j]) === -1 && marked[j] > 0) unique.push(marked[j]); }
-            unique.sort(function(a, b) { return a - b; });
-            // Neue Kombinationen
-            var validCombo = false;
-            // Sechserpasch
-            if (maxCount >= 6) { fp = 6; sp = 18; validCombo = true; }
-            // Große Straße
-            else if (unique.length === 6 && unique[0] === 1 && unique[5] === 6) { fp = 4; sp = 10; validCombo = true; }
-            // Kleine Straße
-            else if (this.isSmallStraight(unique)) { fp = 3; sp = 6; validCombo = true; }
-            // 4er-Pasch
-            else if (maxCount >= 4) { fp = 3; sp = 5; validCombo = true; }
-            // 3er-Pasch
-            else if (maxCount >= 3) { fp = 2; sp = 3; validCombo = true; }
-            // Zweierpasch (zwei verschiedene Paare)
-            else if (groups.length === 2 && groups[0].count === 2 && groups[1].count === 2) { fp = 2; sp = 4; validCombo = true; }
+            this._recordDiceUsage('ability');
+            var combo = scoreCombo(this.getMarkedDice());
+            var fp = combo.fp;
+            var sp = combo.sp;
+            var validCombo = combo.sp > 0;
             if (validCombo) {
                 // Taschendieb Fähigkeit 1: +1 SP pro Sammlung
-                if (this.playerHasEffect(current, CharacterType.Taschendieb, 0)) { sp += 1; }
+                if (this.playerHasEffect(current, CharacterType.Taschendieb, 0)) { sp += BALANCE.punktBonusSP; }
                 current.fp += fp;
                 var prevUnlocked = current.abilityUnlocked.slice();
                 current.addAbilityPoints(fp);
@@ -4904,15 +5100,15 @@
                 // Ressourcen-Raub: Gegner verliert 1 FP bei Sammlung
                 var raubMsg = '';
                 if (this.playerHasEffect(current, CharacterType.Taschendieb, 2)) {
-                    var stolen = Math.min(1, opponent.fp);
-                    if (stolen > 0) {
-                        opponent.fp -= stolen;
-                        // Fähigkeitsfortschritt anpassen
-                        var totalFP = 0;
-                        for (var ap = 0; ap < 4; ap++) totalFP += opponent.abilityProgress[ap];
-                        totalFP = Math.max(0, totalFP - stolen);
-                        opponent.abilityProgress = [Math.min(7, totalFP), Math.max(0, Math.min(7, totalFP - 7)), Math.max(0, Math.min(7, totalFP - 14)), Math.max(0, Math.min(7, totalFP - 21))];
-                        raubMsg = '\n💰 Ressourcen-Raub: ' + opponent.name + ' verliert ' + stolen + ' FP!';
+                    // Nur aus dem Fortschritt der noch NICHT freigeschalteten Fähigkeit stehlen.
+                    // Vorher wurde der Fortschritt neu verteilt, ohne freigeschaltete Fähigkeiten
+                    // anzupassen → Anzeige wie "6/7" bei aktiver Fähigkeit.
+                    var idxRaub = opponent.currentAbilityIndex;
+                    if (idxRaub < 4 && opponent.abilityProgress[idxRaub] > 0 && opponent.fp > 0) {
+                        opponent.abilityProgress[idxRaub] -= 1;
+                        opponent.fp -= 1;
+                        if (BALANCE.raubTransfer) { current.fp += 1; current.addAbilityPoints(1); }
+                        raubMsg = '\n💰 Ressourcen-Raub: ' + opponent.name + ' verliert 1 FP' + (BALANCE.raubTransfer ? ' an ' + current.name : '') + '!';
                     }
                 }
                 current.sp += sp;
@@ -4946,26 +5142,32 @@
             return result;
         };
 
-        Game.prototype.calculateAbilityPoints = function() {
-            var marked = this.getMarkedDice();
-            if (marked.length === 0) return {fp: 0, sp: 0};
-            var sorted = marked.slice().sort(function(a, b) { return a - b; });
-            var groups = this.getDiceGroups();
+        // EINZIGE Stelle, an der Kombinationen bewertet werden (Spieler*in, KI und Vorschau).
+        // Früher gab es drei Kopien mit unterschiedlichen Werten.
+        function scoreCombo(marked) {
+            var vals = [];
+            for (var i = 0; i < marked.length; i++) if (marked[i] > 0) vals.push(marked[i]);
+            if (vals.length === 0) return { fp: 0, sp: 0, name: '' };
+            var counts = {};
+            for (var j = 0; j < vals.length; j++) counts[vals[j]] = (counts[vals[j]] || 0) + 1;
+            var keys = Object.keys(counts);
             var maxCount = 0;
-            for (var i = 0; i < groups.length; i++) { if (groups[i].count > maxCount) maxCount = groups[i].count; }
-            if (maxCount >= 6) return {fp: 6, sp: 15};
-            var unique = [];
-            for (var j = 0; j < sorted.length; j++) { if (unique.indexOf(sorted[j]) === -1 && sorted[j] > 0) unique.push(sorted[j]); }
-            unique.sort(function(a, b) { return a - b; });
-            if (unique.length >= 6 && unique[0] === 1 && unique[5] === 6) return {fp: 4, sp: 8};
-            if (this.isSmallStraight(unique)) return {fp: 3, sp: 5};
-            if (maxCount >= 4) return {fp: 3, sp: 4};
-            // Zweierpasch prüfen
-            var pairCount = 0;
-            for (var k = 0; k < groups.length; k++) { if (groups[k].count >= 2) pairCount++; }
-            if (pairCount >= 2) return {fp: 2, sp: 3};
-            if (maxCount >= 3) return {fp: 2, sp: 2};
-            return {fp: 0, sp: 0};
+            for (var k = 0; k < keys.length; k++) if (counts[keys[k]] > maxCount) maxCount = counts[keys[k]];
+            var unique = keys.map(function(x) { return parseInt(x, 10); }).sort(function(a, b) { return a - b; });
+            var smallStraight = false;
+            for (var st = 0; st + 4 < unique.length; st++) { if (unique[st + 4] - unique[st] === 4) smallStraight = true; }
+            if (maxCount >= 6) return { fp: 6, sp: 18, name: 'Sechserpasch' };
+            if (unique.length === 6 && unique[0] === 1 && unique[5] === 6) return { fp: 4, sp: 10, name: 'Große Straße' };
+            if (smallStraight) return { fp: 3, sp: 6, name: 'Kleine Straße' };
+            if (maxCount >= 4) return { fp: 3, sp: 5, name: '4er-Pasch' };
+            if (maxCount >= 3) return { fp: 2, sp: 3, name: '3er-Pasch' };
+            // Zweierpasch: genau zwei verschiedene Paare markiert (4 Würfel)
+            if (vals.length === 4 && keys.length === 2 && counts[keys[0]] === 2) return { fp: 2, sp: 4, name: 'Zweierpasch' };
+            return { fp: 0, sp: 0, name: '' };
+        }
+
+        Game.prototype.calculateAbilityPoints = function() {
+            return scoreCombo(this.getMarkedDice());
         };
 
         Game.prototype.isSmallStraight = function(unique) {
@@ -5072,10 +5274,10 @@
             var current = this.getCurrentPlayer();
             var opponent = this.getOpponent();
 
-            // Rebell Kriegsstratege: nach Aktion, Gegner nimmt 5 auto-Schaden
+            // Rebell Kriegsstratege: nach Aktion, Gegner nimmt BALANCE.kriegsstrategDmg auto-Schaden
             if (this.playerHasEffect(current, CharacterType.Rebell, 1)) {
-                opponent.health = Math.max(0, opponent.health - 5);
-                showScroll(getGenderedText(['👑 Kriegsstratege! ', '👑 Kriegsstrategin! ', '👑 Kriegsstrateg*in! '], current.gender) + opponent.name + ' nimmt 5 auto-Schaden!', '👑');
+                opponent.health = Math.max(0, opponent.health - BALANCE.kriegsstrategDmg);
+                showScroll(getGenderedText(['👑 Kriegsstratege! ', '👑 Kriegsstrategin! ', '👑 Kriegsstrateg*in! '], current.gender) + opponent.name + ' nimmt ' + BALANCE.kriegsstrategDmg + ' auto-Schaden!', '👑');
                 if (this.checkWinCondition()) return;
                 var self = this;
                 afterScroll(function() { self._endTurnContinue(); });
@@ -5092,17 +5294,10 @@
 
             // Würfel-Diebstahl: +1 Würfel wenn Gegner*in ungenutzte Würfel hatte
             if (opponent.character === CharacterType.Rebell && opponent.hasAbility(0)) {
-                var totalActive = this.getActiveDiceCount();
-                var usedCount = 0;
-                if (this.actionSelected === 'attack' || this.actionSelected === 'block') {
-                    usedCount = this.getMarkedDice().length;
-                } else if (this.actionSelected === 'heal') {
-                    usedCount = this.getMarkedDice().length;
-                } else if (this.actionSelected === 'ability') {
-                    usedCount = this.getUsedDiceForAbility();
-                }
-                opponent.bonusDice = (totalActive > usedCount) ? 1 : 0;
+                var usage = this._lastDiceUsage || { total: this.getActiveDiceCount(), used: 0 };
+                opponent.bonusDice = (usage.total > usage.used) ? 1 : 0;
             }
+            this._lastDiceUsage = null;
 
             // Spieler wechseln
             // Schadensblockade verfällt: Wenn nicht geblockt, wird der Schaden vergessen
@@ -5207,7 +5402,7 @@
             var oppCloseSP = opp.sp >= 38;
             var aiCloseSP = ai.sp >= 38;
             var aiNeedsAbility = ai.currentAbilityIndex < 4;
-            var fpToNextAbility = aiNeedsAbility ? (7 - ai.abilityProgress[ai.currentAbilityIndex]) : 999;
+            var fpToNextAbility = aiNeedsAbility ? (abilityCostFor(ai.character)[ai.currentAbilityIndex] - ai.abilityProgress[ai.currentAbilityIndex]) : 999;
             var aiExhausted = ai.consecutiveAttacks >= 2; // Erschöpfung berücksichtigen
 
             // Phase 2: Strategisches Würfeln — 3 Würfe mit Auswertung dazwischen
@@ -5375,84 +5570,107 @@
 
             this.render();
 
-            setTimeout(function() {
-                if (strategy === 'attack' && finalAnalysis.bestDmg > 0) {
-                    self.actionSelected = 'attack';
-                    var damage = finalAnalysis.bestVal * finalAnalysis.bestCount;
-                    // Fünfer-Upgrade für KI
-                    if (self.playerHasEffect(ai, CharacterType.Rebell, 3) && finalAnalysis.bestVal === 5) {
-                        damage = 6 * finalAnalysis.bestCount;
-                    }
-                    var finalDmg = damage;
-                    // Kampfinstinkt: +3 Schaden
-                    if (self.playerHasEffect(ai, CharacterType.Soldat, 0)) finalDmg += 3;
-                    if (self.playerHasEffect(ai, CharacterType.Soldat, 1)) finalDmg += 2;
-                    // Vergeltung
-                    var vergeltungMsg = '';
-                    if (self.playerHasEffect(opp, CharacterType.Soldat, 2)) {
-                        var rVal = finalAnalysis.bestVal;
-                        ai.health = Math.max(0, ai.health - rVal);
-                        vergeltungMsg = '\n🔄 Vergeltung: ' + rVal + ' Schaden zurück!';
-                    }
-                    // KI Kriegsmeister SP-Bonus
-                    if (self.playerHasEffect(ai, CharacterType.Soldat, 1) && finalDmg >= 12) {
-                        ai.sp += 2;
-                    }
-                    opp.lastDamageReceived = finalDmg;
-                    opp.health = Math.max(0, opp.health - finalDmg);
-                    ai.consecutiveAttacks++;
-                    showScroll('KI greift an: ' + finalDmg + ' Schaden!' + vergeltungMsg, '🤖');
-                    if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                } else if (strategy === 'heal' && finalAnalysis.ones > 0) {
-                    var healAmt = finalAnalysis.ones * 5;
-                    ai.health = Math.min(100, ai.health + healAmt);
-                    ai.consecutiveAttacks = 0;
-                    if (self.playerHasEffect(ai, CharacterType.Quacksalber, 1)) {
-                        ai.sp += 2;
-                    }
-                    showScroll('KI heilt sich um ' + healAmt + ' HP!', '🤖');
-                    if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                } else if (strategy === 'ability' && finalSP.sp > 0) {
-                    var aiFP = finalSP.fp;
-                    var aiSP = finalSP.sp;
-                    if (self.playerHasEffect(ai, CharacterType.Taschendieb, 0)) { aiFP += 1; aiSP += 1; }
-                    ai.fp += aiFP;
-                    ai.addAbilityPoints(aiFP);
-                    ai.sp += aiSP;
-                    ai.consecutiveAttacks = 0;
-                    showScroll('KI sammelt +' + aiFP + ' FP, +' + aiSP + ' SP!', '🤖');
-                    if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                } else if (hasDice) {
-                    // ABSOLUTER Notfall: Einzelwürfel-Angriff mit dem höchsten Wert
-                    var highVal = 0;
-                    for (var ei = 0; ei < diceCount; ei++) {
-                        if (self.currentDice[ei] > highVal) highVal = self.currentDice[ei];
-                    }
-                    if (highVal > 0) {
-                        for (var ej = 0; ej < diceCount; ej++) {
-                            self.diceKept[ej] = (self.currentDice[ej] === highVal);
-                        }
-                        self.actionSelected = 'attack';
-                        var eDmg = highVal;
-                        var eCount = 0;
-                        for (var ek = 0; ek < diceCount; ek++) { if (self.currentDice[ek] === highVal) eCount++; }
-                        eDmg = highVal * eCount;
-                        if (self.playerHasEffect(ai, CharacterType.Soldat, 0)) eDmg += 3;
-                        if (self.playerHasEffect(ai, CharacterType.Soldat, 1)) eDmg += 2;
-                        opp.lastDamageReceived = eDmg;
-                        opp.health = Math.max(0, opp.health - eDmg);
-                        ai.consecutiveAttacks++;
-                        showScroll('KI greift an: ' + eDmg + ' Schaden!', '🤖');
-                        if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                    } else {
-                        showScroll('KI hat keine Würfel übrig.', '🤖');
-                        afterScroll(function() { self.endTurn(); });
-                    }
-                } else {
-                    showScroll('KI hat keine Würfel übrig.', '🤖');
-                    afterScroll(function() { self.endTurn(); });
+            // Ausführung über dieselben Regelfunktionen wie bei menschlichen Spieler*innen
+            setTimeout(function() { self._aiExecute(strategy); }, 500);
+        };
+
+        // ===== KI: Aktion mit den echten Spielregeln ausführen =====
+        // Vorher rechnete die KI Schaden, Heilung und Punkte selbst aus – mit abweichenden
+        // Regeln (z.B. Taschendieb +1 FP extra, Block mit gemischten Würfeln, Heilungs-Manager
+        // nur +2 SP). Jetzt markiert sie Würfel wie ein Mensch und ruft dieselbe Logik auf.
+        Game.prototype._aiExecute = function(strategy) {
+            if (this.state !== GameState.Playing) return;
+            var ai = this.getCurrentPlayer();
+            var d = this.currentDice, n = d.length, i;
+            var hasZweier = this.playerHasEffect(ai, CharacterType.Taschendieb, 1);
+            var hasHealMgr = this.playerHasEffect(ai, CharacterType.Quacksalber, 1);
+            var hasFuenfer = this.playerHasEffect(ai, CharacterType.Rebell, 3);
+            var hasDoppel = this.playerHasEffect(ai, CharacterType.Soldat, 3);
+            var canBlock = this.playerHasEffect(ai, CharacterType.Rebell, 2) && ai.lastDamageReceived > 0;
+            var self = this;
+
+            function clearMarks() { for (var c = 0; c < n; c++) { self.diceKept[c] = false; self.diceLocked[c] = false; } }
+            // Würfel nach (effektivem) Wert gruppieren, optional ohne 1er
+            function groups(forAttack, skipOnes) {
+                var g = {};
+                for (var k = 0; k < n; k++) {
+                    var v = d[k];
+                    if (v <= 0 || (skipOnes && v === 1)) continue;
+                    var ev = (forAttack && hasFuenfer && v === 5) ? 6 : v;
+                    if (!g[ev]) g[ev] = { value: ev, count: 0, idx: [] };
+                    g[ev].count++; g[ev].idx.push(k);
                 }
-            }, 500);
+                var arr = [];
+                for (var key in g) if (g.hasOwnProperty(key)) arr.push(g[key]);
+                arr.sort(function(a, b) { return (b.value * b.count) - (a.value * a.count); });
+                return arr;
+            }
+            function markIdx(list) { for (var m = 0; m < list.length; m++) self.diceKept[list[m]] = true; }
+            function healIdx() {
+                var r = [];
+                for (var h = 0; h < n; h++) if (d[h] === 1 || (hasZweier && d[h] === 2)) r.push(h);
+                return r;
+            }
+            function bestComboMask() {
+                var all = [];
+                for (var a = 0; a < n; a++) if (d[a] > 0) all.push(a);
+                var best = { idx: all, score: scoreCombo(all.map(function(x) { return d[x]; })) };
+                // Zweierpasch zählt nur mit genau den 4 Paar-Würfeln
+                var pairs = groups(false, false).filter(function(g) { return g.count >= 2; });
+                if (pairs.length >= 2) {
+                    var four = pairs[0].idx.slice(0, 2).concat(pairs[1].idx.slice(0, 2));
+                    var sc = scoreCombo(four.map(function(x) { return d[x]; }));
+                    if (sc.sp > best.score.sp) best = { idx: four, score: sc };
+                }
+                return best;
+            }
+
+            clearMarks();
+            var act = strategy;
+            if (act === 'block' && !canBlock) act = 'attack';
+            if (act === 'heal' && healIdx().length === 0) act = 'attack';
+            if (act === 'ability' && bestComboMask().score.sp === 0) act = 'attack';
+
+            if (act === 'block') {
+                var bg = groups(false, false);
+                markIdx(bg[0].idx);
+                if (hasDoppel && bg[1]) markIdx(bg[1].idx);
+                this.actionSelected = 'block';
+                this.executeBlockLogic();
+                return;
+            }
+            if (act === 'heal') {
+                markIdx(healIdx());
+                this.actionSelected = 'heal';
+                this.executeHealLogic();
+                return;
+            }
+            if (act === 'ability') {
+                markIdx(bestComboMask().idx);
+                this.actionSelected = 'ability';
+                this.collectAbilityPoints();
+                return;
+            }
+            // Angriff
+            var ag = groups(true, hasHealMgr);
+            if (ag.length > 0) {
+                markIdx(ag[0].idx);
+                if (hasDoppel && ag[1]) markIdx(ag[1].idx);
+                if (hasHealMgr) { for (var o = 0; o < n; o++) if (d[o] === 1) this.diceKept[o] = true; }
+                this.actionSelected = 'attack';
+                this.executeAttackLogic();
+                return;
+            }
+            // Nur 1er übrig (Heilungs-Manager) → heilen
+            if (healIdx().length > 0) {
+                markIdx(healIdx());
+                this.actionSelected = 'heal';
+                this.executeHealLogic();
+                return;
+            }
+            showScroll('KI hat keine Würfel übrig.', '🤖');
+            this.actionSelected = null;
+            afterScroll(function() { self.endTurn(); });
         };
 
         // ===== ADAPTIVE SCHWERE KI =====
@@ -5596,7 +5814,7 @@
             var oppCloseSP = opp.sp >= (38 - Math.floor(adaptFactor * 8));
             var aiCloseSP = ai.sp >= 38;
             var aiNeedsAbility = ai.currentAbilityIndex < 4;
-            var fpToNextAbility = aiNeedsAbility ? (7 - ai.abilityProgress[ai.currentAbilityIndex]) : 999;
+            var fpToNextAbility = aiNeedsAbility ? (abilityCostFor(ai.character)[ai.currentAbilityIndex] - ai.abilityProgress[ai.currentAbilityIndex]) : 999;
             var canBlock = self.playerHasEffect(ai, CharacterType.Rebell, 2) && ai.lastDamageReceived > 0;
 
             // Erster Wurf
@@ -5829,94 +6047,8 @@
 
             this.render();
 
-            setTimeout(function() {
-                if (strategy === 'block' && canBlock) {
-                    self.actionSelected = 'block';
-                    var blockSum = 0;
-                    for (var bi = 0; bi < diceCount; bi++) { if (self.currentDice[bi] > 0) blockSum += self.currentDice[bi]; }
-                    ai.consecutiveAttacks = 0;
-                    if (blockSum >= ai.lastDamageReceived) {
-                        ai.health = Math.min(100, ai.health + ai.lastDamageReceived);
-                        showScroll('🛡️ KI blockt: ' + ai.lastDamageReceived + ' HP wiederhergestellt! (Block: ' + blockSum + ' ≥ Schaden: ' + ai.lastDamageReceived + ')', '🛡️');
-                        ai.lastDamageReceived = 0;
-                    } else {
-                        showScroll('🛡️ KI-Block zu schwach! (' + blockSum + ' < ' + ai.lastDamageReceived + ')', '🛡️');
-                    }
-                    afterScroll(function() { self.endTurn(); });
-                } else if (strategy === 'attack' && finalAnalysis.bestDmg > 0) {
-                    self.actionSelected = 'attack';
-                    var damage = finalAnalysis.bestVal * finalAnalysis.bestCount;
-                    if (self.playerHasEffect(ai, CharacterType.Rebell, 3) && finalAnalysis.bestVal === 5) {
-                        damage = 6 * finalAnalysis.bestCount;
-                    }
-                    var finalDmg = damage;
-                    if (self.playerHasEffect(ai, CharacterType.Soldat, 0)) finalDmg += 3;
-                    if (self.playerHasEffect(ai, CharacterType.Soldat, 1)) finalDmg += 2;
-                    var vergeltungMsg = '';
-                    if (self.playerHasEffect(opp, CharacterType.Soldat, 2)) {
-                        var rVal = finalAnalysis.bestVal;
-                        ai.health = Math.max(0, ai.health - rVal);
-                        vergeltungMsg = '\n🔄 Vergeltung: ' + rVal + ' Schaden zurück!';
-                    }
-                    if (self.playerHasEffect(ai, CharacterType.Soldat, 1) && finalDmg >= 12) {
-                        ai.sp += 2;
-                    }
-                    opp.lastDamageReceived = finalDmg;
-                    opp.health = Math.max(0, opp.health - finalDmg);
-                    ai.consecutiveAttacks++;
-                    showScroll('KI greift an: ' + finalDmg + ' Schaden!' + vergeltungMsg, '🤖');
-                    if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                } else if (strategy === 'heal' && finalAnalysis.healAmt > 0) {
-                    var healOnes = finalAnalysis.ones;
-                    if (self.playerHasEffect(ai, CharacterType.Taschendieb, 1)) healOnes += finalAnalysis.twos;
-                    var healAmt = healOnes * 5;
-                    ai.health = Math.min(100, ai.health + healAmt);
-                    ai.consecutiveAttacks = 0;
-                    if (self.playerHasEffect(ai, CharacterType.Quacksalber, 1)) {
-                        ai.sp += 2;
-                    }
-                    showScroll('KI heilt sich um ' + healAmt + ' HP!', '🤖');
-                    if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                } else if (strategy === 'ability' && finalSP.sp > 0) {
-                    var aiFP = finalSP.fp;
-                    var aiSP = finalSP.sp;
-                    if (self.playerHasEffect(ai, CharacterType.Taschendieb, 0)) { aiFP += 1; aiSP += 1; }
-                    ai.fp += aiFP;
-                    ai.addAbilityPoints(aiFP);
-                    ai.sp += aiSP;
-                    ai.consecutiveAttacks = 0;
-                    showScroll('KI sammelt +' + aiFP + ' FP, +' + aiSP + ' SP!', '🤖');
-                    if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                } else if (hasDice) {
-                    var highVal = 0;
-                    for (var ei = 0; ei < diceCount; ei++) {
-                        if (self.currentDice[ei] > highVal) highVal = self.currentDice[ei];
-                    }
-                    if (highVal > 0) {
-                        for (var ej = 0; ej < diceCount; ej++) {
-                            self.diceKept[ej] = (self.currentDice[ej] === highVal);
-                        }
-                        self.actionSelected = 'attack';
-                        var eDmg = highVal;
-                        var eCount = 0;
-                        for (var ek = 0; ek < diceCount; ek++) { if (self.currentDice[ek] === highVal) eCount++; }
-                        eDmg = highVal * eCount;
-                        if (self.playerHasEffect(ai, CharacterType.Soldat, 0)) eDmg += 3;
-                        if (self.playerHasEffect(ai, CharacterType.Soldat, 1)) eDmg += 2;
-                        opp.lastDamageReceived = eDmg;
-                        opp.health = Math.max(0, opp.health - eDmg);
-                        ai.consecutiveAttacks++;
-                        showScroll('KI greift an: ' + eDmg + ' Schaden!', '🤖');
-                        if (!self.checkWinCondition()) afterScroll(function() { self.endTurn(); });
-                    } else {
-                        showScroll('KI hat keine Würfel übrig.', '🤖');
-                        afterScroll(function() { self.endTurn(); });
-                    }
-                } else {
-                    showScroll('KI hat keine Würfel übrig.', '🤖');
-                    afterScroll(function() { self.endTurn(); });
-                }
-            }, 500);
+            // Ausführung über dieselben Regelfunktionen wie bei menschlichen Spieler*innen
+            setTimeout(function() { self._aiExecute(strategy); }, 500);
         };
 
         Game.prototype.playAgain = function() { this.showMainMenu(); };
@@ -5959,30 +6091,93 @@
                 '</div>';
         };
 
-        Game.prototype.initSocket = function() {
-            if (this.socket) return;
-            this.socket = io();
-            var self = this;
+        // Kleiner Statusbalken für Verbindungsprobleme. Bewusst NICHT showScroll():
+        // Die Pergament-Warteschlange steuert den Spielablauf (afterScroll → endTurn)
+        // und darf von Netzwerkmeldungen nicht durcheinandergebracht werden.
+        function setOnlineStatus(text) {
+            var el = document.getElementById('onlineStatusBar');
+            if (!text) { if (el) el.parentNode.removeChild(el); return; }
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'onlineStatusBar';
+                el.setAttribute('role', 'status');
+                el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;padding:8px;text-align:center;background:#5a1a1a;color:#ffd27a;border-bottom:2px solid #d4a030;font-family:VT323,monospace;font-size:1.2em;';
+                document.body.appendChild(el);
+            }
+            el.textContent = text;
+        }
 
-            this.socket.on('roomReady', function() {
+        Game.prototype.initSocket = function() {
+            if (this.socket) return true;
+            if (typeof io === 'undefined') {
+                // index.html per Doppelklick geöffnet → kein Server, kein Socket.IO
+                showScroll('Online-Modus braucht den Server. Spiele über https://wuerfelspiel.onrender.com oder starte "npm start".', '⚠️');
+                return false;
+            }
+            this.socket = io();
+            this._onlineQueue = [];
+            this._onlinePending = false;
+            var self = this;
+            var socket = this.socket;
+            var wasConnected = false;
+
+            socket.on('connect', function() {
+                if (wasConnected && !socket.recovered && self.onlineMode) {
+                    // Verbindung kam zurück, aber der Server kennt uns nicht mehr
+                    // (z.B. Server-Neustart oder Abbruch länger als 2 Minuten)
+                    setOnlineStatus('');
+                    self._endOnlineGame('⚠️ Die Verbindung zum Server war zu lange unterbrochen. Die Partie wurde beendet.');
+                    return;
+                }
+                wasConnected = true;
+                setOnlineStatus('');
+            });
+
+            socket.on('disconnect', function(reason) {
+                if (reason === 'io client disconnect') return; // selbst getrennt
+                if (self.onlineMode) setOnlineStatus('📡 Verbindung unterbrochen – verbinde neu...');
+            });
+
+            socket.on('roomReady', function() {
                 self.startOnlineGame();
             });
 
-            this.socket.on('gameAction', function(action) {
+            socket.on('gameAction', function(action) {
                 self.handleOnlineAction(action);
             });
 
-            this.socket.on('playerDisconnected', function() {
-                self.onlineMode = false;
-                showScroll('⚠️ Mitspieler*in hat die Verbindung verloren!', '⚠️');
-                afterScroll(function() { self.showMainMenu(); });
+            socket.on('playerConnectionLost', function() {
+                setOnlineStatus('⏳ Verbindung von Mitspieler*in unterbrochen – warte bis zu 2 Minuten...');
             });
+
+            socket.on('playerReconnected', function() {
+                setOnlineStatus('');
+            });
+
+            socket.on('playerDisconnected', function() {
+                setOnlineStatus('');
+                if (self.state === GameState.GameOver) return; // Partie ist ohnehin vorbei
+                self._endOnlineGame('⚠️ Mitspieler*in hat die Verbindung verloren!');
+            });
+            return true;
+        };
+
+        Game.prototype._endOnlineGame = function(msg) {
+            this.onlineMode = false;
+            this._onlineQueue = [];
+            if (this._onlinePumpTimer) { clearInterval(this._onlinePumpTimer); this._onlinePumpTimer = null; }
+            // Offene Pergament-Meldungen verwerfen, damit kein alter endTurn-Callback mehr feuert
+            _scrollQueue.length = 0;
+            _scrollCallback = null;
+            var self = this;
+            showScroll(msg, '⚠️');
+            afterScroll(function() { self.showMainMenu(); });
         };
 
         Game.prototype.createOnlineRoom = function() {
             var nameInput = document.getElementById('onlineNameInput');
             this._onlinePlayerName = (nameInput && nameInput.value.trim()) || getActiveProfileName();
-            this.initSocket();
+            if (!this.initSocket()) return;
             var self = this;
             this.socket.emit('createRoom', function(data) {
                 if (data.code) {
@@ -6003,7 +6198,7 @@
                 showScroll('Bitte gib einen gültigen Raum-Code ein!', '⚠️');
                 return;
             }
-            this.initSocket();
+            if (!this.initSocket()) return;
             var self = this;
             this.socket.emit('joinRoom', code, function(data) {
                 if (data.error) {
@@ -6031,6 +6226,12 @@
             this.trainingMode = false;
             this.selectingForPlayer = 1;
             this.onlineReady = { 1: false, 2: false };
+            this._onlineQueue = [];
+            this._onlinePending = false;
+            var selfPump = this;
+            if (this._onlinePumpTimer) clearInterval(this._onlinePumpTimer);
+            // Warteschlange regelmäßig prüfen (z.B. nachdem ein Pergament weggeklickt wurde)
+            this._onlinePumpTimer = setInterval(function() { selfPump._pumpOnlineQueue(); }, 150);
             this.onlineCharacters = { 1: null, 2: null };
             this.onlineGenders = { 1: null, 2: null };
             // Online-Name verwenden falls eingegeben
@@ -6061,13 +6262,77 @@
             return (n >>> 0) / 4294967296;
         };
 
+        // Aktionen, die nicht an einen bestimmten Zug gebunden sind
+        var ONLINE_UNTIMED_ACTIONS = { selectCharacter: true, selectGender: true, surrender: true };
+
         Game.prototype.sendOnlineAction = function(action) {
-            if (this.onlineMode && this.socket) {
-                this.socket.emit('gameAction', action);
+            if (!this.onlineMode || !this.socket) return;
+            if (!ONLINE_UNTIMED_ACTIONS[action.type]) {
+                // Doppelklicks abfangen: erst senden, wenn die letzte eigene Aktion zurückkam
+                if (this._onlinePending && Date.now() - this._onlinePendingSince < 5000) return;
+                this._onlinePending = true;
+                this._onlinePendingSince = Date.now();
+                // Zugnummer mitschicken, damit beide Clients die Aktion im selben Zug ausführen
+                action.turn = this.turnCount;
+            }
+            this.socket.emit('gameAction', action);
+        };
+
+        // Eingehende Aktionen NICHT sofort ausführen, sondern in eine Warteschlange legen.
+        // Grund: Jeder Client beendet einen Zug erst, wenn dort das Pergament weggeklickt wurde
+        // (afterScroll → endTurn). Klickt ein*e Spieler*in schneller, kamen ihre/seine Aktionen
+        // für den NÄCHSTEN Zug beim anderen Client noch im ALTEN Zug an. Folge: Würfel landeten
+        // beim falschen Spieler, Züge gingen verloren und beide Clients warteten ewig aufeinander.
+        Game.prototype.handleOnlineAction = function(action) {
+            if (!action || !this.onlineMode) return;
+            if (ONLINE_UNTIMED_ACTIONS[action.type]) {
+                this._applyOnlineAction(action);
+                return;
+            }
+            this._onlineQueue.push(action);
+            this._pumpOnlineQueue();
+        };
+
+        Game.prototype._onlineIsIdle = function() {
+            if (this.diceAnimating || _scrollCallback !== null) return false;
+            // Nach "Aktion bestätigen" vergehen bis zum Pergament mit Zugende einige 100 ms
+            // (Animation per setTimeout). In dieser Lücke darf keine weitere Aktion desselben
+            // Zuges laufen – sonst wurde z.B. ein Doppelklick als zweiter Angriff gewertet.
+            if (this._onlineExecLockTurn === this.turnCount && Date.now() - this._onlineExecLockAt < 2500) return false;
+            return true;
+        };
+
+        Game.prototype._pumpOnlineQueue = function() {
+            if (this._onlinePumping) return; // keine verschachtelte Abarbeitung
+            this._onlinePumping = true;
+            try {
+                while (this.onlineMode && this._onlineQueue.length > 0) {
+                    var next = this._onlineQueue[0];
+                    if (this.state !== GameState.Playing) {
+                        if (this.state === GameState.GameOver) this._onlineQueue = [];
+                        break; // Kampf hat noch nicht begonnen → warten
+                    }
+                    if (typeof next.turn === 'number' && next.turn < this.turnCount) {
+                        this._onlineQueue.shift(); // veraltet (z.B. doppelt gesendet)
+                        if (next.player === this.myPlayerNumber) this._onlinePending = false;
+                        continue;
+                    }
+                    if (typeof next.turn === 'number' && next.turn > this.turnCount) break; // eigener Zug noch nicht beendet
+                    if (!this._onlineIsIdle()) break; // Animation / Pergament mit Zugende läuft noch
+                    this._onlineQueue.shift();
+                    if (next.player === this.myPlayerNumber) this._onlinePending = false;
+                    try {
+                        this._applyOnlineAction(next);
+                    } catch (err) {
+                        console.error('Online-Aktion fehlgeschlagen:', next, err);
+                    }
+                }
+            } finally {
+                this._onlinePumping = false;
             }
         };
 
-        Game.prototype.handleOnlineAction = function(action) {
+        Game.prototype._applyOnlineAction = function(action) {
             switch (action.type) {
                 case 'selectCharacter':
                     this.onlineCharacters[action.player] = action.character;
@@ -6103,7 +6368,9 @@
                     this._onlineSelectAction(action.actionType);
                     break;
                 case 'executeAction':
-                    this._onlineExecuteAction();
+                    this._onlineExecLockTurn = this.turnCount;
+                    this._onlineExecLockAt = Date.now();
+                    this._onlineExecuteAction(action);
                     break;
                 case 'rerollDie':
                     this._onlineRerollDie(action.index, action.newValue);
@@ -6115,7 +6382,15 @@
                     this._onlineSurrender(action.player);
                     break;
                 case 'endTurn':
-                    this.endTurn();
+                    if (action.resetExhaustion) {
+                        this.getCurrentPlayer().consecutiveAttacks = 0;
+                        this.actionSelected = null;
+                        var selfEnd = this;
+                        showScroll(typeof action.healMsg === 'string' ? action.healMsg : 'Keine Heilung möglich!', '⚠️');
+                        afterScroll(function() { selfEnd.endTurn(); });
+                    } else {
+                        this.endTurn();
+                    }
                     break;
             }
         };
@@ -6198,10 +6473,23 @@
             this.render();
         };
 
-        Game.prototype._onlineExecuteAction = function() {
+        Game.prototype._onlineExecuteAction = function(action) {
             if (!this.actionSelected) return;
             var marked = this.getMarkedDice();
-            if (marked.length === 0) return;
+            if (marked.length === 0) {
+                if (this.actionSelected === 'heal') {
+                    // Ohne 1er (bzw. 2er) gab es online bisher keinen Ausweg → Spiel hing fest
+                    var current = this.getCurrentPlayer();
+                    var hasZweier = this.playerHasEffect(current, CharacterType.Taschendieb, 1);
+                    showScroll(hasZweier ? 'Keine 1er oder 2er vorhanden — keine Heilung möglich!' : 'Keine 1er vorhanden — keine Heilung möglich!', '⚠️');
+                    current.consecutiveAttacks = 0;
+                    this.actionSelected = null;
+                    var self = this; afterScroll(function() { self.endTurn(); });
+                } else if (action && action.player === this.myPlayerNumber) {
+                    showScroll('Bitte markiere mindestens einen Würfel!', '⚠️');
+                }
+                return;
+            }
             switch (this.actionSelected) {
                 case 'attack': this.executeAttackLogic(); break;
                 case 'heal': this.executeHealLogic(); break;
@@ -6316,8 +6604,332 @@
             }
         };
 
+        // =====================================================================
+        // ===== FERNSEHER-MODUS (v2.5) =====
+        // Der Fernseher öffnet die Seite mit ?tv und zeigt nur an.
+        // Das Handy ist die Fernbedienung: es koppelt sich per Code und schickt
+        // bei jeder Änderung einen kleinen Spielstand-Schnappschuss.
+        // =====================================================================
+        var TV = {
+            isDisplay: /[?&]tv(\b|=|&|$)/.test(location.search),
+            socket: null, code: null, connected: false,
+            msg: null, msgId: 0, coin: null, sendTimer: null, lastState: null, wakeLock: null
+        };
+
+        function tvEsc(t) {
+            return String(t == null ? '' : t).replace(/[&<>"']/g, function(c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        // ---------- Handy-Seite ----------
+        function tvSnapshot() {
+            var g = game;
+            function pl(p) {
+                return { name: String(p.name || '').slice(0, 24), ch: p.character, g: p.gender, hp: p.health, sp: p.sp, fp: p.fp,
+                         un: p.abilityUnlocked.slice(), pr: p.abilityProgress.slice(), ca: p.consecutiveAttacks, ai: !!p.isAI, ldr: p.lastDamageReceived };
+            }
+            var snap = { v: 1, state: g.state, p: [pl(g.player1), pl(g.player2)], msg: TV.msg, coin: TV.coin };
+            if (g.state === GameState.Playing || g.state === GameState.GameOver) {
+                snap.cur = g.currentPlayerIndex; snap.turn = g.turnCount; snap.rr = g.rollsRemaining; snap.act = g.actionSelected;
+                snap.anim = !!g.diceAnimating; snap.dice = g.currentDice.slice(); snap.kept = g.diceKept.slice(); snap.locked = g.diceLocked.slice();
+                snap.vsAI = !!g.vsAI; snap.diff = g.vsAI ? g.aiDifficulty : null;
+                if (g.actionSelected === 'ability' && g.rollsRemaining < 3) {
+                    var c = g.calculateAbilityPoints();
+                    if (c.sp > 0 && g.playerHasEffect(g.getCurrentPlayer(), CharacterType.Taschendieb, 0)) c = { fp: c.fp, sp: c.sp + BALANCE.punktBonusSP, name: c.name };
+                    snap.combo = c;
+                }
+            }
+            if (g.state === GameState.CharacterSelect) snap.sel = String((g.selectingForPlayer === 1 ? g.player1.name : g.player2.name) || '').slice(0, 24);
+            return snap;
+        }
+
+        function tvSendState(now) {
+            if (!TV.connected || !TV.socket) return;
+            if (TV.sendTimer) { clearTimeout(TV.sendTimer); TV.sendTimer = null; }
+            var send = function() { TV.sendTimer = null; try { TV.socket.emit('tvState', tvSnapshot()); } catch (e) {} };
+            if (now) send(); else TV.sendTimer = setTimeout(send, 60);
+        }
+
+        // Pergament-Meldungen auch auf dem Fernseher zeigen
+        function tvOnScrollChange() {
+            var ov = document.getElementById('scrollOverlay');
+            if (ov && ov.classList.contains('show') && _scrollQueue.length) {
+                TV.msg = { text: _scrollQueue[0].text, icon: _scrollQueue[0].icon, id: ++TV.msgId };
+            } else {
+                TV.msg = null;
+            }
+            tvSendState(true);
+        }
+        function tvOnCoin(name) {
+            TV.coin = { name: String(name || '').slice(0, 24), id: Date.now() };
+            tvSendState(true);
+            setTimeout(function() { TV.coin = null; tvSendState(); }, 3500);
+        }
+
+        function tvSetLinked(on) {
+            TV.connected = on;
+            document.body.classList.toggle('tv-linked', !!on);
+            try { if (on) localStorage.setItem('wuerfelspiel_tvcode', TV.code); else localStorage.removeItem('wuerfelspiel_tvcode'); } catch (e) {}
+        }
+
+        Game.prototype.showTvConnect = function() {
+            this.state = GameState.TvConnect;
+            this.render();
+        };
+
+        Game.prototype.renderTvConnect = function() {
+            var linked = TV.connected;
+            var noServer = (typeof io === 'undefined');
+            var last = ''; try { last = localStorage.getItem('wuerfelspiel_tvcode') || ''; } catch (e) {}
+            this.container.innerHTML = '<div class="selection-screen tv-connect">' +
+                '<button class="btn-back" onclick="game.showMainMenu()">← Zurück</button>' +
+                '<div class="screen-title">📺 Mit Fernseher spielen</div>' +
+                (linked ?
+                    '<div class="tv-connect-ok">✅ Verbunden mit Fernseher ' + tvEsc(TV.code) + '</div>' +
+                    '<p class="tv-help">Startet jetzt am Handy ein Spiel. Der Fernseher zeigt das Spielbrett, das Handy reicht ihr hin und her.</p>' +
+                    '<button class="btn-main" onclick="game.showMainMenu()">🎲 Zum Menü</button>' +
+                    '<button class="btn-main" style="margin-top:10px;" onclick="tvDisconnect()">📱 Nur Handy (Fernseher trennen)</button>'
+                : noServer ?
+                    '<p class="tv-help">Der Fernseher-Modus braucht den Server. Öffne das Spiel über <b>https://wuerfelspiel.onrender.com</b> (nicht als Datei).</p>'
+                :
+                    '<ol class="tv-steps">' +
+                    '<li>Öffne am Fernseher den <b>Internet-Browser</b> und gehe auf <b>wuerfelspiel.onrender.com/?tv</b> – oder im Menü auf „📺 Dies ist der Fernseher“.</li>' +
+                    '<li>Der Fernseher zeigt einen <b>4-stelligen Code</b>.</li>' +
+                    '<li>Code hier eingeben und verbinden.</li></ol>' +
+                    '<input id="tvCodeInput" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" value="' + tvEsc(last) + '" class="tv-code-input" />' +
+                    '<button class="btn-main" onclick="tvConnect()">🔗 Verbinden</button>' +
+                    '<div id="tvConnectStatus" class="tv-help" role="status"></div>'
+                ) + '</div>';
+        };
+
+        function tvEnsureSocket() {
+            if (TV.socket) return true;
+            if (typeof io === 'undefined') return false;
+            TV.socket = io();
+            var wasConnected = false;
+            TV.socket.on('connect', function() {
+                // Kopplung nach Server-Neustart automatisch erneuern
+                if (wasConnected && !TV.socket.recovered) {
+                    if (TV.isDisplay) { tvDisplayCreate(); }
+                    else if (TV.code && TV.connected) {
+                        TV.socket.emit('tvJoin', TV.code, function(res) { if (!res || res.error) { tvSetLinked(false); showScroll('📺 Verbindung zum Fernseher verloren. Bitte neu verbinden.', '📺'); } else tvSendState(true); });
+                    }
+                }
+                wasConnected = true;
+            });
+            if (!TV.isDisplay) {
+                TV.socket.on('tvLost', function() {
+                    tvSetLinked(false);
+                    showScroll('📺 Der Fernseher ist nicht mehr erreichbar. Ihr spielt jetzt nur am Handy weiter.', '📺');
+                    game.render();
+                });
+            }
+            return true;
+        }
+
+        function tvConnect() {
+            var inp = document.getElementById('tvCodeInput');
+            var st = document.getElementById('tvConnectStatus');
+            var code = inp ? inp.value.replace(/\D/g, '') : '';
+            if (code.length !== 4) { if (st) st.textContent = 'Bitte den 4-stelligen Code vom Fernseher eingeben.'; return; }
+            if (!tvEnsureSocket()) { if (st) st.textContent = 'Kein Server erreichbar.'; return; }
+            if (st) st.textContent = 'Verbinde...';
+            TV.socket.emit('tvJoin', code, function(res) {
+                if (!res || res.error) { if (st) st.textContent = '⚠️ ' + ((res && res.error) || 'Verbindung fehlgeschlagen.'); return; }
+                TV.code = code;
+                tvSetLinked(true);
+                tvSendState(true);
+                game.render();
+            });
+        }
+
+        function tvDisconnect() {
+            if (TV.socket) { try { TV.socket.emit('tvLeave'); } catch (e) {} }
+            tvSetLinked(false);
+            game.showMainMenu();
+        }
+
+        // Bei jeder Bildschirmänderung am Handy den Fernseher aktualisieren
+        (function() {
+            var origRender = Game.prototype.render;
+            Game.prototype.render = function() {
+                if (this.state === GameState.TvConnect) {
+                    this.container.innerHTML = ''; this.container.className = '';
+                    this.renderTvConnect();
+                } else {
+                    origRender.apply(this, arguments);
+                }
+                if (TV.connected) tvSendState();
+            };
+        })();
+
+        // ---------- Fernseher-Seite ----------
+        function tvDisplayCreate() {
+            TV.socket.emit('tvCreate', function(res) {
+                if (res && res.code) { TV.code = res.code; tvRenderWaiting(false); }
+            });
+        }
+
+        function tvRequestWakeLock() {
+            try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function(l) { TV.wakeLock = l; }).catch(function() {}); } catch (e) {}
+        }
+
+        function tvInitDisplay() {
+            document.body.classList.add('tv-display');
+            var c = document.getElementById('gameContainer');
+            if (typeof io === 'undefined') {
+                c.innerHTML = '<div class="tv-wait"><div class="tv-logo">🎲 WÜRFELSPIEL 🎲</div><p class="tv-wait-text">Die Fernseher-Anzeige braucht den Server.<br>Bitte <b>wuerfelspiel.onrender.com/?tv</b> im Browser des Fernsehers öffnen.</p></div>';
+                return;
+            }
+            c.innerHTML = '<div class="tv-wait"><div class="tv-logo">🎲 WÜRFELSPIEL 🎲</div><p class="tv-wait-text">Verbinde mit dem Server…<br><small>(Beim ersten Aufruf kann das bis zu einer Minute dauern.)</small></p></div>';
+            tvEnsureSocket();
+            TV.socket.on('connect', function() { if (!TV.code) tvDisplayCreate(); });
+            TV.socket.on('disconnect', function() { tvSetStatus('📡 Verbindung unterbrochen – verbinde neu…'); });
+            TV.socket.on('tvPaired', function() { TV.phone = true; tvSetStatus(''); if (!TV.lastState) tvRenderWaiting(true); });
+            TV.socket.on('tvPhoneLeft', function() { TV.phone = false; tvSetStatus('📱 Handy getrennt – warte, bis es sich wieder verbindet (Code ' + tvEsc(TV.code) + ')'); });
+            TV.socket.on('tvState', function(s) { TV.phone = true; tvSetStatus(''); TV.lastState = s; tvRenderState(s); });
+            tvRequestWakeLock();
+            document.addEventListener('visibilitychange', function() { if (!document.hidden) tvRequestWakeLock(); });
+        }
+
+        function tvSetStatus(text) {
+            var el = document.getElementById('tvStatus');
+            if (!el) { el = document.createElement('div'); el.id = 'tvStatus'; el.className = 'tv-status'; document.body.appendChild(el); }
+            el.textContent = text; el.style.display = text ? 'block' : 'none';
+        }
+
+        function tvRenderWaiting(paired) {
+            var c = document.getElementById('gameContainer');
+            var digits = String(TV.code || '----').split('').map(function(d) { return '<span>' + tvEsc(d) + '</span>'; }).join('');
+            c.innerHTML = '<div class="tv-wait"><div class="tv-logo">🎲 WÜRFELSPIEL 🎲</div>' +
+                (paired ?
+                    '<div class="tv-wait-text">✅ Handy verbunden!<br>Startet am Handy ein Spiel – „Gegen Spieler*in“ oder „Gegen KI“.</div>'
+                  : '<div class="tv-code">' + digits + '</div>' +
+                    '<div class="tv-wait-text">Am Handy: <b>📺 Mit Fernseher</b> wählen und diesen Code eingeben.</div>') + '</div>';
+        }
+
+        var TV_SCREEN_NAMES = { MainMenu: 'Hauptmenü', DifficultySelect: 'Schwierigkeit wählen', GenderSelect: 'Figur wählen', Tutorial: 'Tutorial',
+            Statistics: 'Chronik', Achievements: 'Erfolge', Shop: 'Shop', ProfileSelect: 'Profile', Accessibility: 'Barrierefreiheit', TvConnect: 'Fernseher-Einstellungen',
+            OnlineLobby: 'Online-Lobby', OnlineWaiting: 'Online-Lobby', TrainingSelect: 'Training' };
+
+        function tvCharName(ch, g) {
+            var n = { 0: ['Soldat', 'Soldatin', 'Soldat*in'], 1: ['Rebell', 'Rebellin', 'Rebell*in'], 2: ['Taschendieb', 'Taschendiebin', 'Taschendieb*in'], 3: ['Quacksalber', 'Quacksalberin', 'Quacksalber*in'] };
+            return n[ch] ? getGenderedText(n[ch], g) : '';
+        }
+        var TV_IMG = ['soldat', 'rebell', 'taschendieb', 'quacksalber'];
+
+        function tvAbilities(p, full) {
+            var abs = CHARACTER_ABILITIES[p.ch] || [], cost = abilityCostFor(p.ch), h = '';
+            for (var i = 0; i < 4; i++) {
+                if (!abs[i]) continue;
+                var on = p.un && p.un[i];
+                h += '<div class="tv-ab' + (on ? ' on' : '') + '"><span class="tv-ab-name">' + tvEsc(getGenderedText(abs[i].name, p.g)) + (on ? ' ⭐' : ' <span class="tv-ab-prog">' + (p.pr ? p.pr[i] : 0) + '/' + cost[i] + '</span>') + '</span>' +
+                    ((on || full) ? '<span class="tv-ab-desc">' + tvEsc(getGenderedText(abs[i].desc, p.g)) + '</span>' : '') + '</div>';
+            }
+            return h;
+        }
+
+        function tvPlayerPanel(p, idx, s) {
+            var active = s.state === 'Playing' && s.cur === idx;
+            var maxHp = Math.max(100, p.hp);
+            var ex = Math.max(0, (p.ca || 0) - 2);
+            var exTxt = ex > 0 ? '<div class="tv-exh">⚡ Erschöpft: −' + ex + ' Würfel</div>' : '<div class="tv-free">⚔ ' + Math.max(0, 2 - (p.ca || 0)) + ' Freischüsse</div>';
+            return '<div class="tv-player' + (active ? ' active' : '') + (idx === 0 ? ' left' : ' right') + '">' +
+                (active ? '<div class="tv-turn-badge">AM ZUG</div>' : '') +
+                '<div class="tv-avatar">' + (CHAR_SVGS[TV_IMG[p.ch]] || '') + '</div>' +
+                '<div class="tv-pname">' + tvEsc(p.name) + (p.ai ? ' 🤖' : '') + '</div>' +
+                '<div class="tv-pchar">' + tvEsc(tvCharName(p.ch, p.g)) + '</div>' +
+                '<div class="tv-bar-label"><span>❤️ HP</span><b>' + p.hp + '</b></div>' +
+                '<div class="tv-bar"><div class="tv-bar-fill hp" style="width:' + Math.max(0, Math.min(100, p.hp / maxHp * 100)) + '%"></div></div>' +
+                '<div class="tv-bar-label"><span>🌟 SP</span><b>' + p.sp + ' / 55</b></div>' +
+                '<div class="tv-bar"><div class="tv-bar-fill sp" style="width:' + Math.min(100, p.sp / 55 * 100) + '%"></div></div>' +
+                exTxt +
+                '<div class="tv-abs">' + tvAbilities(p, false) + '</div></div>';
+        }
+
+        function tvDice(s) {
+            var h = '';
+            for (var i = 0; i < s.dice.length; i++) {
+                var d = s.dice[i], cls = 'tv-die';
+                if (d === -1) cls += ' destroyed';
+                else if (d === 0) cls += ' empty';
+                else if (s.kept[i]) cls += ' kept';
+                if (s.anim && d > 0 && !s.kept[i]) cls += ' rolling';
+                var inner = d === -1 ? '💀' : d === 0 ? '?' : game.renderBattlePipDots(d);
+                h += '<div class="' + cls + '">' + inner + '</div>';
+            }
+            return h;
+        }
+
+        function tvActionText(s) {
+            var cur = s.p[s.cur];
+            if (s.rr === 3) return '🎲 ' + tvEsc(cur.name) + ' würfelt…';
+            if (!s.act) return '🤔 ' + tvEsc(cur.name) + ' wählt eine Aktion…';
+            var marked = 0; for (var i = 0; i < s.dice.length; i++) if (s.kept[i] && s.dice[i] > 0) marked++;
+            var t = { attack: '⚔ Angriff', heal: '💚 Heilen', ability: '⭐ Punkte sammeln', block: '🛡️ Blocken' }[s.act] || s.act;
+            var extra = '';
+            if (s.act === 'ability' && s.combo) extra = s.combo.sp > 0 ? ' — ' + tvEsc(s.combo.name) + ': +' + s.combo.fp + ' FP, +' + s.combo.sp + ' SP' : ' — noch keine Kombination';
+            if (s.act === 'block') extra = ' — ' + cur.ldr + ' Schaden abwehren';
+            return t + ' · ' + marked + ' markiert' + extra;
+        }
+
+        function tvRenderState(s) {
+            var c = document.getElementById('gameContainer');
+            if (!s || !s.p) return;
+            var html = '';
+            if (s.state === 'Playing' || s.state === 'GameOver') {
+                var cur = s.p[s.cur] || s.p[0];
+                html = '<div class="tv-board">' +
+                    '<div class="tv-top"><span>Runde ' + (Math.floor((s.turn || 0) / 2) + 1) + (s.vsAI ? ' · KI ' + tvEsc(s.diff || '') : '') + '</span>' +
+                    '<span class="tv-top-turn">Am Zug: <b>' + tvEsc(cur.name) + '</b></span>' +
+                    '<span>Würfe übrig: <b>' + s.rr + '</b></span></div>' +
+                    '<div class="tv-main">' + tvPlayerPanel(s.p[0], 0, s) +
+                    '<div class="tv-center"><div class="tv-action">' + tvActionText(s) + '</div>' +
+                    '<div class="tv-dice">' + tvDice(s) + '</div>' +
+                    '<div class="tv-hint">📱 Steuerung am Handy</div></div>' +
+                    tvPlayerPanel(s.p[1], 1, s) + '</div></div>';
+                if (s.state === 'GameOver') {
+                    var trans = s.p[0].sp >= 55 || s.p[1].sp >= 55;
+                    var w = trans ? (s.p[0].sp >= 55 ? s.p[0] : s.p[1]) : (s.p[0].hp <= 0 ? s.p[1] : s.p[0]);
+                    html += '<div class="tv-overlay show"><div class="tv-overlay-box win"><div class="tv-overlay-icon">' + (trans ? '🌟' : '🏆') + '</div>' +
+                        '<div class="tv-overlay-text">' + tvEsc(w.name) + ' gewinnt!<br><small>' + (trans ? 'Transzendenz-Sieg mit 55 SP' : 'Elimination') + '</small></div></div></div>';
+                }
+            } else if (s.state === 'CharacterSelect') {
+                html = '<div class="tv-select"><div class="tv-select-title">' + tvEsc(s.sel) + ' wählt einen Charakter</div><div class="tv-select-grid">';
+                for (var ch = 0; ch < 4; ch++) {
+                    html += '<div class="tv-select-card"><div class="tv-avatar">' + CHAR_SVGS[TV_IMG[ch]] + '</div><div class="tv-pchar">' + tvCharName(ch, 2) + '</div>' +
+                        '<div class="tv-abs">' + tvAbilities({ ch: ch, g: 2, un: [false, false, false, false], pr: [0, 0, 0, 0] }, true) + '</div></div>';
+                }
+                html += '</div></div>';
+            } else {
+                html = '<div class="tv-wait"><div class="tv-logo">🎲 WÜRFELSPIEL 🎲</div><div class="tv-wait-text">📱 Am Handy: ' + tvEsc(TV_SCREEN_NAMES[s.state] || 'Menü') + '</div></div>';
+            }
+            // Meldungen & Münzwurf
+            if (s.coin) html += '<div class="tv-overlay show"><div class="tv-overlay-box"><div class="tv-overlay-icon tv-coin">🪙</div><div class="tv-overlay-text">' + tvEsc(s.coin.name) + ' beginnt!</div></div></div>';
+            else if (s.msg && s.state !== 'GameOver') html += '<div class="tv-overlay show"><div class="tv-overlay-box"><div class="tv-overlay-icon">' + tvEsc(s.msg.icon) + '</div><div class="tv-overlay-text">' + tvEsc(s.msg.text).replace(/\n/g, '<br>') + '</div></div></div>';
+            c.innerHTML = html;
+        }
+
+        // ---------- Start ----------
+        if (TV.isDisplay) {
+            // Fernseher: nur Anzeige, keine Bedienelemente
+            document.addEventListener('DOMContentLoaded', function() {});
+        }
+
         var game = new Game();
-        game.render();
+        if (TV.isDisplay) {
+            tvInitDisplay();
+        } else {
+            game.render();
+            // Nach Neuladen automatisch wieder mit dem Fernseher koppeln
+            try {
+                var savedTv = localStorage.getItem('wuerfelspiel_tvcode');
+                if (savedTv && tvEnsureSocket()) {
+                    TV.socket.emit('tvJoin', savedTv, function(res) { if (res && res.ok) { TV.code = savedTv; tvSetLinked(true); tvSendState(true); game.render(); } else { try { localStorage.removeItem('wuerfelspiel_tvcode'); } catch (e) {} } });
+                }
+            } catch (e) {}
+        }
     </script>
 </body>
 </html>

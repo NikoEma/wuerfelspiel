@@ -1,4 +1,4 @@
-﻿# 🎲 Würfelspiel — Strategisches Würfel-Duell
+# 🎲 Würfelspiel — Strategisches Würfel-Duell
 
 Ein rundenbasiertes Würfel-Kampfspiel als Web-App (HTML/CSS/JavaScript) mit mittelalterlichem Fantasy-Theme (DnD-inspiriert).
 
@@ -13,8 +13,8 @@ Zwei Spieler (oder ein Spieler gegen KI) treten in einem strategischen Würfeldu
 **Spielmodi:**
 - **Spieler vs. Spieler** (lokaler Multiplayer)
 - **Spieler vs. KI** (3 Schwierigkeitsgrade: Leicht, Mittel, Schwer)
-- **� Online Multiplayer** (Raum erstellen/beitreten über Raumcode, via Socket.IO)
-- **�🏋️ Training** (freies Üben gegen KI — ohne Statistik-/Erfolgs-Tracking)
+- **🌐 Online Multiplayer** (Raum erstellen/beitreten über Raumcode, via Socket.IO)
+- **🏋️ Training** (freies Üben gegen KI — ohne Statistik-/Erfolgs-Tracking)
 - **Tutorial** (interaktive Einführung mit geführten Runden)
 
 ---
@@ -72,7 +72,8 @@ Beim Sammeln (⭐-Aktion) geben bestimmte Würfelkombinationen sowohl FP als auc
 
 ## Fähigkeitensystem
 
-- Jede Fähigkeit kostet **7 FP** zum Freischalten.
+- Jede Fähigkeit kostet **7 FP** zum Freischalten. Ausnahme Taschendieb*in: Fähigkeit 1 kostet 7 FP, Fähigkeit 2–4 je **3 FP**.
+- Alle Werte stehen gesammelt im Objekt `BALANCE` am Anfang des Spielskripts.
 - Vier Fähigkeiten pro Charakter, sequentiell freigeschaltet (1 → 2 → 3 → 4).
 - Überschüssige FP fließen automatisch in die nächste Fähigkeit über.
 - Freigeschaltete Fähigkeiten sind **dauerhaft aktiv**.
@@ -115,11 +116,11 @@ Fokus: Verteidigung, passive Schadenszufügung und Würfelmanipulation.
 | # | Fähigkeit | Effekt |
 |---|---|---|
 | 1 | 🎲 Würfel-Diebstahl | +1 Bonuswürfel nächste Runde, wenn Gegner ungenutzte Würfel hatte |
-| 2 | � Kriegsstrateg*in | Am Zugende: Gegner nimmt 5 auto-Schaden |
+| 2 | 👑 Kriegsstrateg*in | Am Zugende: Gegner nimmt 3 auto-Schaden |
 | 3 | 🛡️ Schadensblockade | Neue Aktion „Blocken": Wenn Summe ≥ erlittenem Schaden → volle Heilung |
 | 4 | 🚀 Fünfer-Upgrade | 5er-Würfel zählen als 6 bei Angriff |
 
-**Elimination-Synergie:** Kriegsstrateg*in macht 5 passiven Schaden pro Runde — über ein Spiel hinweg mehr als die Hälfte der gegnerischen HP.
+**Elimination-Synergie:** Kriegsstrateg*in macht 3 passiven Schaden pro Runde.
 
 ### 🗝️ Taschendieb*in — Ressourcen-Spezialist
 Fokus: Mehr Punkte pro Sammlung, Heilflexibilität und Ressourcen-Raub.
@@ -128,10 +129,12 @@ Fokus: Mehr Punkte pro Sammlung, Heilflexibilität und Ressourcen-Raub.
 |---|---|---|
 | 1 | 💰 Punkt-Bonus | +1 SP pro Sammelaktion |
 | 2 | ✨ Zweier-Magisch | 2er-Würfel können auch zum Heilen verwendet werden |
-| 3 | 💰 Ressourcen-Raub | Bei ⭐-Sammlung: Gegner verliert 1 FP |
-| 4 | 💣 Würfel-Zerstörer*in | Zerstört zu Zugbeginn 1 zufälligen Gegner-Würfel |
+| 3 | 💰 Ressourcen-Raub | Bei ⭐-Sammlung: Gegner verliert 1 FP (aus dem Fortschritt der noch offenen Fähigkeit) |
+| 4 | 💣 Würfel-Zerstörer*in | Zerstört zu Zugbeginn 1 zufälligen Gegner-Würfel (nie den letzten) |
 
 **SP-Synergie:** Punkt-Bonus steigert jede Sammlung um +1 SP.
+
+**Günstige Fähigkeiten:** Nach der ersten Fähigkeit kosten alle weiteren nur 3 FP — die starken Fähigkeiten (vor allem Würfel-Zerstörer*in) kommen so rechtzeitig ins Spiel.
 
 ### 🧪 Quacksalber*in — Würfel-Manipulator/Heiler
 Fokus: Würfelkontrolle, Kombination von Angriff und Heilung, und Gegnerbehinderung.
@@ -552,26 +555,40 @@ Dann öffnen: http://localhost:3000 (inkl. Online-Multiplayer im LAN)
 
 ---
 
+## Mit dem Fernseher spielen
+
+1. **Fernseher**: Internet-Browser öffnen → `wuerfelspiel.onrender.com/?tv` (oder Seite öffnen und im Menü „📺 Dies ist der Fernseher“ wählen). Es erscheint ein 4-stelliger Code.
+2. **Handy**: `wuerfelspiel.onrender.com` öffnen → oben **📺 Mit Fernseher** → Code eingeben → Verbinden.
+3. Am Handy ein Spiel starten. Der Fernseher zeigt Spielbrett, Charakterwahl, Meldungen und Sieg; am Handy wird nur gesteuert.
+
+Der Fernseher-Modus braucht den Server (Render). „📱 Nur Handy“ funktioniert auch offline als einzelne HTML-Datei.
+
+---
+
 ## Balance-Simulation
 
-Automatisierte Balance-Überprüfung durch KI-vs-KI-Spiele.
+Die Simulation im Ordner `simulation/` lädt den **echten Spielcode** aus `public/index.html` (in einer DOM-Attrappe, ohne Grafik und Sound) und lässt menschenähnliche Spieler*innen über dieselben Funktionen spielen wie die Knöpfe im Spiel. Regeln in Spiel und Simulation können dadurch nicht mehr auseinanderlaufen.
 
-**288.000 Spiele** (4 Charaktere × 4 Gegner × 3 Strategien × 3 Gegenstrategien × 2 Startspieler × 2.000 Wiederholungen).
+**Menschenähnliche Spieler*innen** (`simulation/humans.js`):
+- entscheiden sich nach dem 1. Wurf für eine Aktion (wie im Spiel nicht mehr änderbar),
+- schätzen grob ab, was weitere Würfe bringen,
+- haben einen zufälligen eigenen Stil (angriffslustig / vorsichtig / sammelnd),
+- machen Fehler – je nach Stufe **Anfänger*in**, **Gelegenheitsspieler*in** oder **Erfahren**.
 
-### Strategien
-| Strategie | Verhalten |
-|---|---|
-| **Aggro** | Greift fast immer an. Heilt nur bei ≤30 HP. Ziel: schnelle Elimination. |
-| **Control** | Sammelt SP für Transzendenz. Heilt bei ≤50 HP. Greift nur bei Kill-Chance an. |
-| **Schwer** | Bildet die schwere KI nach — dynamische Hybrid-Entscheidung. |
+Untersucht werden: Mensch gegen Mensch (jede Stufe, alle 16 Paarungen), gemischte Stufen (Können gegen Glück) und Mensch gegen die Spiel-KI (Leicht/Mittel/Schwer).
 
 ### Starten
-- **Doppelklick** auf `start_simulation.bat` (öffnet Ergebnis automatisch in Notepad)
-- **Oder**: `node simulate.js` im Terminal
+- **Doppelklick** auf `start_simulation.bat` (installiert beim ersten Mal `jsdom`, führt Regeltests und Simulation aus, öffnet das Ergebnis)
+- **Oder** im Terminal: `cd simulation`, `npm install`, dann `npm test` (Regeltests) und `npm run simulate`
 
-### Ausgabe
-Ergebnis in `simulation_ergebnis.txt` — 9-Abschnitt-Report mit:
-Charakter-Winrates, Matchup-Matrix, Strategie-Analyse, Startspieler-Vorteil, Siegbedingungen, Spiellänge, Erschöpfungs-Statistik, Fähigkeiten-Statistik, Charakter-Detailanalyse + Fazit mit [OK]/[!]-Indikatoren.
+### Ergebnis v2.4 (25.000 Partien)
+| Stufe | Soldat | Rebell | Taschendieb | Quacksalber |
+|---|---|---|---|---|
+| Anfänger*in | 50,4 % | 50,2 % | 49,6 % | 49,8 % |
+| Gelegenheit | 48,3 % | 52,2 % | 49,6 % | 49,9 % |
+| Erfahren | 47,4 % | 51,5 % | 49,6 % | 51,5 % |
+
+Startspieler*in gewinnt 50–52 %. Erfahrene schlagen Anfänger*innen in 79 % der Partien.
 
 ---
 
@@ -581,15 +598,14 @@ Charakter-Winrates, Matchup-Matrix, Strategie-Analyse, Startspieler-Vorteil, Sie
 Wuerfelspiel_dice/
 ├── server.js              # Express + Socket.IO Server (Online-Multiplayer)
 ├── package.json           # Node.js-Abhängigkeiten (express, socket.io)
-├── simulate.js            # Balance-Simulationsskript (288k KI-Spiele)
+├── simulation/            # Balance-Simulation + Regeltests mit dem echten Spielcode
 ├── start_game.bat         # Windows Quick-Start
 ├── start_simulation.bat   # Simulation per Doppelklick starten
 ├── simulation_ergebnis.txt # Simulationsergebnis (generiert)
 ├── README.md              # Diese Dokumentation
 └── public/
-    ├── index.html         # Komplettes Spiel (HTML + CSS + JS, ~7800 Zeilen)
-    ├── README.txt          # Kurzanleitung für Endnutzer
-    └── images/            # Charakterbilder (soldat.png, rebell.png, etc.)
+    ├── index.html         # Komplettes Spiel (HTML + CSS + JS, ~6400 Zeilen)
+    └── README.txt          # Kurzanleitung für Endnutzer
 ```
 
 ---
@@ -602,6 +618,41 @@ Wuerfelspiel_dice/
 ---
 
 ## Changelog
+
+### v2.5 — Handy & Fernseher
+
+- 📱 **Handy-Layout**: Kampf passt ohne Scrollen auf Android und iPhone. Würfel in einer Reihe, Würfeln/Bestätigen unten am Daumen, Fähigkeiten einklappbar, Menü zweispaltig, Charakterwahl 2×2.
+- 📺 **Fernseher-Modus**: Fernseher zeigt das große Spielbrett, das Handy ist die Fernbedienung (wird weitergereicht). Kopplung per 4-stelligem Code, automatische Wiederverbindung.
+- Im Menü: Auswahl **📱 Nur Handy / 📺 Mit Fernseher** und **📺 Dies ist der Fernseher**.
+
+### v2.4 — Balance mit echtem Spielcode
+
+**Fähigkeiten-Fehler behoben:**
+- 🐛 **Würfel-Diebstahl** wirkte jede Runde – jetzt nur noch, wenn der Gegner wirklich Würfel ungenutzt ließ.
+- 🐛 **Kriegsmeister** erlaubte intern zwei verschiedene Würfelwerte (gehört nur zur Doppelwertung).
+- 🐛 **Ressourcen-Raub** konnte die Fortschrittsanzeige bereits freigeschalteter Fähigkeiten verfälschen.
+- 🐛 **Sammel-Vorschau** zeigte veraltete Werte (z.B. Sechserpasch 15 statt 18 SP, Taschendieb +1 FP).
+- 🐛 **Würfel-Zerstörer** konnte den letzten Würfel zerstören → Partie hing ohne Ausweg.
+- 🐛 **Spiel-KI** rechnete mit eigenen, abweichenden Regeln (Taschendieb +1 FP extra, Block mit gemischten Würfeln, Heilungs-Manager nur +2 SP). Sie nutzt jetzt dieselben Regelfunktionen wie Spieler*innen.
+- 🐛 Trainingsmodus zeigte alte Fähigkeitskosten (10/20/30/40).
+
+**Balance (nach 25.000 simulierten Partien):**
+- ⚖️ **Kriegsstrateg*in**: 5 → 3 Schaden pro Runde (Rebell gewann 61 %).
+- ⚖️ **Taschendieb*in**: Fähigkeit 2–4 kosten 3 statt 7 FP (gewann nur 34 %).
+- 🔧 Alle Balance-Werte stehen jetzt im Objekt `BALANCE`.
+- 🔧 Neue Simulation im Ordner `simulation/` (echter Spielcode, menschenähnliche Spieler*innen) ersetzt `simulate.js`.
+
+### v2.3 — Multiplayer-Stabilität
+
+**Bugfixes Online-Multiplayer:**
+- 🐛 **Partie hing fest („beide warten“)**: Aktionen des nächsten Zuges kamen beim langsameren Client noch im alten Zug an. Aktionen tragen jetzt die Zugnummer und werden in einer Warteschlange in der richtigen Reihenfolge ausgeführt.
+- 🐛 **Doppelklick auf „Aktion bestätigen“** konnte eine Aktion doppelt auslösen (z.B. doppelter Schaden).
+- 🐛 **Heilen ohne 1er** führte online in eine Sackgasse ohne Ausweg.
+- 🐛 **Erschöpfung** wurde beim „Heilen ohne Würfel“ nur auf einem Client zurückgesetzt → unterschiedliche Würfelanzahl.
+- 🐛 **Server-Absturz**: Eine fehlerhafte Nachricht (fehlender Callback, riesige Würfelanzahl) konnte den Server für alle beenden.
+- ✨ **Wiederverbinden**: Kurze Verbindungsabbrüche (bis 2 Minuten, z.B. Handy gesperrt) beenden die Partie nicht mehr.
+- ✨ Hinweis statt stiller Fehler, wenn der Online-Modus ohne Server (Doppelklick auf index.html) gestartet wird.
+- 🐛 Zwei kaputte Emojis bei „Kriegsstrateg*in“ repariert.
 
 ### v2.2 — Balance-Patch & UI-Verbesserungen
 
