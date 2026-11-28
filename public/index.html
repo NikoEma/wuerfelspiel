@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎲 Würfelspiel</title>
     <script src="/socket.io/socket.io.js"></script>
+    <script src="vendor/qrcode.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=MedievalSharp&family=Cinzel:wght@400;700&display=swap');
         @import url('https://fonts.cdnfonts.com/css/opendyslexic');
@@ -854,6 +855,29 @@
             body.tv-linked .dice { font-size: clamp(2em, 13vw, 3.2em); }
             body.tv-linked .play-area .btn-action { padding: 16px 6px; font-size: 1.3em; }
         }
+        /* ===== Fernbedienung & Kopplung per QR (v2.6) ===== */
+        body.remote-mode { font-size: 22px; }
+        body.remote-mode #gameContainer { max-width: 1500px; }
+        body.remote-mode .a11y-toggle, body.remote-mode .info-toggle-mobile { display: none !important; }
+        body.remote-mode .info-box { display: none !important; }
+        body.remote-mode :focus { outline: 5px solid #44ccaa !important; outline-offset: 4px; box-shadow: 0 0 0 9px rgba(68,204,170,0.25) !important; position: relative; z-index: 3; }
+        body.remote-mode .dice:focus { transform: translateY(-4px); }
+        .tv-chooser { text-align: center; padding: 3vh 2vw; }
+        .tv-chooser-q { font-size: 1.6em; color: #d4c8e0; margin: 1vh 0 4vh; }
+        .tv-chooser-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; max-width: 1200px; margin: 0 auto; }
+        .tv-chooser-btn { display: flex; flex-direction: column; gap: 1.5vh; align-items: center; padding: 4vh 2vw; background: #1e1832; border: 4px solid #3d2d66; color: #d4c8e0; font-family: 'VT323', monospace; font-size: 1.3em; cursor: pointer; box-shadow: 4px 4px 0 #000; }
+        .tv-chooser-btn b { color: #d4a030; font-size: 1.4em; font-weight: 400; }
+        .tv-chooser-btn:hover, .tv-chooser-btn:focus { border-color: #d4a030; background: #261f42; }
+        .tv-chooser-icon { font-size: 3em; }
+        .tv-chooser-hint { margin-top: 4vh; color: #8877aa; }
+        @media (max-width: 600px) { .tv-chooser-grid { grid-template-columns: 1fr; } }
+        .tv-pair { display: flex; align-items: center; justify-content: center; gap: 5vw; }
+        .tv-qr { width: 36vh; height: 36vh; background: #fff; padding: 1.2vh; box-shadow: 0.8vh 0.8vh 0 #000; }
+        .tv-qr svg { width: 100%; height: 100%; display: block; }
+        .tv-pair-right { display: flex; flex-direction: column; align-items: center; gap: 2vh; text-align: center; }
+        .tv-pair-step { font-size: 3.4vh; color: #d4c8e0; line-height: 1.35; }
+        .tv-pair-or { font-size: 2.6vh; color: #6a5d8a; }
+        .tv-pair .tv-code span { width: 10vh; height: 13vh; font-size: 6.5vh; }
     </style>
 </head>
 <body>
@@ -876,7 +900,7 @@
             <div class="info-rule">Kl. Straße = +3 FP, +6 SP</div>
             <div class="info-rule">Gr. Straße = +4 FP, +10 SP</div>
             <div class="info-rule">6× gleich = +6 FP, +18 SP</div>
-            <div class="info-rule" style="margin-top: 4px; color: #d4a030;">FP → Fähigkeiten (7/14/21/28)</div>
+            <div class="info-rule" style="margin-top: 4px; color: #d4a030;">FP → Fähigkeiten (je 7 FP, Taschendieb*in: 7/3/3/3)</div>
             <div class="info-rule" style="color: #d4a030;">SP 55 = 🌟 Transzendenz!</div>
             <div class="info-rule" style="margin-top: 4px; color: #e09030;">⚡ Erschöpfung: ab 3×⚔ je -1🎲 (min. 1)</div>
         </div>
@@ -1006,7 +1030,7 @@
             applyA11yClasses(settings);
         })();
 
-        var GameState = { MainMenu: 'MainMenu', Tutorial: 'Tutorial', TrainingSelect: 'TrainingSelect', DifficultySelect: 'DifficultySelect', CharacterSelect: 'CharacterSelect', GenderSelect: 'GenderSelect', Playing: 'Playing', GameOver: 'GameOver', Statistics: 'Statistics', Achievements: 'Achievements', Shop: 'Shop', ProfileSelect: 'ProfileSelect', Accessibility: 'Accessibility', OnlineLobby: 'OnlineLobby', OnlineWaiting: 'OnlineWaiting', TvConnect: 'TvConnect' };
+        var GameState = { MainMenu: 'MainMenu', Tutorial: 'Tutorial', TrainingSelect: 'TrainingSelect', DifficultySelect: 'DifficultySelect', CharacterSelect: 'CharacterSelect', GenderSelect: 'GenderSelect', Playing: 'Playing', GameOver: 'GameOver', Statistics: 'Statistics', Achievements: 'Achievements', Shop: 'Shop', ProfileSelect: 'ProfileSelect', Accessibility: 'Accessibility', OnlineLobby: 'OnlineLobby', OnlineWaiting: 'OnlineWaiting', TvConnect: 'TvConnect', TvChooser: 'TvChooser' };
         var CharacterType = { Soldat: 0, Rebell: 1, Taschendieb: 2, Quacksalber: 3 };
         var Gender = { Male: 0, Female: 1, Diverse: 2 };
         var Difficulty = { Leicht: 'Leicht', Mittel: 'Mittel', Schwer: 'Schwer' };
@@ -1954,6 +1978,7 @@
             if (_scrollQueue.length === 0) {
                 document.getElementById('scrollOverlay').classList.remove('show');
                 if (TV.connected) tvOnScrollChange();
+                if (typeof REMOTE !== 'undefined' && REMOTE.on) setTimeout(remoteRestoreFocus, 20);
                 if (_scrollCallback) { var cb = _scrollCallback; _scrollCallback = null; cb(); }
                 return;
             }
@@ -1964,6 +1989,7 @@
             document.getElementById('scrollText').textContent = msg.text;
             document.getElementById('scrollOverlay').classList.add('show');
             if (TV.connected) tvOnScrollChange();
+            if (typeof REMOTE !== 'undefined' && REMOTE.on) setTimeout(remoteRestoreFocus, 20);
         }
 
         function dismissScrollOverlay(event) {
@@ -2253,7 +2279,7 @@
                 '<button class="btn-main" onclick="game.showWheel()">🎡 Glücksrad</button>' +
                 '<button class="btn-main" onclick="game.showProfileSelect()">👤 Profile</button>' +
                 '<button class="btn-main" onclick="game.showAccessibility()">👓 Barrierefreiheit</button>' +
-                '<button class="btn-main" onclick="location.search=\'?tv\'">📺 Dies ist der Fernseher</button></div></div></div>';
+                '<button class="btn-main" onclick="game.showTvChooser()">📺 Dies ist der Fernseher</button></div></div></div>';
         };
 
         // ===== TUTORIAL: ECHTE SPIELSIMULATION =====
@@ -6757,10 +6783,14 @@
                 if (this.state === GameState.TvConnect) {
                     this.container.innerHTML = ''; this.container.className = '';
                     this.renderTvConnect();
+                } else if (this.state === GameState.TvChooser) {
+                    this.container.innerHTML = ''; this.container.className = '';
+                    this.renderTvChooser();
                 } else {
                     origRender.apply(this, arguments);
                 }
                 if (TV.connected) tvSendState();
+                if (typeof REMOTE !== 'undefined' && REMOTE.on) setTimeout(remoteRestoreFocus, 20);
             };
         })();
 
@@ -6805,8 +6835,22 @@
             c.innerHTML = '<div class="tv-wait"><div class="tv-logo">🎲 WÜRFELSPIEL 🎲</div>' +
                 (paired ?
                     '<div class="tv-wait-text">✅ Handy verbunden!<br>Startet am Handy ein Spiel – „Gegen Spieler*in“ oder „Gegen KI“.</div>'
-                  : '<div class="tv-code">' + digits + '</div>' +
-                    '<div class="tv-wait-text">Am Handy: <b>📺 Mit Fernseher</b> wählen und diesen Code eingeben.</div>') + '</div>';
+                  : '<div class="tv-pair">' + tvQrSvg() +
+                    '<div class="tv-pair-right"><div class="tv-pair-step">📷 QR-Code mit der Handy-Kamera scannen</div>' +
+                    '<div class="tv-pair-or">– oder –</div>' +
+                    '<div class="tv-pair-step">Am Handy <b>' + tvEsc(location.host) + '</b> öffnen,<br><b>📺 Mit Fernseher</b> wählen und Code eingeben:</div>' +
+                    '<div class="tv-code">' + digits + '</div></div></div>') + '</div>';
+        }
+
+        function tvJoinUrl() {
+            return location.origin + location.pathname + '?verbinde=' + encodeURIComponent(TV.code || '');
+        }
+        function tvQrSvg() {
+            if (typeof qrcode !== 'function' || !TV.code) return '';
+            try {
+                var q = qrcode(0, 'M'); q.addData(tvJoinUrl()); q.make();
+                return '<div class="tv-qr">' + q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }) + '</div>';
+            } catch (e) { return ''; }
         }
 
         var TV_SCREEN_NAMES = { MainMenu: 'Hauptmenü', DifficultySelect: 'Schwierigkeit wählen', GenderSelect: 'Figur wählen', Tutorial: 'Tutorial',
@@ -6917,14 +6961,179 @@
             document.addEventListener('DOMContentLoaded', function() {});
         }
 
+        // =====================================================================
+        // ===== FERNBEDIENUNG (Pfeiltasten + OK) & Start am Fernseher (v2.6) =====
+        // =====================================================================
+        var REMOTE = { on: false, lastKey: null };
+        function isTvBrowser() {
+            return /Tizen|SMART-TV|SmartTV|Web0S|WebOS|NetCast|BRAVIA|HbbTV|AFTB|AFTS|AFTM|CrKey/i.test(navigator.userAgent || '');
+        }
+        function urlParam(name) {
+            var m = new RegExp('[?&]' + name + '(=([^&#]*))?(&|#|$)').exec(location.search);
+            return m ? decodeURIComponent(m[2] || '') : null;
+        }
+
+        function remoteEnable() {
+            REMOTE.on = true;
+            document.body.classList.add('remote-mode');
+            // Zurück-Taste der Fernbedienung abfangen, damit sie die Seite nicht verlässt
+            try { history.pushState({ wuerfelspiel: 1 }, ''); } catch (e) {}
+            setTimeout(remoteRestoreFocus, 30);
+        }
+
+        function remoteVisible(el) {
+            if (el.disabled) return false;
+            var r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2) return false;
+            var cs = getComputedStyle(el);
+            if (cs.visibility === 'hidden' || cs.display === 'none') return false;
+            for (var p = el; p && p !== document.body; p = p.parentElement) {
+                var pcs = getComputedStyle(p);
+                if (pcs.pointerEvents === 'none' || pcs.display === 'none') return false;
+                if (p.tagName === 'DETAILS' && !p.open && el.tagName !== 'SUMMARY' && p !== el.parentElement) return false;
+            }
+            return true;
+        }
+
+        function remoteFocusables() {
+            var ov = document.getElementById('scrollOverlay');
+            var root = (ov && ov.classList.contains('show')) ? ov : document;
+            var panel = document.querySelector('.a11y-panel.open, .a11y-panel.show');
+            if (root === document && panel) root = panel;
+            var list = root.querySelectorAll('button, [tabindex="0"], summary, input, select, a[href]');
+            var out = [];
+            for (var i = 0; i < list.length; i++) if (remoteVisible(list[i])) out.push(list[i]);
+            return out;
+        }
+
+        function remoteKeyOf(el) {
+            return (el.getAttribute('onclick') || '') + '|' + (el.getAttribute('aria-label') || '') + '|' + (el.textContent || '').trim().slice(0, 30);
+        }
+
+        function remoteFocus(el) {
+            if (!el) return;
+            el.focus({ preventScroll: true });
+            REMOTE.lastKey = remoteKeyOf(el);
+            try { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { el.scrollIntoView(false); }
+        }
+
+        // Nach jedem Neuzeichnen den Fokus wiederfinden (gleicher Knopf) oder sinnvoll setzen
+        function remoteRestoreFocus() {
+            if (!REMOTE.on) return;
+            var items = remoteFocusables();
+            if (!items.length) return;
+            var act = document.activeElement;
+            if (act && items.indexOf(act) >= 0) return;
+            var ov = document.getElementById('scrollOverlay');
+            if (ov && ov.classList.contains('show')) { remoteFocus(ov.querySelector('.scroll-btn') || items[0]); return; }
+            if (REMOTE.lastKey) {
+                for (var i = 0; i < items.length; i++) if (remoteKeyOf(items[i]) === REMOTE.lastKey) { remoteFocus(items[i]); return; }
+            }
+            var pref = document.querySelector('.dice[data-eligible="1"]') || document.querySelector('.btn-roll:not([disabled])') ||
+                       document.querySelector('.btn-select-action:not(.action-locked)') || document.querySelector('.btn-execute') || items[0];
+            if (pref && items.indexOf(pref) < 0) pref = items[0];
+            remoteFocus(pref);
+        }
+
+        function remoteMove(dir) {
+            var items = remoteFocusables();
+            if (!items.length) return;
+            var cur = document.activeElement;
+            if (!cur || items.indexOf(cur) < 0) { remoteRestoreFocus(); return; }
+            var a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+            var best = null, bestScore = Infinity;
+            for (var i = 0; i < items.length; i++) {
+                var el = items[i]; if (el === cur) continue;
+                var b = el.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
+                var dx = bx - ax, dy = by - ay, main, side;
+                // Seitlicher Abstand = Lücke zwischen den Kanten (0, wenn sie sich überlappen) – wichtig bei breiten Knöpfen
+                var gapX = Math.max(0, b.left - a.right, a.left - b.right), gapY = Math.max(0, b.top - a.bottom, a.top - b.bottom);
+                if (dir === 'right') { if (b.left < a.right - 4 && dx <= 4) continue; main = dx; side = gapY; }
+                else if (dir === 'left') { if (b.right > a.left + 4 && dx >= -4) continue; main = -dx; side = gapY; }
+                else if (dir === 'down') { if (b.top < a.bottom - 4 && dy <= 4) continue; main = Math.max(1, b.top - a.bottom + 1); side = gapX; }
+                else { if (b.bottom > a.top + 4 && dy >= -4) continue; main = Math.max(1, a.top - b.bottom + 1); side = gapX; }
+                if (main <= 0) continue;
+                // Elemente in derselben Zeile/Spalte klar bevorzugen
+                var score = main + side * 2.5 + (side > 0 ? 1000 : 0);
+                if (score < bestScore) { bestScore = score; best = el; }
+            }
+            if (best) remoteFocus(best);
+        }
+
+        function remoteBack() {
+            var ov = document.getElementById('scrollOverlay');
+            if (ov && ov.classList.contains('show')) { var b = ov.querySelector('.scroll-btn'); if (b) b.click(); return; }
+            var back = document.querySelector('.btn-back, .btn-back-meta');
+            if (back && remoteVisible(back)) back.click();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (!REMOTE.on) return;
+            var k = e.key, code = e.keyCode;
+            var map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Up: 'up', Down: 'down', Left: 'left', Right: 'right' };
+            var tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (map[k] || code === 37 || code === 38 || code === 39 || code === 40) {
+                if (tag === 'INPUT' && (k === 'ArrowLeft' || k === 'ArrowRight')) return;
+                e.preventDefault();
+                remoteMove(map[k] || { 37: 'left', 38: 'up', 39: 'right', 40: 'down' }[code]);
+            } else if (k === 'Enter' || code === 13) {
+                var act = document.activeElement;
+                if (!act || act === document.body) { e.preventDefault(); remoteRestoreFocus(); }
+            } else if (k === 'Escape' || k === 'GoBack' || k === 'BrowserBack' || code === 10009 || code === 461 || (k === 'Backspace' && tag !== 'INPUT')) {
+                e.preventDefault();
+                remoteBack();
+            }
+        }, true);
+
+        window.addEventListener('popstate', function() {
+            if (!REMOTE.on) return;
+            remoteBack();
+            try { history.pushState({ wuerfelspiel: 1 }, ''); } catch (e) {}
+        });
+
+        // Startauswahl am Fernseher
+        Game.prototype.showTvChooser = function() {
+            this.state = GameState.TvChooser;
+            this.render();
+        };
+        Game.prototype.renderTvChooser = function() {
+            this.container.innerHTML = '<div class="tv-chooser">' +
+                '<div class="title"><span class="title-emoji">🎲</span> WÜRFELSPIEL <span class="title-emoji">🎲</span></div>' +
+                '<div class="tv-chooser-q">Wie wollt ihr am Fernseher spielen?</div>' +
+                '<div class="tv-chooser-grid">' +
+                '<button class="tv-chooser-btn" onclick="location.search=\'?tv\'"><span class="tv-chooser-icon">📱➜📺</span><b>Handy als Steuerung</b><span>Fernseher zeigt das Spielbrett, das Handy wird weitergereicht. Verbinden per QR-Code.</span></button>' +
+                '<button class="tv-chooser-btn" onclick="remoteEnable(); game.showMainMenu();"><span class="tv-chooser-icon">🎮</span><b>Mit der Fernbedienung</b><span>Alles direkt am Fernseher: Pfeiltasten zum Auswählen, OK zum Bestätigen.</span></button>' +
+                '</div><div class="tv-chooser-hint">Tipp: Diese Seite als Lesezeichen speichern – dann ist sie mit zwei Klicks wieder da.</div></div>';
+        };
+
         var game = new Game();
         if (TV.isDisplay) {
             tvInitDisplay();
         } else {
-            game.render();
+            var joinCode = urlParam('verbinde');
+            if (urlParam('fb') !== null) remoteEnable();
+            if (isTvBrowser() && !joinCode) {
+                // Auf dem Fernseher gleich fragen, wie gespielt werden soll – Pfeiltasten funktionieren sofort
+                REMOTE.on = true; document.body.classList.add('remote-mode');
+                game.showTvChooser();
+                setTimeout(remoteRestoreFocus, 50);
+            } else {
+                game.render();
+            }
+            if (joinCode && /^\d{4}$/.test(joinCode)) {
+                // Handy hat den QR-Code gescannt: direkt verbinden
+                try { history.replaceState(null, '', location.pathname); } catch (e) {}
+                if (tvEnsureSocket()) {
+                    TV.socket.emit('tvJoin', joinCode, function(res) {
+                        if (res && res.ok) { TV.code = joinCode; tvSetLinked(true); tvSendState(true); game.showMainMenu(); showScroll('📺 Mit dem Fernseher verbunden! Startet jetzt ein Spiel.', '📺'); }
+                        else showScroll('⚠️ ' + ((res && res.error) || 'Verbindung zum Fernseher fehlgeschlagen.') + ' Bitte den Code am Fernseher prüfen.', '📺');
+                    });
+                }
+                joinCode = 'used';
+            }
             // Nach Neuladen automatisch wieder mit dem Fernseher koppeln
             try {
-                var savedTv = localStorage.getItem('wuerfelspiel_tvcode');
+                var savedTv = joinCode === 'used' ? null : localStorage.getItem('wuerfelspiel_tvcode');
                 if (savedTv && tvEnsureSocket()) {
                     TV.socket.emit('tvJoin', savedTv, function(res) { if (res && res.ok) { TV.code = savedTv; tvSetLinked(true); tvSendState(true); game.render(); } else { try { localStorage.removeItem('wuerfelspiel_tvcode'); } catch (e) {} } });
                 }

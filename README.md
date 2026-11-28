@@ -557,8 +557,10 @@ Dann öffnen: http://localhost:3000 (inkl. Online-Multiplayer im LAN)
 
 ## Mit dem Fernseher spielen
 
-1. **Fernseher**: Internet-Browser öffnen → `wuerfelspiel.onrender.com/?tv` (oder Seite öffnen und im Menü „📺 Dies ist der Fernseher“ wählen). Es erscheint ein 4-stelliger Code.
-2. **Handy**: `wuerfelspiel.onrender.com` öffnen → oben **📺 Mit Fernseher** → Code eingeben → Verbinden.
+1. **Fernseher**: Internet-Browser öffnen → `wuerfelspiel.onrender.com` → „Handy als Steuerung“ (Samsung-TVs fragen automatisch). Es erscheinen QR-Code und 4-stelliger Code. Tipp: Seite als Lesezeichen speichern.
+2. **Handy**: QR-Code mit der Kamera scannen – oder `wuerfelspiel.onrender.com` öffnen → **📺 Mit Fernseher** → Code eingeben.
+
+**Ohne Handy:** Am Fernseher „Mit der Fernbedienung“ wählen und mit Pfeiltasten + OK spielen.
 3. Am Handy ein Spiel starten. Der Fernseher zeigt Spielbrett, Charakterwahl, Meldungen und Sieg; am Handy wird nur gesteuert.
 
 Der Fernseher-Modus braucht den Server (Render). „📱 Nur Handy“ funktioniert auch offline als einzelne HTML-Datei.
@@ -618,6 +620,12 @@ Wuerfelspiel_dice/
 ---
 
 ## Changelog
+
+### v2.6 — Fernbedienung & QR-Kopplung
+
+- 🎮 **Mit der Fernbedienung spielen**: Pfeiltasten wählen aus, OK bestätigt, Zurück schließt Meldungen. Auf Fernseher-Browsern (z.B. Samsung) erscheint automatisch die Auswahl „Handy als Steuerung“ oder „Mit der Fernbedienung“.
+- 📷 **QR-Code**: Der Fernseher zeigt einen QR-Code – mit der Handykamera scannen, fertig verbunden. Kein Code-Eintippen mehr nötig.
+- 📚 QR-Code-Bibliothek `public/vendor/qrcode.js` (Kazuhiko Arase, MIT-Lizenz).
 
 ### v2.5 — Handy & Fernseher
 
