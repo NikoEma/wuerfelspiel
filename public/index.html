@@ -837,6 +837,13 @@
         .tv-die.kept { background: #d4a030; border-color: #f0c040; transform: translateY(-1.5vh); box-shadow: 0.7vh 0.7vh 0 #000, 0 0 3vh rgba(212,160,48,0.6); }
         .tv-die.empty { background: #1e1832; color: #4a3d66; }
         .tv-die.destroyed { background: #141020; border-color: #2d1f4d; opacity: 0.6; font-size: 5vh; }
+        .tv-die { font-family: 'VT323', monospace; font-weight: bold; }
+        .skin-pick, .skin-pick-info { text-align: center; margin: 10px 0 4px; color: #8877aa; }
+        .skin-pick-label { font-size: 0.95em; margin-bottom: 6px; }
+        .skin-pick-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .skin-pick-die { width: 46px; height: 46px; background: #e8dce8; color: #141020; border: 3px solid #3d2d66; font-family: 'VT323', monospace; font-size: 1.7em; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 #000; padding: 0; }
+        .skin-pick-die.sel { border-color: #d4a030; box-shadow: 0 0 0 3px #d4a030, 2px 2px 0 #000; }
+        .skin-pick-die .pip-grid { width: 70%; height: 70%; }
         .tv-die.rolling { animation: diceRoll 0.7s cubic-bezier(0.2, 0.8, 0.3, 1); }
         .tv-hint { color: #5a4d7a; font-size: 2.4vh; }
         .tv-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,3,12,0.55); z-index: 40; animation: tvFade 0.25s ease; }
@@ -897,6 +904,74 @@
         body.remote-mode .character-card { min-height: 0; }
         body.remote-mode .character-image { height: 110px; }
         body.remote-mode .gender-grid, body.remote-mode .difficulty-grid { margin: 20px auto; }
+        /* ===== 3–4 Spielende (v2.11) ===== */
+        .btn-multi { border-color: #8877ff !important; }
+        .multi-setup { max-width: 520px; }
+        .ms-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+        .ms-label { color: #b8a8d4; font-size: 1.1em; }
+        .ms-fixed { color: #44ccaa; font-size: 1.05em; }
+        .ms-btn { background: #1e1832; color: #d4c8e0; border: 3px solid #3d2d66; font-family: 'VT323', monospace; font-size: 1.2em; padding: 8px 14px; cursor: pointer; min-width: 52px; }
+        .ms-btn.sel { border-color: #d4a030; color: #d4a030; }
+        .ms-seat { min-width: 170px; text-align: left; }
+        .ms-hint { color: #8877aa; font-size: 0.95em; margin: 10px 0; text-align: center; }
+        .ms-rules summary { cursor: pointer; color: #d4a030; margin: 6px 0; }
+        .m-rules { text-align: left; color: #d0c4ea; padding-left: 18px; margin: 6px 0; line-height: 1.35; }
+        .m-rules li { margin: 4px 0; }
+        .ms-start { width: 100%; margin-top: 12px; }
+        .m-opps { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; margin-bottom: 6px; }
+        .m-opp { background: #1e1832; border: 2px solid #3d2d66; padding: 5px 6px; font-size: 0.9em; line-height: 1.2; }
+        .m-opp.out { opacity: 0.5; }
+        .m-opp-name { color: #ff9a9a; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .m-opp-char { color: #d4a030; font-size: 0.85em; }
+        .m-opp-stat { color: #d0c4ea; font-size: 0.9em; margin-top: 2px; }
+        .m-bar { height: 6px; background: #0a0814; border: 1px solid #3d2d66; }
+        .m-bar-fill { height: 100%; }
+        .m-bar-fill.hp { background: #cc4444; }
+        .m-bar-fill.sp { background: #d4a030; }
+        .m-opp-st { color: #44ccaa; font-size: 0.85em; margin-top: 3px; }
+        .m-opp-abilities { font-size: 0.85em; }
+        .battle-screen > .ghost-box { order: 3; } .battle-screen > .ghost-list { order: 4; }
+        .ms-start { font-size: 1em !important; padding: 18px !important; }
+        .ghost-box { background: #1e1832; border: 3px solid #8877ff; padding: 12px; margin: 10px 0; color: #d0c4ea; text-align: center; line-height: 1.4; }
+        .ghost-list { display: flex; flex-direction: column; gap: 8px; }
+        .target-picker { position: fixed; inset: 0; z-index: 3500; background: rgba(5,3,12,0.8); display: none; align-items: center; justify-content: center; padding: 12px; }
+        .target-picker.show { display: flex; }
+        .tp-box { background: #141020; border: 4px solid #d4a030; padding: 16px; width: 100%; max-width: 420px; box-shadow: 6px 6px 0 #000; }
+        .tp-title { color: #d4a030; font-family: 'Press Start 2P', monospace; font-size: 0.8em; text-align: center; margin-bottom: 12px; line-height: 1.5; }
+        .tp-list { display: flex; flex-direction: column; gap: 8px; }
+        .tp-btn { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; background: #1e1832; color: #fff; border: 3px solid #3d2d66; padding: 12px 14px; font-family: 'VT323', monospace; font-size: 1.35em; cursor: pointer; text-align: left; }
+        .tp-btn:not([disabled]):hover, .tp-btn:not([disabled]):focus { border-color: #d4a030; outline: none; }
+        .tp-btn[disabled] { opacity: 0.45; cursor: default; }
+        .tp-name { font-weight: bold; }
+        .tp-stats { color: #d0c4ea; }
+        .tp-why { width: 100%; color: #44ccaa; font-size: 0.8em; }
+        .tp-cancel { margin-top: 12px; width: 100%; background: none; color: #8877aa; border: 2px solid #3d2d66; padding: 10px; font-family: 'VT323', monospace; font-size: 1.2em; cursor: pointer; }
+        body.remote-mode .tp-box { max-width: 60vw; padding: 3vh 3vw; }
+        body.remote-mode .tp-title { font-size: 3vh; }
+        body.remote-mode .tp-btn, body.remote-mode .tp-cancel { font-size: 3.6vh; padding: 2vh 2vw; }
+        body.remote-mode .tp-btn:focus { border-color: #d4a030; box-shadow: 0 0 3vh rgba(212,160,48,0.6); }
+        .m-over { text-align: center; margin-top: 40px; }
+        .m-over-title { font-family: 'Press Start 2P', monospace; color: #d4a030; font-size: 1.2em; margin-bottom: 16px; line-height: 1.5; }
+        .m-over-win { color: #d4a030; font-size: 1.4em; margin-bottom: 14px; }
+        .m-rank { text-align: left; display: inline-block; color: #d0c4ea; font-size: 1.2em; margin: 6px auto 12px; }
+        .m-rank li { margin: 5px 0; } .m-rank li.first { color: #d4a030; } .m-rank span { color: #8877aa; font-size: 0.85em; }
+        .m-over-note { color: #6a5d8a; font-size: 0.9em; margin-bottom: 10px; }
+        .tv-main.tv-main-multi { grid-template-columns: 1fr 1.25fr 1fr; }
+        .tv-col { display: flex; flex-direction: column; gap: 1.6vh; min-height: 0; }
+        .tv-player.tv-mp { flex: 1; padding: 1.2vh 1vw; gap: 0.4vh; }
+        .tv-mp-head { display: flex; align-items: center; gap: 1vw; }
+        .tv-mp .tv-avatar { width: 7.5vh; height: 7.5vh; align-self: auto; flex: 0 0 auto; }
+        .tv-mp .tv-pname, .tv-mp .tv-pchar { text-align: left; }
+        .tv-mp .tv-pname { font-size: 2vh; color: #fff; }
+        .tv-mp .tv-pchar { font-size: 2.3vh; }
+        .tv-mp .tv-bar-label { font-size: 2.3vh; margin-top: 0.2vh; }
+        .tv-mp .tv-bar { height: 1.8vh; }
+        .tv-mp .tv-bar-fill.hp { background: #44ccaa; }
+        .tv-mp.out { opacity: 0.4; }
+        .tv-mp-st { color: #44ccaa; font-size: 2.2vh; }
+        .tv-mp-abs { flex-direction: row; flex-wrap: wrap; gap: 0.5vh; }
+        .tv-mp-abs .tv-ab { font-size: 1.8vh; padding: 0.3vh 0.6vh; }
+        .tv-mp-abs .tv-ab-desc { display: none; }
         .rb-board { gap: 1.6vh; }
         .rb-board .tv-main { grid-template-columns: 1fr 1.5fr 1fr; }
         .rb-board .tv-player { opacity: 0.85; }
@@ -1112,7 +1187,7 @@
             applyA11yClasses(settings);
         })();
 
-        var GameState = { MainMenu: 'MainMenu', Tutorial: 'Tutorial', TrainingSelect: 'TrainingSelect', DifficultySelect: 'DifficultySelect', CharacterSelect: 'CharacterSelect', GenderSelect: 'GenderSelect', Playing: 'Playing', GameOver: 'GameOver', Statistics: 'Statistics', Achievements: 'Achievements', Shop: 'Shop', ProfileSelect: 'ProfileSelect', Accessibility: 'Accessibility', OnlineLobby: 'OnlineLobby', OnlineWaiting: 'OnlineWaiting', TvConnect: 'TvConnect', TvChooser: 'TvChooser' };
+        var GameState = { MainMenu: 'MainMenu', Tutorial: 'Tutorial', TrainingSelect: 'TrainingSelect', DifficultySelect: 'DifficultySelect', CharacterSelect: 'CharacterSelect', GenderSelect: 'GenderSelect', Playing: 'Playing', GameOver: 'GameOver', Statistics: 'Statistics', Achievements: 'Achievements', Shop: 'Shop', ProfileSelect: 'ProfileSelect', Accessibility: 'Accessibility', OnlineLobby: 'OnlineLobby', OnlineWaiting: 'OnlineWaiting', TvConnect: 'TvConnect', TvChooser: 'TvChooser', MultiSetup: 'MultiSetup' };
         var CharacterType = { Soldat: 0, Rebell: 1, Taschendieb: 2, Quacksalber: 3 };
         var Gender = { Male: 0, Female: 1, Diverse: 2 };
         var Difficulty = { Leicht: 'Leicht', Mittel: 'Mittel', Schwer: 'Schwer' };
@@ -2367,6 +2442,7 @@
                 (TV.connected && !TV.passive ? '<button class="btn-main btn-twophones" onclick="game.startTwoPhones()">📱📱 Zu zweit – jede*r am eigenen Handy</button>' : '') +
                 '<button class="btn-main" onclick="game.startGame2Player()">Gegen Spieler*in</button>' +
                 '<button class="btn-main" onclick="game.startGameVsAI()">Gegen KI</button>' +
+                '<button class="btn-main btn-multi" onclick="game.showMultiSetup()">👥 3–4 Spielende</button>' +
                 '<button class="btn-main" onclick="game.showOnlineLobby()">🌐 Online spielen</button>' +
                 '<div class="menu-grid">' +
                 '<button class="btn-main" onclick="game.startTraining()">🏋️ Training</button>' +
@@ -3162,6 +3238,35 @@
             this.container.innerHTML = h + '</div></div>';
         };
 
+        Game.prototype.renderSkinPicker = function() {
+            var num = this.onlineMode ? 1 : this.selectingForPlayer;
+            var owned = ownedSkinsFor(num);
+            this._skinPick = this._skinPick || {};
+            var cur = this._skinPick[num];
+            if (!cur || owned.indexOf(cur) < 0) {
+                var saved = null;
+                if (num === 1) saved = loadMetaData().selectedSkin;
+                else { try { saved = localStorage.getItem('wuerfelspiel_skin_' + num); } catch (e) {} }
+                cur = (saved && owned.indexOf(saved) >= 0) ? saved : 'standard';
+                this._skinPick[num] = cur;
+            }
+            if (this.onlineMode || owned.length < 2) {
+                return '<div class="skin-pick-info">🎲 Deine Würfel: <b>' + tvEsc((DICE_SKINS[cur] || DICE_SKINS.standard).name) + '</b></div>';
+            }
+            var h = '<div class="skin-pick"><div class="skin-pick-label">🎲 Würfel-Design</div><div class="skin-pick-row">';
+            for (var i = 0; i < owned.length; i++) {
+                var f = dieFace(6, owned[i]);
+                h += '<button class="skin-pick-die' + f.cls + (owned[i] === cur ? ' sel' : '') + '" style="' + f.style + '" aria-label="Würfel-Design ' + tvEsc(DICE_SKINS[owned[i]].name) + '" title="' + tvEsc(DICE_SKINS[owned[i]].name) + '" onclick="game.pickSkin(' + num + ',\'' + owned[i] + '\',this)">' + f.html + '</button>';
+            }
+            return h + '</div></div>';
+        };
+        Game.prototype.pickSkin = function(num, key, el) {
+            if (!DICE_SKINS[key]) return;
+            this._skinPick = this._skinPick || {}; this._skinPick[num] = key;
+            if (el && el.parentNode) { var bs = el.parentNode.querySelectorAll('.skin-pick-die'); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('sel', bs[i] === el); }
+            if (typeof SFX !== 'undefined') SFX.click();
+        };
+
         Game.prototype.renderGenderSelect = function() {
             // Online: Wartebildschirm wenn eigene Auswahl fertig
             if (this.onlineMode && this.onlineGenders[this.myPlayerNumber] !== null) {
@@ -3181,6 +3286,7 @@
                 '<div class="screen-title">' + (this.vsAI ? 'Wie heißt du?' : 'Spieler*in ' + this.selectingForPlayer + ': Wie heißt du?') + '</div>' +
                 '<div class="name-entry"><label for="playerNameInput">' + who + '</label>' +
                 '<input id="playerNameInput" type="text" maxlength="14" autocomplete="off" placeholder="z.B. Niko" value="' + tvEsc(savedName) + '" /></div>' +
+                this.renderSkinPicker() +
                 '<div class="name-hint">Dann Figur wählen:</div><div class="gender-grid">';
             for (var i = 0; i < g.length; i++) {
                 h += '<button class="gender-btn" onclick="game.selectGender(' + i + ')"><div class="gender-symbol">' + g[i].s + '</div><div>' + g[i].n + '</div></button>';
@@ -3236,7 +3342,7 @@
 
             // Würfel + Neuwurf-Buttons
             var showReroll = hasRolled && this.playerHasEffect(current, CharacterType.Quacksalber, 0) && !this.rerollUsed;
-            var activeSkin = loadMetaData().selectedSkin || 'standard';
+            var activeSkin = diceSkinKey();
             var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
             var diceHtml = '';
             for (var i = 0; i < this.currentDice.length; i++) {
@@ -3246,22 +3352,9 @@
                 else if (d === 0) { cls = 'disabled'; txt = '?'; }
                 else { cls = this.diceKept[i] ? (this.diceLocked[i] ? 'kept locked' : (this.diceAnimating ? '' : 'kept')) : ''; txt = skinData.pipDots ? '' : (skinData.map[d] || d); }
                 var isEligible = d > 0 && d !== -1 && !this.diceKept[i] && this.actionSelected && !this.diceAnimating && this.isDiceEligible(i);
-                var skinStyle = '';
-                var skinClass = '';
+                var face = dieFace(d, activeSkin);
                 var usePipDots = d > 0 && d !== -1 && skinData.pipDots;
-                if (d > 0 && d !== -1) {
-                    if (skinData.cssClass === 'skin-preview-gotisch') skinStyle = ' style="font-family:MedievalSharp,Cinzel,Georgia,serif;"';
-                    else if (skinData.cssClass === 'skin-preview-strich') skinStyle = ' style="font-size:0.7em;letter-spacing:1px;"';
-                    else if (skinData.cssClass === 'skin-preview-feuer') skinStyle = ' style="color:#ff6600;text-shadow:0 0 8px #ff3300,0 0 16px rgba(255,51,0,0.5);"';
-                    else if (skinData.cssClass === 'skin-preview-eis') skinStyle = ' style="color:#88ddff;text-shadow:0 0 8px #00aaff,0 0 16px rgba(0,170,255,0.4);"';
-                    else if (skinData.cssClass === 'skin-preview-nekromant') skinStyle = ' style="color:#aa44cc;text-shadow:0 0 8px #7722aa;"';
-                    else if (skinData.cssClass === 'skin-preview-urzeit') skinClass = ' skin-preview-urzeit';
-                    else if (skinData.cssClass === 'skin-preview-kristall') skinClass = ' skin-preview-kristall';
-                    else if (skinData.cssClass === 'skin-preview-knochen') skinClass = ' skin-preview-knochen';
-                    else if (skinData.cssClass === 'skin-preview-himmelsschmiede') skinClass = ' skin-preview-himmelsschmiede';
-                    else if (skinData.cssClass === 'skin-preview-void') skinClass = ' skin-preview-void';
-                    else if (skinData.cssClass === 'skin-preview-regenbogen') skinClass = ' skin-preview-regenbogen';
-                }
+                var skinClass = face.cls, skinStyle = face.style ? ' style="' + face.style + '"' : '';
                 diceHtml += '<div class="die-slot">';
                 var eligAttr = isEligible ? ' data-eligible="1"' : '';
                 if (usePipDots) {
@@ -3349,10 +3442,10 @@
             this.container.innerHTML =
                 '<div class="battle-screen">' + onlineBanner + (TV.connected ? '<div class="tv-linked-hint">📺 Spielbrett auf dem Fernseher · <button onclick="game._tvShowInfo=!game._tvShowInfo;game.render()">' + (this._tvShowInfo ? 'Infos ausblenden' : 'Infos am Handy') + '</button></div>' : '') + '<div class="battle-header">' +
                 '<div class="current-player">Am Zug: ' + current.name + ' (' + diceCount + ' Würfel)</div>' +
-                '<div class="rolls-left">Würfe übrig: ' + this.rollsRemaining + '</div></div>' +
+                '<div class="rolls-left">' + (this.multi ? 'Runde ' + this.mRound + ' · ' : '') + 'Würfe übrig: ' + this.rollsRemaining + '</div></div>' +
                 '<div class="action-label">' + label + '</div>' +
                 actionHtml + previewHtml +
-                '<div class="players-area' + (TV.connected && !this._tvShowInfo ? ' tv-hidden' : '') + '"' + greyStyle + '><div class="opponent-bar">' +
+                '<div class="players-area' + (TV.connected && !this._tvShowInfo ? ' tv-hidden' : '') + '"' + greyStyle + '>' + (this.multi ? this.renderMultiOpponents() : '<div class="opponent-bar">' +
                 '<span class="opp-name ' + oppColorClass + '">' + opponent.name + this.getPlayerMedals(opponent) + ' - ' + opponent.getCharacterName() + '</span>' +
                 '<span class="opp-stat">HP: ' + opponent.health + '/100</span>' +
                 '<div class="opp-hp-bar"><div class="opp-hp-fill" style="width:' + Math.max(0, opponent.health) + '%"></div></div>' +
@@ -3360,7 +3453,7 @@
                 '<div class="opp-sp-bar"><div class="opp-sp-fill" style="width:' + Math.min(100, Math.round(opponent.sp/55*100)) + '%"></div></div>' +
                 exhaustionHtml(opponent) +
                 '<details class="opp-abilities"' + (oppOpen ? ' open' : '') + ' ontoggle="game._oppAbilitiesOpen=this.open"><summary>Fähigkeiten ' + countUnlocked(opponent) + '/4</summary><div class="opp-abilities-list">' + this.getOpponentAbilitySummary(opponent) + '</div></details>' +
-                '</div>' +
+                '</div>') +
                 '<div class="current-panel"><div class="player-name ' + curColorClass + '">' + current.name + this.getPlayerMedals(current) + ' - ' + current.getCharacterName() + '</div>' +
                 '<div class="pstat-row"><span class="player-hp">HP: ' + current.health + '/100</span><div class="hp-bar"><div class="hp-fill" style="width: ' + Math.max(0, current.health) + '%"></div></div></div>' +
                 '<div class="pstat-row"><span class="player-fp-sp">SP: <b>' + current.sp + '/55</b></span><div class="progress-bar-wrap"><div class="progress-bar sp" style="width: ' + Math.min(100, Math.round(current.sp/55*100)) + '%"></div></div></div>' +
@@ -3400,7 +3493,7 @@
                 if (!ab) continue;
                 var name = getGenderedText(ab.name, g);
                 if (player.abilityUnlocked[i]) {
-                    var desc = getGenderedText(ab.desc, g);
+                    var desc = abilityDescText(player.character, i, g, this.multi);
                     parts.push('<span style="color:#d4a030;">' + name + ' ⭐ <span style="color:#d0c4ea;font-size:0.9em;">(' + desc + ')</span></span>');
                 } else {
                     parts.push('<span style="color:#c8b8e0;">' + name + '</span>');
@@ -3417,7 +3510,7 @@
             for (var i = 0; i < 4; i++) {
                 var ab = abilities[i];
                 var name = ab ? getGenderedText(ab.name, g) : 'Fähigkeit ' + (i + 1);
-                var desc = ab ? getGenderedText(ab.desc, g) : '';
+                var desc = ab ? abilityDescText(player.character, i, g, this.multi) : '';
                 var thresholds = abilityCostFor(player.character);
                 if (player.abilityUnlocked[i]) {
                     html += '<div style="color: #d4a030; padding: 3px 5px; margin: 2px 0; background-color: rgba(212,160,48,0.1); border-left: 3px solid #d4a030;">' +
@@ -4140,6 +4233,43 @@
             return h;
         };
 
+        // ===== Würfel-Design pro Spieler*in (v2.10) =====
+        // Jede*r Spielende hat ein eigenes Design (player.skin). Handy, Fernseher und
+        // Fernbedienungs-Brett zeigen immer das Design der Person, die gerade würfelt.
+        function dieSkinKey(p) {
+            if (p && p.skin && DICE_SKINS[p.skin]) return p.skin;
+            return loadMetaData().selectedSkin || 'standard';
+        }
+        function diceSkinKey() {
+            return dieSkinKey((typeof game !== 'undefined' && game && game.getCurrentPlayer) ? game.getCurrentPlayer() : null);
+        }
+        var DIE_SKIN_STYLE = {
+            'skin-preview-gotisch': 'font-family:MedievalSharp,Cinzel,Georgia,serif;',
+            'skin-preview-strich': 'font-size:0.7em;letter-spacing:1px;',
+            'skin-preview-feuer': 'color:#ff6600;text-shadow:0 0 8px #ff3300,0 0 16px rgba(255,51,0,0.5);',
+            'skin-preview-eis': 'color:#88ddff;text-shadow:0 0 8px #00aaff,0 0 16px rgba(0,170,255,0.4);',
+            'skin-preview-nekromant': 'color:#aa44cc;text-shadow:0 0 8px #7722aa;'
+        };
+        var DIE_SKIN_CLASS = ['skin-preview-urzeit', 'skin-preview-kristall', 'skin-preview-knochen', 'skin-preview-himmelsschmiede', 'skin-preview-void', 'skin-preview-regenbogen'];
+        // Klasse, Inline-Stil und Inhalt einer Würfelseite im gewünschten Design
+        function dieFace(d, key) {
+            var sd = DICE_SKINS[key] || DICE_SKINS.standard;
+            if (!(d > 0)) return { cls: '', style: '', html: d === -1 ? '💀' : '?' };
+            if (sd.pipDots) return { cls: '', style: '', html: Game.prototype.renderBattlePipDots(d) };
+            var cls = DIE_SKIN_CLASS.indexOf(sd.cssClass) >= 0 ? ' ' + sd.cssClass : '';
+            return { cls: cls, style: DIE_SKIN_STYLE[sd.cssClass] || '', html: String(sd.map[d] || d) };
+        }
+        // Wählbare Designs: Spieler*in 1 = eigenes Profil; Spieler*in 2 = alles, was auf diesem Gerät gekauft wurde
+        function ownedSkinsFor(playerNum) {
+            var out = ['standard'];
+            try {
+                var store = loadProfileStore();
+                var ids = playerNum === 1 ? [store.activeProfile] : Object.keys(store.profiles || {});
+                ids.forEach(function(id) { var pr = store.profiles[id]; ((pr && pr.purchasedSkins) || []).forEach(function(k) { if (DICE_SKINS[k] && out.indexOf(k) < 0) out.push(k); }); });
+            } catch (e) {}
+            return out;
+        }
+
         Game.prototype.renderShopCategory = function(meta, catalog, type, selKey, purKey, icon) {
             var selected = meta[selKey] || 'standard';
             var purchased = meta[purKey] || ['standard'];
@@ -4399,13 +4529,16 @@
                 var onlInp = document.getElementById('playerNameInput');
                 var onlName = onlInp ? cleanPlayerName(onlInp.value) : '';
                 try { localStorage.setItem('wuerfelspiel_name_' + this.myPlayerNumber, onlName); } catch (e) {}
-                this.sendOnlineAction({ type: 'selectGender', gender: idx, name: onlName || cleanPlayerName(this._onlinePlayerName) });
+                this.sendOnlineAction({ type: 'selectGender', gender: idx, name: onlName || cleanPlayerName(this._onlinePlayerName), skin: loadMetaData().selectedSkin || 'standard' });
                 // Zeige Wartebildschirm sofort
                 this.render();
                 return;
             }
             var p = this.selectingForPlayer === 1 ? this.player1 : this.player2;
             p.gender = idx;
+            var pick = (this._skinPick || {})[this.selectingForPlayer];
+            p.skin = DICE_SKINS[pick] ? pick : (this.selectingForPlayer === 1 ? (loadMetaData().selectedSkin || 'standard') : 'standard');
+            if (this.selectingForPlayer === 2) { try { localStorage.setItem('wuerfelspiel_skin_2', p.skin); } catch (e) {} }
             // Name entsprechend Geschlecht anpassen
             if (!p.isAI) {
                 var suffix = this.vsAI ? '' : (' ' + this.selectingForPlayer);
@@ -4422,6 +4555,7 @@
                 if (this.vsAI) {
                     this.player2.character = Math.floor(Math.random() * 4);
                     this.player2.gender = Math.floor(Math.random() * 3);
+                    this.player2.skin = 'standard';
                     this.startBattle();
                 } else { this.selectingForPlayer = 2; this.state = GameState.CharacterSelect; this.render(); }
             } else { this.startBattle(); }
@@ -4643,7 +4777,7 @@
                 this.render();
                 SFX.roll();
                 var self = this;
-                var activeSkin = loadMetaData().selectedSkin || 'standard';
+                var activeSkin = diceSkinKey();
                 var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
                 var targetDie = document.querySelectorAll('.dice')[idx];
                 if (targetDie) {
@@ -4704,7 +4838,7 @@
             SFX.roll();
             var self = this;
             var diceEls = document.querySelectorAll('.dice:not(.destroyed):not(.disabled)');
-            var activeSkin = loadMetaData().selectedSkin || 'standard';
+            var activeSkin = diceSkinKey();
             var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
             for (var a = 0; a < diceEls.length; a++) { diceEls[a].classList.add('rolling'); }
             var cycleCount = 0, maxCycles = 8;
@@ -4959,7 +5093,7 @@
 
             // Würfel-Animation: Zahlen durchwürfeln + Tumble
             var diceEls = document.querySelectorAll('.dice:not(.kept):not(.locked):not(.destroyed):not(.disabled)');
-            var activeSkin = loadMetaData().selectedSkin || 'standard';
+            var activeSkin = diceSkinKey();
             var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
             for (var a = 0; a < diceEls.length; a++) { diceEls[a].classList.add('rolling'); }
             var cycleCount = 0, maxCycles = 8;
@@ -5134,7 +5268,7 @@
             var finalDamage = baseDamage;
 
             // Kampfinstinkt: +3 Schaden
-            if (this.playerHasEffect(current, CharacterType.Soldat, 0)) finalDamage += 3;
+            if (this.playerHasEffect(current, CharacterType.Soldat, 0)) finalDamage += this.multi ? 6 : 3;
 
             // Kriegsmeister: +2
             if (this.playerHasEffect(current, CharacterType.Soldat, 1)) finalDamage += 2;
@@ -5152,14 +5286,19 @@
             }
 
             // Kriegsmeister SP-Bonus
+            var kmSP = this.multi ? 4 : 2;
             if (this.playerHasEffect(current, CharacterType.Soldat, 1) && finalDamage >= 12) {
-                current.sp += 2;
+                current.sp += kmSP;
             }
+            // 3–4 Spielende: Soldat*in bekommt für jeden Angriff +2 SP (Kampfruhm)
+            var ruhm = (this.multi && current.character === CharacterType.Soldat) ? 2 : 0;
+            current.sp += ruhm;
 
             // Spieler-Aktion tracken für adaptive KI
             if (!current.isAI) this.trackPlayerAction('attack', { damage: finalDamage });
             // Schaden tracken für Schadensblockade
-            opponent.lastDamageReceived = finalDamage;
+            opponent.lastDamageReceived = this.multi ? (opponent.lastDamageReceived || 0) + finalDamage : finalDamage;
+            if (this.multi) { opponent.hitSince = true; opponent.lastAttacker = current; current.lastTarget = opponent; }
             // Meta-Progression: höchster Schaden tracken
             if (finalDamage > this.highestDamageThisGame) this.highestDamageThisGame = finalDamage;
             this.totalDamageThisGame += finalDamage;
@@ -5168,7 +5307,7 @@
 
             var msg = '⚔ ' + finalDamage + ' Schaden an ' + opponent.name + '!';
             if (this.playerHasEffect(current, CharacterType.Soldat, 1) && finalDamage >= 12) {
-                msg += '\n🎯 Kriegsmeister: +2 SP!';
+                msg += '\n🎯 Kriegsmeister: +' + kmSP + ' SP!';
             }
             if (this.playerHasEffect(opponent, CharacterType.Soldat, 2)) {
                 var md = this.getMarkedDice();
@@ -5176,11 +5315,13 @@
                 for (var r2 = 0; r2 < md.length; r2++) { if (md[r2] > 0) { rv = md[r2]; break; } }
                 if (rv > 0) msg += '\n🔄 Vergeltung: ' + rv + ' Schaden zurück!';
             }
+            if (ruhm) msg += '\n⚔️ Kampfruhm: +' + ruhm + ' SP';
             if (healFromManager && healFromManager > 0) {
+                var hmSP = this.multi ? 1 : 3;
                 this.healedThisGame = true;
                 current.health = Math.min(100, current.health + healFromManager);
-                current.sp += 3;
-                msg += '\n💊 Heilungs-Manager*in: +' + healFromManager + ' HP, +3 SP!';
+                current.sp += hmSP;
+                msg += '\n💊 Heilungs-Manager*in: +' + healFromManager + ' HP, +' + hmSP + ' SP!';
             }
 
             this.showScreenShake();
@@ -5200,8 +5341,9 @@
             current.health = Math.min(100, current.health + healAmount);
             var healMsg = '💚 ' + count + ' Heilwürfel = ' + healAmount + ' HP geheilt!\nHP: ' + current.health + '/100';
             if (this.playerHasEffect(current, CharacterType.Quacksalber, 1)) {
-                current.sp += 3;
-                healMsg += '\n💊 +3 SP durch Heilung!';
+                var hmSP2 = this.multi ? 1 : 3;
+                current.sp += hmSP2;
+                healMsg += '\n💊 +' + hmSP2 + ' SP durch Heilung!';
             }
             this.showHealEffect();
             var self = this;
@@ -5333,7 +5475,7 @@
             btnJa.className = 'scroll-btn';
             btnJa.textContent = 'Ja, aufgeben';
             btnJa.style.backgroundColor = '#3a1a1a';
-            btnJa.onclick = function() { parchment.removeChild(btnContainer); oldBtn.style.display = ''; overlay.classList.remove('show'); if (self.onlineMode) { self.sendOnlineAction({ type: 'surrender' }); } else { var current = self.getCurrentPlayer(); current.health = 0; self.state = GameState.GameOver; self.render(); } };
+            btnJa.onclick = function() { parchment.removeChild(btnContainer); oldBtn.style.display = ''; overlay.classList.remove('show'); if (self.onlineMode) { self.sendOnlineAction({ type: 'surrender' }); } else if (self.multi) { self.mSurrender(); } else { var current = self.getCurrentPlayer(); current.health = 0; self.state = GameState.GameOver; self.render(); } };
             var btnNein = document.createElement('button');
             btnNein.className = 'scroll-btn';
             btnNein.textContent = 'Nein';
@@ -5557,7 +5699,7 @@
             var spCombo = calcSPForDice(this.currentDice);
 
             // Entscheide Strategie basierend auf erstem Wurf + Spielzustand
-            var aiKampfinstinkt = self.playerHasEffect(ai, CharacterType.Soldat, 0) ? 3 : 0;
+            var aiKampfinstinkt = self.playerHasEffect(ai, CharacterType.Soldat, 0) ? (self.multi ? 6 : 3) : 0;
             if ((analysis.bestDmg + aiKampfinstinkt) >= opp.health && analysis.bestCount >= 2) {
                 strategy = 'attack'; // Kann Gegner töten! (Erschöpfung egal)
             } else if (aiExhausted && (spCombo.sp >= 3 || analysis.ones >= 2)) {
@@ -5587,6 +5729,7 @@
                 strategy = 'attack'; // Notfall: irgendwas angreifen
             }
 
+            if (self.multi) strategy = self.mAiAdjust(strategy, analysis, spCombo, ai, opp, aiKampfinstinkt);
             // Phase 3: Zweiter Wurf — behalte Würfel die zur Strategie passen
             var kept = [];
             for (var k = 0; k < diceCount; k++) { kept[k] = false; }
@@ -5955,7 +6098,7 @@
 
             // ===== STRATEGISCHE ENTSCHEIDUNG =====
             var strategy = 'attack';
-            var aiKampfinstinkt = self.playerHasEffect(ai, CharacterType.Soldat, 0) ? 3 : 0;
+            var aiKampfinstinkt = self.playerHasEffect(ai, CharacterType.Soldat, 0) ? (self.multi ? 6 : 3) : 0;
             var aiKriegsmeister = self.playerHasEffect(ai, CharacterType.Soldat, 1) ? 2 : 0;
             var aiExhausted = ai.consecutiveAttacks >= 2;
             var aiLowHP = ai.health <= (40 + Math.floor(adaptFactor * 20));
@@ -6042,6 +6185,7 @@
                 strategy = 'attack';
             }
 
+            if (self.multi) strategy = self.mAiAdjust(strategy, analysis, spCombo, ai, opp, aiKampfinstinkt);
             // Phase 3: Zweiter Wurf — behalte passende Würfel
             var kept = [];
             for (var k = 0; k < diceCount; k++) { kept[k] = false; }
@@ -6539,6 +6683,7 @@
                     else if (action.gender === 1) p.name = 'Spielerin ' + action.player;
                     else p.name = 'Spieler*in ' + action.player;
                     // Eigener Name der Mitspieler*in (bereinigt – landet per innerHTML im Spiel)
+                    p.skin = (typeof action.skin === 'string' && DICE_SKINS[action.skin]) ? action.skin : 'standard';
                     var sentName = cleanPlayerName(action.name);
                     if (sentName) p.name = sentName;
                     // Beide bereit? Spiel starten!
@@ -6614,7 +6759,7 @@
             this.render();
             SFX.roll();
             var diceEls = document.querySelectorAll('.dice:not(.kept):not(.locked):not(.destroyed):not(.disabled)');
-            var activeSkin = loadMetaData().selectedSkin || 'standard';
+            var activeSkin = diceSkinKey();
             var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
             for (var a = 0; a < diceEls.length; a++) { diceEls[a].classList.add('rolling'); }
             var cycleCount = 0, maxCycles = 8;
@@ -6702,7 +6847,7 @@
                 this.render();
                 SFX.roll();
                 var self = this;
-                var activeSkin = loadMetaData().selectedSkin || 'standard';
+                var activeSkin = diceSkinKey();
                 var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
                 var targetDie = document.querySelectorAll('.dice')[idx];
                 if (targetDie) {
@@ -6753,7 +6898,7 @@
             SFX.roll();
             var self = this;
             var diceEls = document.querySelectorAll('.dice:not(.destroyed):not(.disabled)');
-            var activeSkin = loadMetaData().selectedSkin || 'standard';
+            var activeSkin = diceSkinKey();
             var skinData = DICE_SKINS[activeSkin] || DICE_SKINS.standard;
             for (var a = 0; a < diceEls.length; a++) { diceEls[a].classList.add('rolling'); }
             var cycleCount = 0, maxCycles = 8;
@@ -6817,7 +6962,7 @@
             var g = game;
             function pl(p) {
                 return { name: String(p.name || '').slice(0, 24), ch: p.character, g: p.gender, hp: p.health, sp: p.sp, fp: p.fp,
-                         un: p.abilityUnlocked.slice(), pr: p.abilityProgress.slice(), ca: p.consecutiveAttacks, ai: !!p.isAI, ldr: p.lastDamageReceived };
+                         un: p.abilityUnlocked.slice(), pr: p.abilityProgress.slice(), ca: p.consecutiveAttacks, ai: !!p.isAI, ldr: p.lastDamageReceived, sk: dieSkinKey(p) };
             }
             var snap = { v: 1, state: g.state, p: [pl(g.player1), pl(g.player2)], msg: TV.msg, coin: TV.coin };
             if (g.state === GameState.Playing || g.state === GameState.GameOver) {
@@ -6832,6 +6977,12 @@
             }
             if (g.state === GameState.CharacterSelect) snap.sel = String((g.selectingForPlayer === 1 ? g.player1.name : g.player2.name) || '').slice(0, 24);
             snap.online = !!g.onlineMode;
+            if (g.multi && g.players && (g.state === GameState.Playing || g.state === GameState.GameOver)) {
+                snap.multi = true;
+                snap.p = g.players.map(function(p) { var o = pl(p); o.out = !!p.out; o.prot = !!p.hitSince; o.cursed = !!p.cursed; o.diff = p.isAI ? p.aiDiff : null; o.mx = 1; return o; });
+                snap.cur = g.mIdx; snap.round = g.mRound; snap.ghostTurn = !!g.mGhostTurn; snap.n4 = g.mStartCount >= 4;
+                if (g.state === GameState.GameOver && g.mWinner) { snap.win = g.mWinner.seat; snap.how = g.mWinHow; snap.rank = g.mRanking().map(function(p) { return p.seat; }); }
+            }
             var nowMs = Date.now();
             snap.au = { m: TV.musicTrack, s: TV.sfxLog.filter(function(e) { return nowMs - e.id < 4000; }) };
             if (g.state === GameState.OnlineWaiting && g.roomCode) snap.room = String(g.roomCode).slice(0, 8);
@@ -7123,7 +7274,7 @@
             } catch (e) { return ''; }
         }
 
-        var TV_SCREEN_NAMES = { MainMenu: 'Hauptmenü', DifficultySelect: 'Schwierigkeit wählen', GenderSelect: 'Figur wählen', Tutorial: 'Tutorial',
+        var TV_SCREEN_NAMES = { MainMenu: 'Hauptmenü', MultiSetup: '3–4 Spielende einrichten', DifficultySelect: 'Schwierigkeit wählen', GenderSelect: 'Figur wählen', Tutorial: 'Tutorial',
             Statistics: 'Chronik', Achievements: 'Erfolge', Shop: 'Shop', ProfileSelect: 'Profile', Accessibility: 'Barrierefreiheit', TvConnect: 'Fernseher-Einstellungen',
             OnlineLobby: 'Online-Lobby', OnlineWaiting: 'Online-Lobby', TrainingSelect: 'Training' };
 
@@ -7140,7 +7291,7 @@
                 var on = p.un && p.un[i];
                 var tag = (clickIdx === undefined) ? 'div' : 'button';
                 h += '<' + tag + ' class="tv-ab' + (on ? ' on' : '') + '"' + (tag === 'button' ? ' onclick="remoteAbilityInfo(' + clickIdx + ',' + i + ')"' : '') + '><span class="tv-ab-name">' + tvEsc(getGenderedText(abs[i].name, p.g)) + (on ? ' ⭐' : ' <span class="tv-ab-prog">' + (p.pr ? p.pr[i] : 0) + '/' + cost[i] + '</span>') + '</span>' +
-                    ((on || full) ? '<span class="tv-ab-desc">' + tvEsc(getGenderedText(abs[i].desc, p.g)) + '</span>' : '') + '</' + tag + '>';
+                    ((on || full) ? '<span class="tv-ab-desc">' + tvEsc(abilityDescText(p.ch, i, p.g, !!p.mx)) + '</span>' : '') + '</' + tag + '>';
             }
             return h;
         }
@@ -7171,8 +7322,8 @@
                 else if (d === 0) cls += ' empty';
                 else if (s.kept[i]) cls += ' kept';
                 if (s.anim && d > 0 && !s.kept[i]) cls += ' rolling';
-                var inner = d === -1 ? '💀' : d === 0 ? '?' : game.renderBattlePipDots(d);
-                h += '<div class="' + cls + '">' + inner + '</div>';
+                var cp = s.p[s.cur] || {}, sk = (cp.sk && DICE_SKINS[cp.sk]) ? cp.sk : 'standard', f = dieFace(d, sk);
+                h += '<div class="' + cls + f.cls + '" data-sk="' + sk + '"' + (f.style ? ' style="' + f.style + '"' : '') + '>' + f.html + '</div>';
             }
             return h;
         }
@@ -7189,11 +7340,26 @@
             return t + ' · ' + marked + ' markiert' + extra;
         }
 
+        function tvRollCycle() {
+            var els = document.querySelectorAll('.tv-die.rolling');
+            if (!els.length || TV._cycling) return;
+            TV._cycling = true; var n = 0;
+            var t = setInterval(function() {
+                n++;
+                for (var i = 0; i < els.length; i++) {
+                    if (!els[i].isConnected) continue;
+                    els[i].innerHTML = dieFace(1 + Math.floor(Math.random() * 6), els[i].getAttribute('data-sk') || 'standard').html;
+                }
+                if (n >= 8) { clearInterval(t); TV._cycling = false; }
+            }, 70);
+        }
         function tvRenderState(s) {
             var c = document.getElementById('gameContainer');
             if (!s || !s.p) return;
             var html = '';
-            if (s.state === 'Playing' || s.state === 'GameOver') {
+            if (s.multi && (s.state === 'Playing' || s.state === 'GameOver')) {
+                html = tvMultiBoard(s);
+            } else if (s.state === 'Playing' || s.state === 'GameOver') {
                 var cur = s.p[s.cur] || s.p[0];
                 html = '<div class="tv-board">' +
                     '<div class="tv-top"><span>Runde ' + (Math.floor((s.turn || 0) / 2) + 1) + (s.vsAI ? ' · KI ' + tvEsc(s.diff || '') : '') + (s.online ? ' · 📱 vs 📱' : '') + '</span>' +
@@ -7232,6 +7398,7 @@
             if (s.coin) html += '<div class="tv-overlay show"><div class="tv-overlay-box"><div class="tv-overlay-icon tv-coin">🪙</div><div class="tv-overlay-text">' + tvEsc(s.coin.name) + ' beginnt!</div></div></div>';
             else if (s.msg && s.state !== 'GameOver') html += '<div class="tv-overlay show"><div class="tv-overlay-box"><div class="tv-overlay-icon">' + tvEsc(s.msg.icon) + '</div><div class="tv-overlay-text">' + tvEsc(s.msg.text).replace(/\n/g, '<br>') + '</div></div></div>';
             c.innerHTML = html;
+            if (s.anim) tvRollCycle();
         }
 
         // ---------- Start ----------
@@ -7277,7 +7444,8 @@
         function remoteFocusables() {
             var ov = document.getElementById('scrollOverlay');
             var info = document.getElementById('remoteInfo');
-            var root = (info && info.classList.contains('show')) ? info : (ov && ov.classList.contains('show')) ? ov : document;
+            var tpk = document.getElementById('targetPicker');
+            var root = (info && info.classList.contains('show')) ? info : (ov && ov.classList.contains('show')) ? ov : (tpk && tpk.classList.contains('show')) ? tpk : document;
             var panel = document.querySelector('.a11y-panel.open, .a11y-panel.show');
             if (root === document && panel) root = panel;
             var list = root.querySelectorAll('button, [tabindex="0"], summary, input, select, a[href]');
@@ -7346,6 +7514,8 @@
             if (info && info.classList.contains('show')) { remoteInfoClose(); return; }
             var ov = document.getElementById('scrollOverlay');
             if (ov && ov.classList.contains('show')) { var b = ov.querySelector('.scroll-btn'); if (b) b.click(); return; }
+            var tpk = document.getElementById('targetPicker');
+            if (tpk && tpk.classList.contains('show')) { game.hideTargetPicker(); return; }
             var back = document.querySelector('.btn-back, .btn-back-meta');
             if (back && remoteVisible(back)) back.click();
         }
@@ -7428,12 +7598,12 @@
             setTimeout(remoteRestoreFocus, 20);
         }
         function remoteAbilityInfo(pIdx, i) {
-            var p = pIdx === 0 ? game.player1 : game.player2;
+            var p = (game.multi && game.players) ? game.players[pIdx] : (pIdx === 0 ? game.player1 : game.player2);
             var ab = (CHARACTER_ABILITIES[p.character] || [])[i]; if (!ab) return;
             var cost = abilityCostFor(p.character)[i];
             var state = p.abilityUnlocked[i] ? '<span style="color:#44ccaa;">✅ Freigeschaltet – wirkt dauerhaft</span>'
                 : 'Fortschritt: <b>' + p.abilityProgress[i] + ' / ' + cost + ' FP</b>' + (p.currentAbilityIndex === i ? ' (als Nächstes dran)' : '');
-            remoteInfo(tvEsc(getGenderedText(ab.name, p.gender)), '<p>' + tvEsc(getGenderedText(ab.desc, p.gender)) + '</p><p>' + state + '</p><p class="remote-info-small">Gehört zu: ' + tvEsc(p.name) + '</p>');
+            remoteInfo(tvEsc(getGenderedText(ab.name, p.gender)), '<p>' + tvEsc(abilityDescText(p.character, i, p.gender, game.multi)) + '</p><p>' + state + '</p><p class="remote-info-small">Gehört zu: ' + tvEsc(p.name) + '</p>');
         }
         function remoteRules() {
             remoteInfo('📋 So geht’s', '<p><b>1.</b> Würfeln &nbsp; <b>2.</b> Aktion wählen &nbsp; <b>3.</b> passende Würfel markieren &nbsp; <b>4.</b> bis zu 2× nachwürfeln &nbsp; <b>5.</b> Bestätigen</p>' +
@@ -7443,6 +7613,7 @@
 
         // ===== Kampfbrett für die Fernbedienung (16:9, ohne Scrollen, große Ziele) =====
         Game.prototype.renderRemoteBattle = function() {
+            if (this.multi && this.players) return this.renderRemoteMulti();
             var self = this, s = tvSnapshot(), cur = this.getCurrentPlayer();
             var aiTurn = cur.isAI, hasRolled = this.rollsRemaining < 3;
             function panel(p, idx) { return tvPlayerPanel(s.p[idx], idx, s, true); }
@@ -7465,8 +7636,8 @@
                 if (d === -1) cls += ' destroyed'; else if (d === 0) cls += ' empty'; else if (this.diceKept[i]) cls += ' kept';
                 if (this.diceAnimating && d > 0 && !this.diceKept[i]) cls += ' rolling';
                 if (canMark && d > 0 && !this.diceKept[i] && this.isDiceEligible(i)) cls += ' eligible';
-                var inner = d === -1 ? '💀' : d === 0 ? '?' : this.renderBattlePipDots(d);
-                dice += '<div class="rb-slot"><button class="' + cls + '"' + (canMark && d > 0 ? '' : ' disabled') + ' aria-label="Würfel ' + (i + 1) + ': ' + d + '" onclick="game.toggleDiceKeep(' + i + ')">' + inner + '</button>' +
+                var rf = dieFace(d, diceSkinKey()), inner = rf.html; cls += rf.cls;
+                dice += '<div class="rb-slot"><button class="' + cls + '"' + (rf.style ? ' style="' + rf.style + '"' : '') + (canMark && d > 0 ? '' : ' disabled') + ' aria-label="Würfel ' + (i + 1) + ': ' + d + '" onclick="game.toggleDiceKeep(' + i + ')">' + inner + '</button>' +
                     (showReroll && d > 0 && !this.diceKept[i] ? '<button class="rb-reroll" aria-label="Würfel ' + (i + 1) + ' neu werfen" onclick="game.rerollDie(' + i + ')">🔁</button>' : '') + '</div>';
             }
             var canRoll = !aiTurn && this.rollsRemaining > 0 && (this.rollsRemaining === 3 || this.actionSelected);
@@ -7503,6 +7674,547 @@
                 return origRBS.apply(this, arguments);
             };
         })();
+
+        // =====================================================================
+        // ===== 3–4 SPIELENDE (v2.11) =====
+        // Reihum spielen, Ziel frei wählen, Ausscheiden, Geister.
+        // Der Spielkern bleibt der für zwei: In jedem Zug ist player1 = wer am Zug ist
+        // und player2 = das gewählte Ziel. Regelpaket (per Simulation ausbalanciert):
+        //  - Schutzregel: Wer seit dem eigenen letzten Zug angegriffen wurde, ist bis dahin geschützt
+        //  - Zu viert: nicht zweimal hintereinander dieselbe Person angreifen
+        //  - Soldat*in: Kampfinstinkt +6, Kriegsmeister +4 SP, Kampfruhm +2 SP pro Angriff
+        //  - Quacksalber*in: Heilungs-Manager +1 SP
+        //  - Start-FP: zu dritt Platz 2+3 je +1, zu viert Platz 3+4 je +1
+        //  - Geister (wählbar): Ausgeschiedene verfluchen reihum (nächster Zug 1 Würfel weniger),
+        //    höchstens 1 Fluch je Person; zu viert kein Fluch mehr im Zweierduell
+        // =====================================================================
+        var MULTI_DESC = {
+            0: { 0: '+6 Angriffsschaden', 1: '+2 Schaden. ≥12 Schaden: +4 SP', 2: 'Wer dich angreift, bekommt 1 Würfelwert zurück' },
+            1: { 0: '+1 Würfel, wenn die Person vor dir Würfel ungenutzt ließ', 1: '3 Schaden pro Zug an dein gewähltes Ziel' },
+            2: { 2: 'Bei ⭐ Sammlung: dein gewähltes Ziel verliert 1 FP', 3: 'Zerstört 1 Würfel der Person nach dir' },
+            3: { 1: '1er heilen bei Angriff + 1 SP/Heilung', 2: '1 zufälliger Wurf der Person nach dir wird ungültig' }
+        };
+        function abilityDescText(ch, i, g, multi) {
+            if (multi && MULTI_DESC[ch] && MULTI_DESC[ch][i]) return MULTI_DESC[ch][i];
+            var ab = (CHARACTER_ABILITIES[ch] || [])[i];
+            return ab ? getGenderedText(ab.desc, g) : '';
+        }
+        var MULTI_RULES_HTML = '<ul class="m-rules">' +
+            '<li>Reihum würfeln. Beim Angriff wählst du, <b>wen</b> du triffst.</li>' +
+            '<li>🛡️ <b>Schutz:</b> Wer angegriffen wurde, ist bis zum eigenen nächsten Zug geschützt.</li>' +
+            '<li>↺ Zu viert: nicht zweimal hintereinander dieselbe Person angreifen.</li>' +
+            '<li>💀 Wer 0 HP hat, scheidet aus. Sieg: als Letzte*r übrig – oder 55 SP.</li>' +
+            '<li>👻 <b>Geister</b> (wenn an): Ausgeschiedene verfluchen reihum jemanden – dessen nächster Zug hat 1 Würfel weniger.</li>' +
+            '<li>⚖️ Ausgleich: Soldat*in +6 Kampfinstinkt, +4 SP Kriegsmeister, +2 SP je Angriff · Quacksalber*in Heilungs-Manager +1 SP · spätere Plätze starten mit +1 FP.</li></ul>';
+
+        Game.prototype.mCfg = function() {
+            if (!this._mCfg) {
+                var c = null; try { c = JSON.parse(localStorage.getItem('wuerfelspiel_multi') || 'null'); } catch (e) {}
+                if (!c || !c.seats || (c.n !== 3 && c.n !== 4)) c = { n: 4, seats: ['human', 'human', 'ai:Mittel', 'ai:Mittel'], ghosts: true };
+                while (c.seats.length < 4) c.seats.push('ai:Mittel');
+                c.seats[0] = 'human';
+                this._mCfg = c;
+            }
+            return this._mCfg;
+        };
+        Game.prototype.mSaveCfg = function() { try { localStorage.setItem('wuerfelspiel_multi', JSON.stringify(this._mCfg)); } catch (e) {} };
+        Game.prototype.showMultiSetup = function() {
+            this.multi = false; this.onlineMode = false; this.trainingMode = false; this.vsAI = false;
+            this.state = GameState.MultiSetup; this.render();
+        };
+        var SEAT_KINDS = ['human', 'ai:Leicht', 'ai:Mittel', 'ai:Schwer'];
+        function seatLabel(k) { return k === 'human' ? '👤 Mensch' : '🤖 KI ' + k.slice(3); }
+        Game.prototype.renderMultiSetup = function() {
+            var c = this.mCfg(), h = '<div class="meta-screen multi-setup"><button class="btn-back" onclick="game.showMainMenu()">← Zurück</button>' +
+                '<div class="meta-title">👥 3–4 Spielende</div>' +
+                '<div class="ms-row"><span class="ms-label">Wie viele?</span>' +
+                '<button class="ms-btn' + (c.n === 3 ? ' sel' : '') + '" onclick="game.msSet(\'n\',3)">3</button>' +
+                '<button class="ms-btn' + (c.n === 4 ? ' sel' : '') + '" onclick="game.msSet(\'n\',4)">4</button></div>';
+            for (var i = 0; i < c.n; i++) {
+                h += '<div class="ms-row"><span class="ms-label">Platz ' + (i + 1) + '</span>' +
+                    (i === 0 ? '<span class="ms-fixed">👤 Du (dieses Profil)</span>' :
+                    '<button class="ms-btn ms-seat" onclick="game.msSet(\'seat\',' + i + ')">' + seatLabel(c.seats[i]) + ' ▸</button>') + '</div>';
+            }
+            h += '<div class="ms-row"><span class="ms-label">👻 Geister</span><button class="ms-btn ms-seat" onclick="game.msSet(\'ghosts\')">' + (c.ghosts ? 'an ✓' : 'aus') + '</button></div>' +
+                '<div class="ms-hint">Die Reihenfolge wird ausgelost. Weiterreichen: ein Handy für alle' + (TV.connected ? ' – das Spielbrett ist auf dem Fernseher.' : '.') + '</div>' +
+                '<details class="ms-rules"><summary>📋 Regeln für 3–4</summary>' + MULTI_RULES_HTML + '</details>' +
+                '<button class="btn-main ms-start" onclick="game.msStart()">▶ Figuren wählen</button></div>';
+            this.container.innerHTML = h;
+        };
+        Game.prototype.msSet = function(what, v) {
+            var c = this.mCfg();
+            if (what === 'n') c.n = v;
+            else if (what === 'seat') c.seats[v] = SEAT_KINDS[(SEAT_KINDS.indexOf(c.seats[v]) + 1) % SEAT_KINDS.length];
+            else if (what === 'ghosts') c.ghosts = !c.ghosts;
+            this.mSaveCfg(); if (typeof SFX !== 'undefined') SFX.click(); this.render();
+        };
+        Game.prototype.msStart = function() {
+            var c = this.mCfg(), self = this;
+            this.multi = true; this.vsAI = false; this.onlineMode = false; this.trainingMode = false;
+            this.mGhosts = !!c.ghosts; this.mStartCount = c.n;
+            this.players = []; this.msHumans = [];
+            for (var i = 0; i < c.n; i++) {
+                var kind = c.seats[i], ai = kind !== 'human';
+                var p = new Player(ai ? 'KI ' + (i + 1) : 'Spieler*in ' + (i + 1), ai);
+                p.homeSeat = i;
+                if (ai) { p.aiDiff = kind.slice(3); p.character = Math.floor(Math.random() * 4); p.gender = Math.floor(Math.random() * 3); p.skin = 'standard'; }
+                else this.msHumans.push(i);
+                this.players.push(p);
+            }
+            this.msPos = 0; this.mSelectHuman();
+        };
+        Game.prototype.mSelectHuman = function() {
+            var idx = this.msHumans[this.msPos];
+            this.msIdx = idx; this.selectingForPlayer = idx + 1;
+            this.player1 = this.players[idx]; this.player2 = this.players[idx];
+            this.state = GameState.CharacterSelect; this.render();
+        };
+        (function() {
+            var oSel = Game.prototype.selectCharacter, oGen = Game.prototype.selectGender, oBack = Game.prototype.goBack;
+            Game.prototype.selectCharacter = function(idx) {
+                if (this.multi && !this.onlineMode && this.players && this.state === GameState.CharacterSelect) {
+                    this.players[this.msIdx].character = idx; this.state = GameState.GenderSelect; this.render(); return;
+                }
+                return oSel.apply(this, arguments);
+            };
+            Game.prototype.selectGender = function(idx) {
+                if (!(this.multi && !this.onlineMode && this.players && this.state === GameState.GenderSelect)) return oGen.apply(this, arguments);
+                var num = this.msIdx + 1, p = this.players[this.msIdx];
+                p.gender = idx;
+                p.name = (idx === 0 ? 'Spieler ' : idx === 1 ? 'Spielerin ' : 'Spieler*in ') + num;
+                var inp = document.getElementById('playerNameInput'), own = inp ? cleanPlayerName(inp.value) : '';
+                try { localStorage.setItem('wuerfelspiel_name_' + num, own); } catch (e) {}
+                if (own) p.name = own;
+                var pick = (this._skinPick || {})[num];
+                p.skin = DICE_SKINS[pick] ? pick : (num === 1 ? (loadMetaData().selectedSkin || 'standard') : 'standard');
+                if (num > 1) { try { localStorage.setItem('wuerfelspiel_skin_' + num, p.skin); } catch (e) {} }
+                this.msPos++;
+                if (this.msPos < this.msHumans.length) this.mSelectHuman(); else this.mStartBattle();
+            };
+            Game.prototype.goBack = function() {
+                if (this.multi && !this.onlineMode && this.players) {
+                    if (this.state === GameState.GenderSelect) { this.state = GameState.CharacterSelect; this.render(); return; }
+                    if (this.state === GameState.CharacterSelect) {
+                        if (this.msPos > 0) { this.msPos--; this.mSelectHuman(); } else this.showMultiSetup();
+                        return;
+                    }
+                }
+                return oBack.apply(this, arguments);
+            };
+            // Andere Spielarten schalten den Mehrspieler-Modus ab
+            ['showMainMenu', 'startGame2Player', 'startGameVsAI', 'startTraining', 'startTrainingVsPlayer', 'startTrainingVsAI', 'showOnlineLobby', 'startTwoPhones', 'joinTwoPhones', 'showTutorial', 'startBattle'].forEach(function(fn) {
+                var o = Game.prototype[fn]; if (typeof o !== 'function') return;
+                Game.prototype[fn] = function() { this.multi = false; this.mGhostTurn = false; return o.apply(this, arguments); };
+            });
+            var oPlayAgain = Game.prototype.playAgain;
+            Game.prototype.playAgain = function() { if (this.multi) return this.showMultiSetup(); return oPlayAgain.apply(this, arguments); };
+            var oTrack = Game.prototype.trackPlayerAction;
+            Game.prototype.trackPlayerAction = function() { if (this.multi) return; return oTrack.apply(this, arguments); };
+        })();
+
+        // ---------- Spielablauf ----------
+        Game.prototype.mAlive = function() { return this.players.filter(function(p) { return !p.out; }); };
+        Game.prototype.mNextAlive = function(p, dir) {
+            var n = this.players.length, i = p.seat;
+            for (var k = 0; k < n; k++) { i = (i + dir + n) % n; if (!this.players[i].out) return this.players[i]; }
+            return p;
+        };
+        // Wen darf "me" angreifen? all = alle Lebenden, ok = erlaubte Ziele
+        Game.prototype.mTargets = function(me) {
+            var all = this.players.filter(function(p) { return p !== me && !p.out; });
+            var ok = all.filter(function(p) { return !p.hitSince; });
+            if (!ok.length) ok = all.slice();
+            if (this.mStartCount >= 4 && me.lastTarget) { var o2 = ok.filter(function(p) { return p !== me.lastTarget; }); if (o2.length) ok = o2; }
+            return { all: all, ok: ok };
+        };
+        Game.prototype.mRanking = function() {
+            var w = this.mWinner, rest = this.mAlive().filter(function(p) { return p !== w; }).sort(function(a, b) { return (b.sp - a.sp) || (b.health - a.health); });
+            return (w ? [w] : []).concat(rest, this.mOutOrder.slice().reverse());
+        };
+        Game.prototype.mStartBattle = function() {
+            var n = this.players.length, self = this;
+            this.players.forEach(function(p) { p.reset(); p.out = false; p.hitSince = false; p.lastTarget = null; p.lastAttacker = null; p.killedBy = null; p.cursed = 0; });
+            var start = Math.floor(Math.random() * n);
+            this.players = this.players.slice(start).concat(this.players.slice(0, start));
+            this.players.forEach(function(p, i) { p.seat = i; });
+            var bonus = n === 3 ? [0, 1, 1] : [0, 0, 1, 1];
+            this.players.forEach(function(p, i) { if (bonus[i]) { p.fp += bonus[i]; p.addAbilityPoints(bonus[i]); } });
+            this.mIdx = 0; this.mRound = 1; this.mOutOrder = []; this.mWinner = null; this.mWinHow = null; this.mGhostTurn = false;
+            this.turnCount = 0; this.statsSaved = false; this.healedThisGame = false; this.highestDamageThisGame = 0; this.totalDamageThisGame = 0;
+            this.attacksThisGame = 0; this.healsThisGame = 0; this.abilityCollectsThisGame = 0;
+            this.state = GameState.Playing;
+            Music.play('battle');
+            this.mBeginTurn(true);
+            var order = this.players.map(function(p) { return p.name; }).join(' → ');
+            showCoinFlip(this.players[0].name, function() {
+                showScroll('🎲 Reihenfolge: ' + order + (n === 3 ? '\nPlatz 2 und 3 starten mit +1 FP.' : '\nPlatz 3 und 4 starten mit +1 FP.'), '👥');
+                afterScroll(function() { self.mMaybeAI(); });
+            });
+        };
+        Game.prototype.mBeginTurn = function(silent) {
+            var cur = this.players[this.mIdx];
+            cur.hitSince = false;                 // Schutz endet, wenn man selbst dran ist
+            this.mGhostTurn = false;
+            this.player1 = cur; this.player2 = this.mNextAlive(cur, -1); this.currentPlayerIndex = 0;
+            this.rollsRemaining = 3; this.actionSelected = null; this.rerollUsed = false; this.restartUsed = false;
+            this.copiedAbility = null; this.copyAbilityPending = false; this._targetChosen = false;
+            var curseMsg = '';
+            if (cur.cursed) { cur.bonusDice = (cur.bonusDice || 0) - 1; cur.cursed = 0; curseMsg = '🔮 ' + cur.name + ' ist verflucht: 1 Würfel weniger in diesem Zug!'; }
+            this.applyPreDiceEffects(); this.initDice(); this.applyPostDiceEffects();   // Zerstörer/Zwang der Person davor
+            if (curseMsg) showScroll(curseMsg, '👻');
+            var t = this.mTargets(cur).ok;
+            this.player2 = cur.isAI ? this.mAiTarget(cur) : (t[0] || this.player2);
+            if (cur.isAI) this.aiDifficulty = cur.aiDiff || Difficulty.Mittel;
+            this.render();
+            if (!silent) this.mMaybeAI();
+        };
+        Game.prototype.mMaybeAI = function() {
+            var self = this, cur = this.players[this.mIdx];
+            if (this.state !== GameState.Playing || !cur.isAI || this.mGhostTurn) return;
+            afterScroll(function() { setTimeout(function() { if (self.multi && self.state === GameState.Playing && self.player1 === cur && !self.mGhostTurn) self.performAITurn(); }, 900); });
+        };
+        // KI: Wen angreifen? Erst erledigen, was geht, dann den/die Führende*n bremsen, sonst die Schwächsten
+        Game.prototype.mAiTarget = function(me) {
+            var ok = this.mTargets(me).ok;
+            if (ok.length <= 1) return ok[0] || this.mNextAlive(me, 1);
+            if (me.aiDiff === 'Leicht' && Math.random() < 0.5) return ok[Math.floor(Math.random() * ok.length)];
+            var shuffled = ok.slice().sort(function() { return Math.random() - 0.5; });
+            var weakest = shuffled.reduce(function(a, b) { return b.health < a.health ? b : a; });
+            if (weakest.health <= 18) return weakest;
+            var lead = shuffled.reduce(function(a, b) { return b.sp > a.sp ? b : a; });
+            if (lead.sp >= ((BALANCE.multiAI[me.aiDiff] || {}).leadAt || 37)) return lead;
+            return weakest;
+        };
+        (function() {
+            var oCWC = Game.prototype.checkWinCondition;
+            Game.prototype.checkWinCondition = function() {
+                if (!this.multi) return oCWC.apply(this, arguments);
+                var cur = this.player1, self = this, msgs = [];
+                this.players.forEach(function(p) {
+                    if (!p.out && p.health <= 0) {
+                        p.out = true; p.outRound = self.mRound; p.killedBy = (p !== cur) ? cur : null; p.cursed = 0;
+                        self.mOutOrder.push(p);
+                        msgs.push('💀 ' + p.name + ' scheidet aus!' + (self.mGhosts ? '\n👻 Als Geist verflucht ' + p.name + ' ab jetzt reihum jemanden.' : ''));
+                    }
+                });
+                var alive = this.mAlive(), win = null, how = null;
+                if (!cur.out && cur.sp >= 55) { win = cur; how = 'sp'; }
+                else for (var i = 0; i < alive.length; i++) if (alive[i].sp >= 55) { win = alive[i]; how = 'sp'; break; }
+                if (!win && alive.length <= 1) { win = alive[0] || cur; how = 'elim'; }
+                if (win) {
+                    this.mWinner = win; this.mWinHow = how; this.state = GameState.GameOver;
+                    Music.stop();
+                    var humans = this.players.some(function(p) { return !p.isAI; });
+                    if (win.isAI && humans) SFX.defeat(); else SFX.victory();
+                    showScroll(how === 'sp' ? '🌟 Transzendenz-Sieg! ' + win.name + ' erreicht 55 SP!' : '🏆 ' + win.name + ' ist als Letzte*r übrig!', '🏆');
+                    this.render();
+                    return true;
+                }
+                if (msgs.length) showScroll(msgs.join('\n'), '💀');
+                return false;
+            };
+            var oEnd = Game.prototype.endTurn;
+            Game.prototype.endTurn = function() {
+                if (this.multi) {
+                    if (this.player1.out) { if (this.checkWinCondition()) return; this._endTurnContinue(); return; }
+                    if (this.player2 && (this.player2.out || this.player2 === this.player1)) { var t = this.mTargets(this.player1).ok; if (t.length) this.player2 = t[0]; }
+                }
+                return oEnd.apply(this, arguments);
+            };
+            var oCont = Game.prototype._endTurnContinue;
+            Game.prototype._endTurnContinue = function() {
+                if (!this.multi) return oCont.apply(this, arguments);
+                if (this.state !== GameState.Playing) return;
+                var cur = this.player1, nxt = this.mNextAlive(cur, 1);
+                if (nxt !== cur && nxt.character === CharacterType.Rebell && nxt.hasAbility(0)) {
+                    var usage = this._lastDiceUsage || { total: this.getActiveDiceCount(), used: 0 };
+                    nxt.bonusDice = (usage.total > usage.used) ? 1 : 0;
+                }
+                this._lastDiceUsage = null;
+                cur.lastDamageReceived = 0;
+                this.turnCount++;
+                this.mAdvance(cur.seat);
+            };
+            var oExec = Game.prototype.executeAction;
+            Game.prototype.executeAction = function() {
+                if (this.multi && !this.onlineMode && this.actionSelected && !this._targetChosen && !this.player1.isAI && this.mNeedsTarget()) {
+                    if (!(this.getMarkedDice().length === 0 && this.actionSelected !== 'heal')) {
+                        var t = this.mTargets(this.player1);
+                        if (t.ok.length === 1) { this.player2 = t.ok[0]; this._targetChosen = true; }
+                        else { this.showTargetPicker(); return; }
+                    }
+                }
+                return oExec.apply(this, arguments);
+            };
+        })();
+        // KI bei 3–4: mehr SP-Weg, Führende früher bremsen (Werte per Simulation eingestellt)
+        BALANCE.multiAI = {
+            Leicht: { spMin: 99, pSp: 0, raceAt: 99, leadAt: 45 },
+            Mittel: { spMin: 3, pSp: 0.5, raceAt: 40, leadAt: 37 },
+            Schwer: { spMin: 3, pSp: 0.7, raceAt: 35, leadAt: 32 }
+        };
+        Game.prototype.mAiAdjust = function(strategy, an, sp, ai, opp, kampf) {
+            var c = BALANCE.multiAI[ai.aiDiff] || BALANCE.multiAI.Mittel;
+            if (an && (an.bestDmg + (kampf || 0)) >= opp.health && an.bestCount >= 2) return 'attack';
+            if (sp && ai.sp >= c.raceAt && sp.sp >= 3) return 'ability';
+            if (strategy === 'attack' && sp && sp.sp >= c.spMin && Math.random() < c.pSp) return 'ability';
+            return strategy;
+        };
+        Game.prototype.mNeedsTarget = function() {
+            var me = this.player1, a = this.actionSelected;
+            if (a === 'attack') return true;
+            if (this.playerHasEffect(me, CharacterType.Rebell, 1)) return true;                         // Kriegsstratege trifft das Ziel
+            if (a === 'ability' && this.playerHasEffect(me, CharacterType.Taschendieb, 2)) return true;  // Ressourcen-Raub
+            return false;
+        };
+        Game.prototype.mAdvance = function(from) {
+            var n = this.players.length, s = from;
+            for (var k = 0; k < n; k++) {
+                s = (s + 1) % n;
+                if (s === 0) this.mRound++;
+                var p = this.players[s];
+                if (!p.out) { this.mIdx = s; this.mBeginTurn(); return; }
+                if (this.mGhosts && this.mGhostCanAct()) { this.mIdx = s; this.mBeginGhost(); return; }
+            }
+        };
+        Game.prototype.mGhostCanAct = function() {
+            var alive = this.mAlive();
+            if (alive.length < 2) return false;
+            if (this.mStartCount >= 4 && alive.length < 3) return false;   // zu viert: im Duell keine Flüche
+            return alive.some(function(p) { return !p.cursed; });
+        };
+        Game.prototype.mBeginGhost = function() {
+            var g = this.players[this.mIdx], self = this;
+            this.mGhostTurn = true; this.player1 = g; this.actionSelected = null;
+            this.render();
+            if (g.isAI) {
+                afterScroll(function() { setTimeout(function() {
+                    if (!self.multi || !self.mGhostTurn || self.player1 !== g) return;
+                    var opts = self.mAlive().filter(function(p) { return !p.cursed; });
+                    var t = null;
+                    if (g.killedBy && !g.killedBy.out && !g.killedBy.cursed && Math.random() < 0.6) t = g.killedBy;
+                    if (!t) { var lead = opts.reduce(function(a, b) { return b.sp > a.sp ? b : a; }); t = lead.sp >= 30 ? lead : opts[Math.floor(Math.random() * opts.length)]; }
+                    self.mGhostCurse(t.seat);
+                }, 1100); });
+            }
+        };
+        Game.prototype.mGhostCurse = function(seat) {
+            if (!this.mGhostTurn) return;
+            var g = this.players[this.mIdx], self = this;
+            this.mGhostTurn = false;
+            if (seat === null || seat === undefined) { showScroll('👻 ' + g.name + ' lässt alle in Ruhe.', '👻'); }
+            else {
+                var t = this.players[seat];
+                if (!t || t.out || t.cursed) { this.mGhostTurn = true; return; }
+                t.cursed = 1;
+                showScroll('👻 Geist ' + g.name + ' verflucht ' + t.name + '!\nNächster Zug: 1 Würfel weniger.', '👻');
+            }
+            this.render();
+            afterScroll(function() { if (self.multi && self.state === GameState.Playing) self.mAdvance(g.seat); });
+        };
+        Game.prototype.mSurrender = function() {
+            var cur = this.player1, self = this;
+            cur.health = 0; this.actionSelected = null;
+            if (!this.checkWinCondition()) afterScroll(function() { self.endTurn(); });
+        };
+
+        // ---------- Zielwahl ----------
+        Game.prototype.showTargetPicker = function() {
+            var me = this.player1, t = this.mTargets(me), a = this.actionSelected, self = this;
+            var title = a === 'attack' ? '⚔ Wen greifst du an?' : (a === 'ability' && this.playerHasEffect(me, CharacterType.Taschendieb, 2)) ? '💰 Wem raubst du 1 FP?' : '👑 Wen trifft dein Kriegsstratege?';
+            var h = '<div class="tp-box"><div class="tp-title">' + title + '</div><div class="tp-list">';
+            t.all.forEach(function(p) {
+                var ok = t.ok.indexOf(p) >= 0;
+                var why = ok ? '' : (p.hitSince ? '🛡️ geschützt' : '↺ eben angegriffen');
+                h += '<button class="tp-btn"' + (ok ? '' : ' disabled') + ' onclick="game.pickTarget(' + p.seat + ')">' +
+                    '<span class="tp-name">' + tvEsc(p.name) + (p.isAI ? ' 🤖' : '') + '</span>' +
+                    '<span class="tp-stats">❤️ ' + p.health + ' · 🌟 ' + p.sp + (p.cursed ? ' · 🔮' : '') + '</span>' +
+                    (why ? '<span class="tp-why">' + why + '</span>' : '') + '</button>';
+            });
+            h += '</div><button class="tp-cancel" onclick="game.hideTargetPicker()">Abbrechen</button></div>';
+            var el = document.getElementById('targetPicker');
+            if (!el) { el = document.createElement('div'); el.id = 'targetPicker'; el.className = 'target-picker'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
+            el.innerHTML = h; el.classList.add('show');
+            setTimeout(function() { var b = el.querySelector('.tp-btn:not([disabled])'); if (b && REMOTE.on) remoteFocus(b); }, 20);
+        };
+        Game.prototype.hideTargetPicker = function() {
+            var el = document.getElementById('targetPicker'); if (el) el.classList.remove('show');
+            if (REMOTE.on) setTimeout(remoteRestoreFocus, 20);
+        };
+        Game.prototype.pickTarget = function(seat) {
+            var p = this.players && this.players[seat];
+            if (!p || p.out || p === this.player1) return;
+            this.hideTargetPicker();
+            this.player2 = p; this._targetChosen = true;
+            this.executeAction();
+        };
+
+        // ---------- Ansicht am Handy ----------
+        Game.prototype.renderMultiOpponents = function() {
+            var me = this.player1, self = this, h = '<div class="m-opps">', abil = '';
+            this.players.forEach(function(p) {
+                if (p === me) return;
+                var st = [], un = p.abilityUnlocked.filter(Boolean).length;
+                if (p.out) st.push('👻 Geist');
+                else { if (p.hitSince) st.push('🛡️ geschützt'); if (self.mStartCount >= 4 && me.lastTarget === p) st.push('↺'); if (p.cursed) st.push('🔮'); }
+                h += '<div class="m-opp' + (p.out ? ' out' : '') + '">' +
+                    '<div class="m-opp-name">' + tvEsc(p.name) + (p.isAI ? ' 🤖' : '') + '</div>' +
+                    '<div class="m-opp-char">' + tvEsc(p.getCharacterName()) + ' · ⭐' + un + '/4</div>' +
+                    (p.out ? '' : '<div class="m-opp-stat">❤️ ' + p.health + '</div><div class="m-bar"><div class="m-bar-fill hp" style="width:' + Math.max(0, Math.min(100, p.health)) + '%"></div></div>' +
+                        '<div class="m-opp-stat">🌟 ' + p.sp + '/55</div><div class="m-bar"><div class="m-bar-fill sp" style="width:' + Math.min(100, Math.round(p.sp / 55 * 100)) + '%"></div></div>') +
+                    (st.length ? '<div class="m-opp-st">' + st.join(' ') + '</div>' : '') + '</div>';
+                if (!p.out) abil += '<div><b>' + tvEsc(p.name) + ':</b> ' + self.getOpponentAbilitySummary(p) + '</div>';
+            });
+            return h + '</div><details class="opp-abilities m-opp-abilities"><summary>Fähigkeiten der anderen</summary><div class="opp-abilities-list">' + abil + '</div></details>';
+        };
+        Game.prototype.renderGhostTurn = function() {
+            var g = this.player1, opts = this.mAlive();
+            var h = '<div class="battle-screen">' + (TV.connected ? '<div class="tv-linked-hint">📺 Spielbrett auf dem Fernseher</div>' : '') +
+                '<div class="battle-header"><div class="current-player">👻 Geist: ' + tvEsc(g.name) + '</div><div class="rolls-left">Runde ' + this.mRound + '</div></div>' +
+                '<div class="players-area">' + this.renderMultiOpponents() + '</div><div class="ghost-box">';
+            if (g.isAI) h += '👻 <b>' + tvEsc(g.name) + '</b> spukt und überlegt, wen er*sie verflucht…</div>';
+            else {
+                h += '👻 <b>' + tvEsc(g.name) + '</b>, du bist ausgeschieden und spukst als Geist.<br>Wen verfluchst du? Diese Person hat im nächsten Zug <b>1 Würfel weniger</b>.</div><div class="ghost-list">';
+                opts.forEach(function(p) {
+                    h += '<button class="tp-btn"' + (p.cursed ? ' disabled' : '') + ' onclick="game.mGhostCurse(' + p.seat + ')"><span class="tp-name">🔮 ' + tvEsc(p.name) + '</span><span class="tp-stats">❤️ ' + p.health + ' · 🌟 ' + p.sp + '</span>' + (p.cursed ? '<span class="tp-why">schon verflucht</span>' : '') + '</button>';
+                });
+                h += '<button class="tp-cancel" onclick="game.mGhostCurse(null)">Niemanden verfluchen</button></div>';
+            }
+            this.container.innerHTML = h + '</div>';
+        };
+        Game.prototype.renderMultiGameOver = function() {
+            var w = this.mWinner, rank = this.mRanking();
+            var h = '<div class="m-over"><div class="m-over-title">' + (this.mWinHow === 'sp' ? '🌟 Transzendenz-Sieg! 🌟' : '🏆 Sieg! 🏆') + '</div>' +
+                '<div class="m-over-win">' + tvEsc(w.name) + ' (' + tvEsc(w.getCharacterName()) + ') gewinnt!</div><ol class="m-rank">';
+            rank.forEach(function(p, i) {
+                h += '<li class="' + (i === 0 ? 'first' : '') + '">' + (i === 0 ? '🏆 ' : p.out ? '💀 ' : '') + tvEsc(p.name) + (p.isAI ? ' 🤖' : '') + ' <span>' + tvEsc(p.getCharacterName()) + ' · ❤️ ' + Math.max(0, p.health) + ' · 🌟 ' + p.sp + '</span></li>';
+            });
+            h += '</ol><div class="m-over-note">Partien mit 3–4 Spielenden zählen nicht für Chronik und Münzen.</div>' +
+                '<div class="button-group"><button class="btn-main" onclick="game.showMainMenu()">🏠 Hauptmenü</button><button class="btn-main" onclick="game.showMultiSetup()">🎮 Neue Partie</button></div></div>';
+            this.container.innerHTML = h;
+            if (!w.isAI) { var vk = loadMetaData().selectedVictory || 'standard'; if (vk !== 'standard' && typeof this.playVictoryAnim === 'function') this.playVictoryAnim(vk); }
+        };
+        (function() {
+            var oRBS = Game.prototype.renderBattleScreen, oGO = Game.prototype.renderGameOver, oRender = Game.prototype.render;
+            Game.prototype.renderBattleScreen = function() {
+                if (this.multi && this.mGhostTurn && !REMOTE.on) return this.renderGhostTurn();
+                return oRBS.apply(this, arguments);
+            };
+            Game.prototype.renderGameOver = function() { if (this.multi && this.mWinner) return this.renderMultiGameOver(); return oGO.apply(this, arguments); };
+            Game.prototype.render = function() {
+                if (this.state === GameState.MultiSetup) {
+                    this.container.innerHTML = ''; this.container.className = '';
+                    this.renderMultiSetup();
+                    if (typeof tvSendState === 'function') tvSendState();
+                    if (REMOTE.on) setTimeout(remoteRestoreFocus, 20);
+                    return;
+                }
+                return oRender.apply(this, arguments);
+            };
+        })();
+
+        // ---------- Fernseher & Fernbedienung ----------
+        function tvMultiPanel(p, idx, s, clickable) {
+            var active = s.state === 'Playing' && s.cur === idx;
+            var st = [];
+            if (p.out) st.push('👻 Geist'); else { if (p.prot) st.push('🛡️ geschützt'); if (p.cursed) st.push('🔮 verflucht'); }
+            var ex = Math.max(0, (p.ca || 0) - 2);
+            return '<div class="tv-player tv-mp' + (active ? ' active' : '') + (p.out ? ' out' : '') + '">' +
+                (active ? '<div class="tv-turn-badge">' + (s.ghostTurn ? '👻 SPUKT' : 'AM ZUG') + '</div>' : '') +
+                '<div class="tv-mp-head"><div class="tv-avatar">' + (CHAR_SVGS[TV_IMG[p.ch]] || '') + '</div><div>' +
+                '<div class="tv-pname">' + tvEsc(p.name) + (p.ai ? ' 🤖' : '') + '</div><div class="tv-pchar">' + tvEsc(tvCharName(p.ch, p.g)) + (p.diff ? ' · ' + tvEsc(p.diff) : '') + '</div></div></div>' +
+                (p.out ? '' :
+                    '<div class="tv-bar-label"><span>❤️ HP</span><b>' + p.hp + '</b></div>' +
+                    '<div class="tv-bar"><div class="tv-bar-fill hp" style="width:' + Math.max(0, Math.min(100, p.hp)) + '%"></div></div>' +
+                    '<div class="tv-bar-label"><span>🌟 SP</span><b>' + p.sp + ' / 55</b></div>' +
+                    '<div class="tv-bar"><div class="tv-bar-fill sp" style="width:' + Math.min(100, p.sp / 55 * 100) + '%"></div></div>' +
+                    (ex > 0 ? '<div class="tv-exh">⚡ −' + ex + ' Würfel</div>' : '')) +
+                (st.length ? '<div class="tv-mp-st">' + st.join(' · ') + '</div>' : '') +
+                (p.out ? '' : '<div class="tv-abs tv-mp-abs">' + tvAbilities(p, false, clickable ? idx : undefined) + '</div>') + '</div>';
+        }
+        function tvMultiCols(s, center, clickable) {
+            var n = s.p.length, half = Math.ceil(n / 2), l = '', r = '';
+            for (var i = 0; i < n; i++) { var h = tvMultiPanel(s.p[i], i, s, clickable); if (i < half) l += h; else r += h; }
+            return '<div class="tv-main tv-main-multi"><div class="tv-col">' + l + '</div>' + center + '<div class="tv-col">' + r + '</div></div>';
+        }
+        function tvMultiBoard(s) {
+            var cur = s.p[s.cur] || s.p[0];
+            var center = s.ghostTurn
+                ? '<div class="tv-center"><div class="tv-action">👻 Geist ' + tvEsc(cur.name) + ' wählt, wen er*sie verflucht…</div><div class="tv-hint">Wer verflucht ist, hat im nächsten Zug 1 Würfel weniger.</div></div>'
+                : '<div class="tv-center"><div class="tv-action">' + tvActionText(s) + '</div><div class="tv-dice">' + tvDice(s) + '</div><div class="tv-hint">📱 ' + tvEsc(cur.name) + ' ist dran</div></div>';
+            var html = '<div class="tv-board">' +
+                '<div class="tv-top"><span>Runde ' + (s.round || 1) + ' · ' + s.p.length + ' Spielende</span>' +
+                '<span class="tv-top-turn">' + (s.ghostTurn ? '👻 Geist: ' : 'Am Zug: ') + '<b>' + tvEsc(cur.name) + '</b></span>' +
+                '<span>Würfe übrig: <b>' + (s.ghostTurn ? '–' : s.rr) + '</b></span></div>' + tvMultiCols(s, center, false) + '</div>';
+            if (s.state === 'GameOver' && s.win !== undefined) {
+                var w = s.p[s.win], list = (s.rank || []).map(function(i, k) { return (k + 1) + '. ' + tvEsc(s.p[i].name); }).join(' · ');
+                html += '<div class="tv-overlay show"><div class="tv-overlay-box win"><div class="tv-overlay-icon">' + (s.how === 'sp' ? '🌟' : '🏆') + '</div>' +
+                    '<div class="tv-overlay-text">' + tvEsc(w.name) + ' gewinnt!<br><small>' + (s.how === 'sp' ? 'Transzendenz-Sieg mit 55 SP' : 'Als Letzte*r übrig') + '</small><br><small>' + list + '</small></div></div></div>';
+            }
+            return html;
+        }
+        Game.prototype.renderRemoteMulti = function() {
+            var self = this, s = tvSnapshot(), cur = this.player1;
+            var center;
+            if (this.mGhostTurn) {
+                center = '<div class="tv-center rb-center"><div class="tv-action">👻 Geist ' + tvEsc(cur.name) + (cur.isAI ? ' überlegt…' : ': Wen verfluchst du?') + '</div>';
+                if (!cur.isAI) {
+                    center += '<div class="rb-acts">';
+                    this.mAlive().forEach(function(p) { center += '<button class="rb-act"' + (p.cursed ? ' disabled' : '') + ' onclick="game.mGhostCurse(' + p.seat + ')">🔮 ' + tvEsc(p.name) + '</button>'; });
+                    center += '<button class="rb-act" onclick="game.mGhostCurse(null)">Niemand</button></div><div class="tv-hint">Verflucht = nächster Zug 1 Würfel weniger</div>';
+                }
+                center += '</div>';
+            } else {
+                var aiTurn = cur.isAI, hasRolled = this.rollsRemaining < 3;
+                var acts = [['attack', '⚔ Angriff'], ['heal', '💚 Heilen'], ['ability', '⭐ Sammeln']];
+                if (this.playerHasEffect(cur, CharacterType.Rebell, 2) && cur.lastDamageReceived > 0) acts.push(['block', '🛡️ Blocken (' + cur.lastDamageReceived + ')']);
+                var actHtml = '';
+                if (!aiTurn && hasRolled) {
+                    actHtml = '<div class="rb-acts">';
+                    acts.forEach(function(a) {
+                        var cls = self.actionSelected === a[0] ? ' active' : (self.actionSelected ? ' locked' : '');
+                        actHtml += '<button class="rb-act' + cls + '"' + (self.actionSelected && self.actionSelected !== a[0] ? ' disabled' : '') + ' onclick="game.selectAction(\'' + a[0] + '\')">' + a[1] + '</button>';
+                    });
+                    actHtml += '</div>';
+                }
+                var canMark = !aiTurn && hasRolled && !!this.actionSelected && !this.diceAnimating;
+                var showReroll = !aiTurn && hasRolled && this.playerHasEffect(cur, CharacterType.Quacksalber, 0) && !this.rerollUsed;
+                var dice = '';
+                for (var i = 0; i < this.currentDice.length; i++) {
+                    var d = this.currentDice[i], cls = 'tv-die rb-die';
+                    if (d === -1) cls += ' destroyed'; else if (d === 0) cls += ' empty'; else if (this.diceKept[i]) cls += ' kept';
+                    if (this.diceAnimating && d > 0 && !this.diceKept[i]) cls += ' rolling';
+                    if (canMark && d > 0 && !this.diceKept[i] && this.isDiceEligible(i)) cls += ' eligible';
+                    var rf = dieFace(d, diceSkinKey()); cls += rf.cls;
+                    dice += '<div class="rb-slot"><button class="' + cls + '"' + (rf.style ? ' style="' + rf.style + '"' : '') + (canMark && d > 0 ? '' : ' disabled') + ' aria-label="Würfel ' + (i + 1) + ': ' + d + '" onclick="game.toggleDiceKeep(' + i + ')">' + rf.html + '</button>' +
+                        (showReroll && d > 0 && !this.diceKept[i] ? '<button class="rb-reroll" aria-label="Würfel ' + (i + 1) + ' neu werfen" onclick="game.rerollDie(' + i + ')">🔁</button>' : '') + '</div>';
+                }
+                var canRoll = !aiTurn && this.rollsRemaining > 0 && (this.rollsRemaining === 3 || this.actionSelected);
+                var ctrl = '';
+                if (!aiTurn) {
+                    ctrl = '<div class="rb-ctrl">';
+                    if (this.rollsRemaining > 0) ctrl += '<button class="rb-btn roll"' + (canRoll ? '' : ' disabled') + ' onclick="game.rollDice()">🎲 Würfeln (' + this.rollsRemaining + ')</button>';
+                    if (hasRolled && this.actionSelected) ctrl += '<button class="rb-btn exec" onclick="game.executeAction()">✅ Bestätigen</button>';
+                    if (this.playerHasEffect(cur, CharacterType.Quacksalber, 3) && !this.restartUsed && hasRolled) ctrl += '<button class="rb-btn" onclick="game.useRestart()">♻️ Neustart</button>';
+                    ctrl += '</div>';
+                }
+                var hint = aiTurn ? '🤖 ' + tvEsc(cur.name) + ' ist am Zug…' : (!hasRolled ? '' : !this.actionSelected ? 'Wähle eine Aktion' : '');
+                center = '<div class="tv-center rb-center"><div class="tv-action">' + tvActionText(s) + '</div>' + actHtml +
+                    '<div class="tv-dice rb-dice">' + dice + '</div>' + (hint ? '<div class="tv-hint">' + hint + '</div>' : '') + ctrl + '</div>';
+            }
+            this.container.innerHTML = '<div class="tv-board rb-board">' +
+                '<div class="tv-top"><span>Runde ' + this.mRound + ' · ' + this.players.length + ' Spielende</span>' +
+                '<span class="tv-top-turn">' + (this.mGhostTurn ? '👻 Geist: ' : 'Am Zug: ') + '<b>' + tvEsc(cur.name) + '</b></span>' +
+                '<span>Würfe übrig: <b>' + (this.mGhostTurn ? '–' : this.rollsRemaining) + '</b></span></div>' +
+                tvMultiCols(s, center, true) +
+                '<div class="rb-bar">' +
+                '<button class="rb-small" onclick="remoteInfo(\'📋 Regeln für 3–4\', MULTI_RULES_HTML)">📋 Regeln</button>' +
+                '<button class="rb-small" onclick="SFX.toggleMusic(); game.render();">' + (SFX.musicMuted ? '🎵 Musik: aus' : '🎵 Musik: an') + '</button>' +
+                '<button class="rb-small" onclick="SFX.toggle(); game.render();">' + (SFX.muted ? '🔇 Ton: aus' : '🔊 Ton: an') + '</button>' +
+                '<button class="rb-small" onclick="tvToggleFullscreen()">⛶ Vollbild</button>' +
+                (this.mGhostTurn ? '' : '<button class="rb-small" onclick="game.surrender()">🏳️ Aufgeben</button>') +
+                '<button class="rb-small" onclick="game.confirmQuit()">🏠 Menü</button></div></div>';
+        };
 
         var game = new Game();
         if (TV.isDisplay) {

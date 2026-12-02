@@ -623,6 +623,22 @@ Wuerfelspiel_dice/
 
 ## Changelog
 
+### v2.11 — 3–4 Spielende
+- Neuer Menüpunkt **„👥 3–4 Spielende“**: Plätze als Mensch oder KI (Leicht/Mittel/Schwer), Geister an/aus. Spielbar am Handy (weiterreichen), mit Fernseher und nur mit der Fernbedienung.
+- **Zielwahl** beim Angriff (auch für Kriegsstratege und Ressourcen-Raub); gesperrte Ziele werden mit Grund angezeigt.
+- **Regelpaket** (per Simulation mit ~400.000 Partien ausbalanciert): Schutzregel, zu viert kein Doppelziel, Soldat*in Kampfinstinkt +6 / Kriegsmeister +4 SP / +2 SP je Angriff, Quacksalber*in Heilungs-Manager +1 SP, Start-FP für spätere Plätze.
+- **Geister:** Ausgeschiedene verfluchen reihum jemanden (nächster Zug 1 Würfel weniger); höchstens 1 Fluch je Person, zu viert nicht im Zweierduell.
+- **KI** für mehrere Gegner: wählt Ziele (erledigen → Führende bremsen → Schwächste), nutzt den SP-Weg. Siegquote eines Menschen gegen 3 KI: Leicht ≈ 52 %, Mittel ≈ 33 %, Schwer ≈ 19 % (fair: 25 %).
+- Fernseher: Spielbrett mit 3–4 Feldern, Status (🛡️ geschützt, 🔮 verflucht, 👻 Geist), Rangliste am Ende.
+- Simulation: `simulation/multi.js` (Regel-Nachbau), `simulation/multi_real.js` (prüft den echten Spielcode), `simulation/play.js` (Partie von Hand).
+- Mehrspieler-Partien zählen noch nicht für Chronik und Münzen. Online/mehrere Handys: weiterhin nur zu zweit.
+
+### v2.10 — Eigenes Würfel-Design für jede*n Spielende*n
+- Jede*r Spielende hat ein eigenes Würfel-Design. Es erscheint am Handy **und** am Fernseher, sobald diese Person am Zug ist.
+- Ein Handy für zwei: Beim Namen wählt jede*r ein Design (Spieler*in 1 aus dem eigenen Profil, Spieler*in 2 aus allem, was auf dem Gerät gekauft wurde; wird gemerkt).
+- Zwei Handys/online: Jedes Handy bringt das Design aus dem eigenen Profil mit.
+- Fernseher und Fernbedienungs-Brett zeigen jetzt die gekauften Designs statt immer Punkte; der Fernseher würfelt die Zahlen sichtbar durch wie das Handy.
+
 ### v2.9 — Ton nur am Fernseher & Regeln schließbar
 - **Ton und Musik kommen nur noch aus dem Fernseher**, sobald ein Handy gekoppelt ist (allein gegen die KI, zu zweit mit einem Handy oder zu zweit mit zwei Handys). Die Handys bleiben stumm; die Ton-/Musik-Schalter am Handy gelten für den Fernseher.
 - Fernseher zeigt einen Hinweis „Für Ton und Musik einmal OK drücken“, solange der Browser den Ton noch sperrt.
